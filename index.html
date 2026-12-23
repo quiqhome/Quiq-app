@@ -13,23 +13,15 @@ body{background:#FFF6EC}
 .screen.active{display:block}
 #splashScreen{display:none}
 #splashScreen.active{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#3E220F;padding:0;overflow:hidden}
-#splashScreen img{width:100%;height:100vh;object-fit:cover;display:block}
-.splash-logo{text-align:center;color:#fff;width:100%}
-.splash-logo .q-box{width:90px;height:90px;background:#FFF6EC;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#3E220F;margin:0 auto 14px}
-.splash-logo h1{font-size:58px;letter-spacing:3px;line-height:1}
-.splash-logo .all{font-size:14px;letter-spacing:5px;color:#F5D9A8;margin-top:6px;font-weight:700}
-.splash-logo .tag{font-size:16px;margin-top:10px;color:#fff}
-.splash-logo .tag b{color:#F5C518}
+#splashScreen img{width:100%;height:auto;max-width:100%;object-fit:contain;display:block;background:#3E220F;margin:auto}
 .login-wrap{min-height:100vh;background:url('LoginBg.jpg') center/cover no-repeat;padding:22px;display:flex;flex-direction:column;justify-content:center;color:#fff;position:relative;overflow:hidden}
 .logo-box{text-align:center;margin-bottom:22px;position:relative;z-index:1;color:#fff}
 .logo-box .q-box{width:80px;height:80px;background:#4A1505;border:2px solid #F5D9A8;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;margin:0 auto 10px}
 .logo-box h1{font-size:54px;letter-spacing:8px;line-height:1;font-weight:400}
 .logo-box .all{font-size:13px;letter-spacing:4px;color:#F5D9A8;margin-top:4px;font-weight:700}
 .logo-box .tag{font-size:16px;margin-top:8px;color:#F5C518;font-weight:700}
-.logo-box .tag b{color:#F5C518}
 .card{background:#FFF6EC;color:#222;border-radius:22px;padding:24px 18px;border:1px solid #E8C97A;position:relative;z-index:1;text-align:center}
 .card h2{font-size:32px;color:#4A1505}
-.input{width:100%;padding:14px;border:1px solid #eee;border-radius:12px;font-size:15px;outline:none;margin-bottom:12px;background:#fff}
 .phone-row{display:flex;align-items:center;gap:10px;border:1px solid #eee;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:12px;padding:0 12px}
 .phone-row span{font-size:20px}
 .phone-row input{border:none;outline:none;padding:14px 0;font-size:15px;width:100%;background:#fff}
@@ -39,49 +31,47 @@ body{background:#FFF6EC}
 .terms-link{color:#5A1300;text-decoration:underline;cursor:pointer;font-weight:700}
 .terms-list{text-align:left;font-size:13px;line-height:1.7;color:#444;margin:10px 0}
 .terms-list b{color:#3E220F}
-.top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;background:#FFF6EC;position:relative;overflow:hidden}
+.top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;background:#FFF6EC}
 .home-logo{display:flex;align-items:center;gap:8px}
 .home-logo .hq{width:38px;height:38px;background:#3E220F;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#FFF6EC}
 .home-logo h3{font-size:20px;color:#3E220F;line-height:1;letter-spacing:1px}
 .home-logo small{font-size:7px;letter-spacing:2px;color:#8A6A3A;font-weight:700}
-.trust-badge{background:transparent;border:none;padding:7px 2px;border-radius:0;display:flex;align-items:center;gap:6px;box-shadow:none;position:relative;z-index:1}
-.search{margin:10px 16px;background:#FFF6EC;border:none !important;border-radius:14px;padding:13px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05) !important}
+.trust-badge{display:flex;align-items:center;gap:6px}
+.search{margin:10px 16px;background:#FFF6EC;border-radius:14px;padding:13px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .search input{border:none;outline:none;width:100%;font-size:14px;background:transparent}
-.premium-banner{margin:10px 16px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#7A3E16 0%,#A85A1E 55%,#F5D9A8 55%,#F5D9A8 100%);display:flex;min-height:170px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.08) !important;border:none !important}
-.premium-left{width:58%;padding:16px;color:#fff;position:relative;z-index:2}
-.premium-badge{display:inline-block;background:#D97A2B;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;animation:bounceBadge 1.5s ease-in-out infinite}
-@keyframes bounceBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.premium-left h2{font-size:48px;line-height:1;margin:8px 0 4px;animation:bounceText 1.8s ease-in-out infinite}
+.premium-banner{margin:10px 16px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#7A3E16 0%,#A85A1E 55%,#F5D9A8 55%,#F5D9A8 100%);display:flex;min-height:170px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.premium-left{width:58%;padding:16px;color:#fff}
+.premium-badge{display:inline-block;background:#D97A2B;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}
+.premium-left h2{font-size:48px;line-height:1;margin:8px 0 4px}
 .premium-left h2 span{color:#F5C518}
-@keyframes bounceText{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.premium-left p{font-size:14px;opacity:.95}
+.premium-left p{font-size:14px}
 .premium-code{margin-top:6px;font-size:13px}
 .premium-code b{border:1px dashed #fff;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.15)}
 .premium-book{margin-top:12px;background:#fff;color:#222;border:none;padding:9px 16px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer}
-.premium-right{width:42%;position:relative;overflow:hidden}
+.premium-right{width:42%;overflow:hidden}
 .premium-right img{width:100%;height:100%;object-fit:cover;display:block}
-.help-box{margin:12px 16px;background:transparent;border:none;border-radius:16px;padding:12px 4px;display:flex;justify-content:space-between;align-items:center}
+.help-box{margin:12px 16px;display:flex;justify-content:space-between;align-items:center;padding:12px 4px}
 .help-box button{background:#3E220F;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer}
-.gif-banner{overflow:hidden;background:transparent;position:relative;height:160px;margin:12px 16px;border-radius:20px;border:none;box-shadow:none;padding:0}
+.gif-banner{overflow:hidden;height:160px;margin:12px 16px;border-radius:20px}
 .gif-track{display:flex;width:2400%;height:100%;animation:slideSlow 55s ease-in-out infinite}
-.gif-slide{width:4.16%;height:100%;position:relative;flex-shrink:0;overflow:hidden;cursor:pointer;border-radius:14px;border:none !important}
+.gif-slide{width:4.16%;height:100%;flex-shrink:0;overflow:hidden;cursor:pointer}
 .gif-slide img{width:100%;height:100%;object-fit:cover;display:block;border-radius:14px}
 @keyframes slideSlow{0%,7%{transform:translateX(0)}8%,15%{transform:translateX(-4.16%)}16%,23%{transform:translateX(-8.33%)}24%,31%{transform:translateX(-12.5%)}32%,39%{transform:translateX(-16.66%)}40%,47%{transform:translateX(-20.83%)}48%,55%{transform:translateX(-25%)}56%,63%{transform:translateX(-29.16%)}64%,71%{transform:translateX(-33.33%)}72%,79%{transform:translateX(-37.5%)}80%,87%{transform:translateX(-41.66%)}88%,95%{transform:translateX(-45.83%)}96%,100%{transform:translateX(-50%)}}
-.location-bar{display:flex;justify-content:space-between;align-items:center;background:transparent;border:none;color:#3E220F;padding:12px 4px;gap:8px;margin:0 16px;border-radius:16px;box-shadow:none}
+.location-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;gap:8px;margin:0 16px;border-radius:16px}
 .loc-left{font-weight:800;font-size:15px;cursor:pointer;color:#3E220F}
 .loc-btn{background:#3E220F;color:#F5C518;border:none;padding:11px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
 .call-btn{display:block;margin:12px 16px;background:#3E220F;color:#F5C518;text-align:center;padding:14px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none}
 .section{padding:6px 16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:20px}
-.item{background:transparent;border-radius:16px;overflow:hidden;box-shadow:none;cursor:pointer;border:none}
-.item img{width:100%;height:130px;object-fit:cover;background:transparent;border-radius:16px}
-.item-info{padding:10px 2px 2px;background:transparent}
+.item{border-radius:16px;overflow:hidden;cursor:pointer}
+.item img{width:100%;height:130px;object-fit:cover;border-radius:16px}
+.item-info{padding:10px 2px 2px}
 .price{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .offer{font-size:11px;background:#FFE9C7;color:#8A4A00;padding:3px 7px;border-radius:20px;font-weight:700}
 .book-now-mini{margin-top:8px;background:#F5D9A8;border:none;width:100%;padding:9px;border-radius:10px;font-weight:700;cursor:pointer}
 .cat-row{display:flex;gap:10px;overflow-x:auto;padding:10px 16px}
-.cat{white-space:nowrap;background:transparent;border:1.5px solid #3E220F;padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;color:#3E220F;font-weight:700}
-.cat.active{background:transparent;color:#3E220F;border:2px solid #3E220F;border-radius:20px;box-shadow:0 2px 6px rgba(62,34,15,.15)}
+.cat{white-space:nowrap;border:1.5px solid #3E220F;padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;color:#3E220F;font-weight:700}
+.cat.active{border:2px solid #3E220F;box-shadow:0 2px 6px rgba(62,34,15,.15)}
 .footer{background:#3E220F;color:#FFF6EC;padding:24px 18px 30px;margin-top:10px}
 .footer h3{color:#F5C518;font-size:18px;margin-bottom:8px}
 .footer h4{color:#F5C518;font-size:15px;margin:16px 0 8px}
@@ -94,7 +84,7 @@ body{background:#FFF6EC}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
 .modal.open{display:flex}
 .modal-box{background:#FFF6EC;width:100%;border-radius:20px;padding:22px;max-width:400px;text-align:center;max-height:90vh;overflow-y:auto;border:2px solid #E8C97A}
-.small-input{width:100%;padding:12px;border:2px solid #E8C97A;border-radius:10px;margin:8px 0;outline:none;font-family:inherit;background:#fff}
+.small-input{width:100%;padding:12px;border:2px solid #E8C97A;border-radius:10px;margin:8px 0;outline:none;background:#fff}
 .map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}
 .map-modal.open{display:flex}
 .map-header{background:#3E220F;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
@@ -109,12 +99,11 @@ body{background:#FFF6EC}
 .map-hint{color:#777;font-size:13px;margin:10px 0 4px}
 .map-addr{font-weight:700;font-size:15px;line-height:1.4;min-height:42px}
 .map-confirm{background:#F5C518;border:none;width:100%;padding:15px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer;margin-top:10px;color:#3E220F}
-.leaflet-control-layers{background:#fff;border-radius:10px}
 .field-label{font-size:13px;font-weight:700;color:#3E220F;text-align:left;display:block;margin:6px 0 2px}
 </style>
 </head>
 <body>
-<div id="splashScreen" class="screen active"><img src="Logo.jpg" alt="QUIQ"></div>
+<div id="splashScreen" class="screen active" style="background:#3E220F"><img src="Logo.jpg?v=3" alt="QUIQ" style="width:100%;height:auto;max-width:100%;object-fit:contain;display:block;margin:auto;background:#3E220F"></div>
 <div id="loginScreen" class="screen">
 <div class="login-wrap">
 <div class="logo-box"><div class="q-box">Q</div><h1>QUIQ</h1><div class="all">ALL HOME SERVICES</div><div class="tag"><b>quiq</b> krega kaam quick</div></div>
@@ -180,28 +169,20 @@ body{background:#FFF6EC}
 <div id="servicesSection" class="section"><div style="display:flex;justify-content:space-between"><h3 id="servicesTitle">Our Services</h3><span style="color:#8A6A3A;font-weight:700;cursor:pointer" onclick="filterCat('all',document.querySelector('.cat'))">See All ></span></div><div class="grid" id="grid"></div></div>
 <div class="footer">
 <h3>About QuiqHomeServices</h3>
-<p>QuiqHomeServices is South India's trusted home service partner. AC Repair, Fridge, Washing Machine, Plumber, Electrician, Home Deep Cleaning, Beauty At Home, Home Painting, Carpenter, Pest Control and 30+ more services - all in one app. All our technicians are verified, trained and experienced. We respond within 30 minutes and try to provide same-day service. Your home is our responsibility - Fast, Trusted, At Your Doorstep.</p>
+<p>QuiqHomeServices is South India's trusted home service partner. AC Repair, Fridge, Washing Machine, Plumber, Electrician, Home Deep Cleaning, Beauty At Home, Home Painting, Carpenter, Pest Control and 30+ more services - all in one app.</p>
 <h4>🛡️ Our Service Policies & Warranty</h4>
 <ul>
-<li><b>3 Months Service Warranty:</b> If the same problem returns within 3 months after repair, we will repair it again FREE of cost. No visit charge will apply.</li>
-<li><b>70% Refund Guarantee:</b> If you are not satisfied with our service and the work is not done properly, 70% of the amount will be refunded after verification within 48 hours of complaint.</li>
-<li><b>Parts Warranty - Only For Replaced Parts:</b> Warranty will apply only to the part we have replaced. We do not take any responsibility or warranty for parts we have not replaced. Warranty will not apply to old or already damaged parts.</li>
-<li><b>Genuine Parts:</b> We always use genuine and quality parts. The customer can take back the old part and can check the name of the new part in the bill.</li>
-<li><b>Transparent Pricing:</b> The rate will be confirmed before starting the work. No extra work or extra charge will be taken without the customer's permission.</li>
-<li><b>Free Site Visit:</b> Site visit is completely FREE for services like Home Painting. Work will start only after the estimate.</li>
-<li><b>Cancellation:</b> You can cancel the booking FREE of cost at any time before the technician arrives. A visit charge may apply if cancelled after the technician arrives.</li>
-<li><b>Payment:</b> You can pay by Cash, UPI, or Card. Please pay only after the work is completed.</li>
+<li><b>3 Months Service Warranty:</b> If the same problem returns within 3 months after repair, we will repair it again FREE of cost.</li>
+<li><b>70% Refund Guarantee:</b> If you are not satisfied, 70% refund after verification within 48 hours of complaint.</li>
+<li><b>Parts Warranty - Only For Replaced Parts:</b> Warranty only for part we replaced.</li>
+<li><b>Genuine Parts:</b> Genuine quality parts only.</li>
+<li><b>Transparent Pricing:</b> Rate confirmed before work.</li>
+<li><b>Free Site Visit:</b> FREE for Home Painting. Work starts only after estimate.</li>
+<li><b>Cancellation:</b> FREE before technician arrives.</li>
+<li><b>Payment:</b> Cash, UPI, or Card. Pay only after work is completed.</li>
 </ul>
 <h4>📍 Office Address</h4>
-<div class="addr-box">
-<b style="color:#fff">QuiqHomeServices</b><br>
-Serving All Over South India<br>
-Karnataka • Tamil Nadu • Andhra Pradesh • Telangana • Kerala<br>
-South India<br><br>
-📞 <b style="color:#fff">+91 99168 30081</b><br>
-🕐 Mon - Sun: 7 AM - 10 PM<br>
-⭐ 4.9 Rated • 5000+ Happy Homes
-</div>
+<div class="addr-box"><b style="color:#fff">QuiqHomeServices</b><br>Serving All Over South India<br>Karnataka • Tamil Nadu • Andhra Pradesh • Telangana • Kerala<br><br>📞 <b style="color:#fff">+91 99168 30081</b><br>🕐 Mon - Sun: 7 AM - 10 PM<br>⭐ 4.9 Rated • 5000+ Happy Homes</div>
 <p style="text-align:center;margin-top:18px;color:#B8A888">QuiqHomeServices - South India<br><span onclick="doLogout()">Logout</span></p>
 </div>
 </div>
@@ -211,7 +192,7 @@ South India<br><br>
 <div style="position:relative;flex:1;display:flex"><div id="map"></div></div>
 <div class="map-bottom"><button class="map-gps-btn" onclick="useMyGPS()">🎯 Use My GPS Location</button><p class="map-hint">Drag the pin or tap on the map to select your location. You can also switch to Satellite view.</p><p class="map-addr" id="mapAddress">Fetching address...</p><button class="map-confirm" onclick="confirmMapLocation()">Confirm Location ✅</button></div>
 </div>
-<div id="termsModal" class="modal"><div class="modal-box"><h2 style="color:#6B3F1D">Terms of Service &amp; Privacy Policy</h2><div class="terms-list"><p><b>3 Months Service Warranty:</b> Same problem returns in 3 months - FREE repair, no visit charge.</p><p><b>70% Refund Guarantee:</b> Not satisfied - 70% refund after verification within 48 hours of complaint.</p><p><b>Parts Warranty:</b> Only for parts we replaced. No warranty for old / not replaced parts.</p><p><b>Genuine Parts:</b> Genuine quality parts only. Customer can keep old part and check new part in bill.</p><p><b>Transparent Pricing:</b> Rate confirmed before work. No extra charge without permission.</p><p><b>Free Site Visit:</b> FREE for Home Painting etc. Work starts only after estimate.</p><p><b>Cancellation:</b> FREE before technician arrives. Visit charge may apply after arrival.</p><p><b>Payment:</b> Cash, UPI or Card. Pay only after work is completed.</p><p><b>Privacy:</b> Your name &amp; number are used only to contact you for booking. We never share your data.</p></div><button class="btn" onclick="closeTerms()">Got It</button></div></div>
+<div id="termsModal" class="modal"><div class="modal-box"><h2 style="color:#6B3F1D">Terms of Service &amp; Privacy Policy</h2><div class="terms-list"><p><b>3 Months Service Warranty:</b> Same problem returns in 3 months - FREE repair.</p><p><b>70% Refund Guarantee:</b> 70% refund after verification within 48 hours.</p><p><b>Parts Warranty:</b> Only for parts we replaced.</p><p><b>Genuine Parts:</b> Genuine quality parts only.</p><p><b>Transparent Pricing:</b> Rate confirmed before work.</p><p><b>Free Site Visit:</b> FREE for Home Painting etc.</p><p><b>Cancellation:</b> FREE before technician arrives.</p><p><b>Payment:</b> Cash, UPI or Card. Pay only after work is completed.</p><p><b>Privacy:</b> Your name &amp; number are used only to contact you for booking.</p></div><button class="btn" onclick="closeTerms()">Got It</button></div></div>
 <div id="simpleBookModal" class="modal">
 <div class="modal-box">
 <h2 id="sbTitle">Washing Machine</h2>
@@ -223,10 +204,7 @@ South India<br><br>
 <select class="small-input" id="sbType"></select>
 <label class="field-label" id="sbIssueLabel">Additional Details</label>
 <textarea class="small-input" id="sbIssue" rows="2" placeholder="Additional Details"></textarea>
-<div style="background:#E8F5E9;border:1px solid #A5D6A7;border-radius:10px;padding:10px;text-align:left;margin:8px 0">
-<b style="font-size:12px;color:#2E7D32">📍 Map Location:</b><br>
-<a id="sbMapLink" href="#" target="_blank" style="font-size:12px;color:#1565C0;word-break:break-all">Select location, link will appear here</a>
-</div>
+<div style="background:#E8F5E9;border:1px solid #A5D6A7;border-radius:10px;padding:10px;text-align:left;margin:8px 0"><b style="font-size:12px;color:#2E7D32">📍 Map Location:</b><br><a id="sbMapLink" href="#" target="_blank" style="font-size:12px;color:#1565C0;word-break:break-all">Select location, link will appear here</a></div>
 <button class="btn" onclick="confirmSimpleBook()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="closeSimple()">Cancel</button>
 </div>
@@ -271,10 +249,7 @@ const SERVICE_DETAILS={
 "Industrial Appliances":{label:"What Machine / Issue?",options:["Machine Service","Motor Issue","Not Working","Installation"],placeholder:"Example: Industrial machine, motor issue, factory..."},
 "Tailoring":{label:"What Tailoring Work?",options:["Blouse Stitching","Pant / Shirt Alteration","Kurti / Suit Stitching","Fall / Pico / Blouse Alteration","New Dress Stitching","Other Tailoring Work"],placeholder:"Example: Blouse stitching, 2 blouse, need in 2 days..."}
 };
-function getServiceDetail(name){
-  if(SERVICE_DETAILS[name]) return SERVICE_DETAILS[name];
-  return {label:"What Is The Issue?",options:["General Repair","Installation","Service / Cleaning","Not Working","Other - Please Specify In Details"],placeholder:"Please describe your requirement in detail - Example: What is not working, since when, model if you know..."};
-}
+function getServiceDetail(name){ if(SERVICE_DETAILS[name]) return SERVICE_DETAILS[name]; return {label:"What Is The Issue?",options:["General Repair","Installation","Service / Cleaning","Not Working","Other - Please Specify In Details"],placeholder:"Please describe your requirement in detail..."}; }
 let services=[
 {name:"AC Repair",img:"AcRepair.jpg",cat:"repair",old:800,neww:599,desc:"Deep Cleaning, Gas Check & Fast Cooling",rate:4.9,rev:"3.1k"},
 {name:"Fridge Repair",img:"Fridge.jpg",cat:"repair",old:450,neww:315,desc:"Cooling Issues, Compressor & More",rate:4.7,rev:"1.8k"},
@@ -310,9 +285,7 @@ let services=[
 ];
 let selected=null,selectedPrice=350,currentUser=null,currentFilter='all';
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function sendEmail(subject, msg){
-  return fetch("https://formsubmit.co/ajax/"+OWNER_EMAIL,{method:"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subject, message:msg, _template:"table"})}).catch(()=>{});
-}
+function sendEmail(subject, msg){ return fetch("https://formsubmit.co/ajax/"+OWNER_EMAIL,{method:"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subject, message:msg, _template:"table"})}).catch(()=>{}); }
 function openTerms(){document.getElementById('termsModal').classList.add('open')}
 function closeTerms(){document.getElementById('termsModal').classList.remove('open')}
 function enterApp(){
@@ -339,17 +312,8 @@ let sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Worl
 osm.addTo(map);
 L.control.layers({"Map":osm,"Satellite":sat}).addTo(map);
 marker = L.marker([pickedLat,pickedLng],{draggable:true}).addTo(map);
-marker.on('dragend',()=>{
-let c = marker.getLatLng();
-pickedLat=c.lat; pickedLng=c.lng;
-map.setView([pickedLat,pickedLng],18);
-getAddressFromLatLng(pickedLat,pickedLng);
-});
-map.on('click',(e)=>{
-pickedLat=e.latlng.lat; pickedLng=e.latlng.lng;
-marker.setLatLng([pickedLat,pickedLng]);
-getAddressFromLatLng(pickedLat,pickedLng);
-});
+marker.on('dragend',()=>{let c = marker.getLatLng();pickedLat=c.lat; pickedLng=c.lng;map.setView([pickedLat,pickedLng],18);getAddressFromLatLng(pickedLat,pickedLng);});
+map.on('click',(e)=>{pickedLat=e.latlng.lat; pickedLng=e.latlng.lng;marker.setLatLng([pickedLat,pickedLng]);getAddressFromLatLng(pickedLat,pickedLng);});
 mapLoaded=true;
 }
 map.invalidateSize();
@@ -363,60 +327,20 @@ function getAddressFromLatLng(lat,lng){document.getElementById('mapAddress').inn
 function useMyGPS(){
   document.getElementById('mapAddress').innerText='Fetching exact location via GPS...';
   if(!navigator.geolocation){ alert('GPS is not supported in this browser. Please drag the pin to select your location.'); return; }
-  navigator.geolocation.getCurrentPosition((pos)=>{
-    pickedLat=pos.coords.latitude; pickedLng=pos.coords.longitude;
-    if(marker) marker.setLatLng([pickedLat,pickedLng]);
-    map.setView([pickedLat,pickedLng],19);
-    getAddressFromLatLng(pickedLat,pickedLng);
-    alert('GPS location found! Accuracy: ' + Math.round(pos.coords.accuracy) + ' meters');
-  },(err)=>{
-    fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-      if(d.latitude){
-        pickedLat=d.latitude; pickedLng=d.longitude;
-        if(marker) marker.setLatLng([pickedLat,pickedLng]);
-        map.setView([pickedLat,pickedLng],15);
-        getAddressFromLatLng(pickedLat,pickedLng);
-        alert('GPS permission not granted. Approximate location taken from IP. Please drag the pin to set your exact location.');
-      } else { alert('Please drag the pin to select your exact location. GPS is not required.'); }
-    }).catch(()=>{ alert('Please drag the pin to select your exact location. GPS is not required.'); });
-  },{enableHighAccuracy:true,timeout:8000,maximumAge:0});
+  navigator.geolocation.getCurrentPosition((pos)=>{pickedLat=pos.coords.latitude; pickedLng=pos.coords.longitude;if(marker) marker.setLatLng([pickedLat,pickedLng]);map.setView([pickedLat,pickedLng],19);getAddressFromLatLng(pickedLat,pickedLng);alert('GPS location found! Accuracy: ' + Math.round(pos.coords.accuracy) + ' meters');},(err)=>{fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.latitude){pickedLat=d.latitude; pickedLng=d.longitude;if(marker) marker.setLatLng([pickedLat,pickedLng]);map.setView([pickedLat,pickedLng],15);getAddressFromLatLng(pickedLat,pickedLng);alert('GPS permission not granted. Approximate location taken from IP. Please drag the pin to set your exact location.');} else { alert('Please drag the pin to select your exact location. GPS is not required.'); }}).catch(()=>{ alert('Please drag the pin to select your exact location. GPS is not required.'); });},{enableHighAccuracy:true,timeout:8000,maximumAge:0});
 }
 function searchMapArea(){let q=document.getElementById('mapSearchInput').value.trim();if(!q){alert('Enter area name');return;}fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q+', South India')}&limit=1`).then(r=>r.json()).then(d=>{if(d.length>0){pickedLat=parseFloat(d[0].lat);pickedLng=parseFloat(d[0].lon);if(marker) marker.setLatLng([pickedLat,pickedLng]);map.setView([pickedLat,pickedLng],18);getAddressFromLatLng(pickedLat,pickedLng);}else{alert('Area not found. Try Koramangala, HSR, Hassan, Chennai');}});}
 function confirmMapLocation(){let link='https://www.google.com/maps?q='+pickedLat+','+pickedLng;let shortCity=pickedAddress.split(',')[0]||'South India';fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pickedLat}&lon=${pickedLng}&addressdetails=1`).then(r=>r.json()).then(d=>{let a=d.address||{};let city=a.suburb||a.neighbourhood||a.city_district||a.city||a.town||a.village||shortCity;currentCity=city;setCity(city);}).catch(()=>{setCity(shortCity);});savedLocation={lat:pickedLat,lng:pickedLng,link:link,text:pickedAddress};localStorage.setItem('quiq_location',JSON.stringify(savedLocation));localStorage.setItem('quiq_address',pickedAddress);document.getElementById('sbAddress').value=pickedAddress;updateMapLinkInForm();closeMapPicker();alert('Location Confirmed!\n'+pickedAddress);}
 function setCity(city){currentCity=city;let a=document.getElementById('cityName');if(a)a.innerText=city;let b=document.getElementById('cityName2');if(b)b.innerText=city;document.getElementById('sbCity').innerText=city;}
 function fixImg(el,file){if(el.dataset.tried){el.src='Icon.png';return;}el.dataset.tried='1';el.src='Quiq/'+file;}
 function render(cat){currentFilter=cat;let g=document.getElementById('grid');g.innerHTML='';let q=document.getElementById('searchInput')?document.getElementById('searchInput').value.toLowerCase():'';services.filter(s=>(cat=='all'||s.cat==cat)&&(!q||s.name.toLowerCase().includes(q))).forEach((s,i)=>{g.innerHTML+=`<div class="item" onclick="openSimpleBook('${s.name}',${s.old},${s.neww})"><img src="${s.img}" onerror="fixImg(this,'${s.img}')"><div class="item-info"><b>${s.name}</b><p style="font-size:12px;color:#888">${s.desc}</p><div style="font-size:13px;color:#E8A33D;margin-top:4px">⭐ ${s.rate} (${s.rev})</div><div class="price"><span><s>Rs ${s.old}</s> <strong>Rs ${s.neww}</strong></span><span class="offer">30% OFF</span></div><button class="book-now-mini" onclick="event.stopPropagation();openSimpleBook('${s.name}',${s.old},${s.neww})">Book Now →</button></div></div>`})}
-function toggleBannersForSearch(isSearching){
-let ids=['premiumBanner','helpBox','gifBanner','locationBar','callBtn'];
-ids.forEach(id=>{let el=document.getElementById(id); if(el) el.style.display=isSearching?'none':'';});
-let t=document.getElementById('servicesTitle'); if(t) t.innerText=isSearching?'Search Results':'Our Services';
-if(isSearching){ document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'}); }
-}
+function toggleBannersForSearch(isSearching){let ids=['premiumBanner','helpBox','gifBanner','locationBar','callBtn'];ids.forEach(id=>{let el=document.getElementById(id); if(el) el.style.display=isSearching?'none':'';});let t=document.getElementById('servicesTitle'); if(t) t.innerText=isSearching?'Search Results':'Our Services';if(isSearching){ document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'}); }}
 function onSearchFocus(){ toggleBannersForSearch(true); }
 function onSearchBlur(){ let q=document.getElementById('searchInput').value.trim(); if(!q){ toggleBannersForSearch(false); render('all'); } }
 function doSearch(){ let q=document.getElementById('searchInput').value.trim(); if(q){ toggleBannersForSearch(true); } else { toggleBannersForSearch(false); } render(currentFilter); }
 function filterCat(c,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');render(c);}
 function updateMapLinkInForm(){let el=document.getElementById('sbMapLink');if(!el)return;if(savedLocation&&savedLocation.link){el.href=savedLocation.link;el.innerText=savedLocation.link;}else{el.href='#';el.innerText='Select location, link will appear here';}}
-function openSimpleBook(name,old,neww){
-  selected=name;selectedPrice=neww;
-  document.getElementById('sbTitle').innerText=name;
-  document.getElementById('sbOld').innerText='Rs '+old;
-  document.getElementById('sbNew').innerText='Rs '+neww;
-  document.getElementById('sbCity').innerText=currentCity;
-  let d=getServiceDetail(name);
-  document.getElementById('sbTypeLabel').innerText=d.label;
-  let sel=document.getElementById('sbType');
-  sel.innerHTML='';
-  d.options.forEach(o=>{ let op=document.createElement('option'); op.value=o; op.text=o; sel.appendChild(op); });
-  document.getElementById('sbIssueLabel').innerText='Additional Details';
-  let ta=document.getElementById('sbIssue');
-  ta.placeholder=d.placeholder;
-  ta.value='';
-  if(savedLocation){document.getElementById('sbAddress').value=localStorage.getItem('quiq_address')||'';}
-  if(currentUser && currentUser.phone){document.getElementById('sbPhone').value=currentUser.phone;}
-  updateMapLinkInForm();
-  document.getElementById('simpleBookModal').classList.add('open');
-}
+function openSimpleBook(name,old,neww){selected=name;selectedPrice=neww;document.getElementById('sbTitle').innerText=name;document.getElementById('sbOld').innerText='Rs '+old;document.getElementById('sbNew').innerText='Rs '+neww;document.getElementById('sbCity').innerText=currentCity;let d=getServiceDetail(name);document.getElementById('sbTypeLabel').innerText=d.label;let sel=document.getElementById('sbType');sel.innerHTML='';d.options.forEach(o=>{ let op=document.createElement('option'); op.value=o; op.text=o; sel.appendChild(op); });document.getElementById('sbIssueLabel').innerText='Additional Details';let ta=document.getElementById('sbIssue');ta.placeholder=d.placeholder;ta.value='';if(savedLocation){document.getElementById('sbAddress').value=localStorage.getItem('quiq_address')||'';}if(currentUser && currentUser.phone){document.getElementById('sbPhone').value=currentUser.phone;}updateMapLinkInForm();document.getElementById('simpleBookModal').classList.add('open');}
 function closeSimple(){document.getElementById('simpleBookModal').classList.remove('open');}
 function closeSuccess(){document.getElementById('successModal').classList.remove('open');}
 function confirmSimpleBook(){
@@ -439,21 +363,8 @@ function confirmSimpleBook(){
 }
 window.onload=function(){
 let loc=localStorage.getItem('quiq_location');
-if(loc){
-try{
-let saved=JSON.parse(loc);
-savedLocation=saved;
-pickedLat=saved.lat; pickedLng=saved.lng;
-let addr=localStorage.getItem('quiq_address');
-if(addr) pickedAddress=addr;
-}catch(e){pickedLat=13.0035; pickedLng=77.5891;}
-}else{pickedLat=13.0035; pickedLng=77.5891;}
-localStorage.removeItem('quiq_current');
-currentUser=null;
-showScreen('splashScreen');
-setTimeout(function(){
-showScreen('loginScreen');
-},3000);
+if(loc){try{let saved=JSON.parse(loc);savedLocation=saved;pickedLat=saved.lat; pickedLng=saved.lng;let addr=localStorage.getItem('quiq_address');if(addr) pickedAddress=addr;}catch(e){pickedLat=13.0035; pickedLng=77.5891;}}else{pickedLat=13.0035; pickedLng=77.5891;}
+localStorage.removeItem('quiq_current');currentUser=null;showScreen('splashScreen');setTimeout(function(){showScreen('loginScreen');},3000);
 }
 </script>
 </body>
