@@ -11,20 +11,37 @@
 body{background:#FFF6EC}
 .screen{display:none;min-height:100vh}
 .screen.active{display:block}
+#splashScreen{display:none}
+#splashScreen.active{display:flex;align-items:center;justify-content:center;min-height:100vh;background:url('LoginBg.jpg') center/cover no-repeat;padding:20px}
+.splash-logo{text-align:center;color:#fff;width:100%}
+.splash-logo .q-box{width:90px;height:90px;background:#FFF6EC;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#3E220F;margin:0 auto 14px}
+.splash-logo h1{font-size:58px;letter-spacing:3px;line-height:1}
+.splash-logo .all{font-size:14px;letter-spacing:5px;color:#F5D9A8;margin-top:6px;font-weight:700}
+.splash-logo .tag{font-size:16px;margin-top:10px;color:#fff}
+.splash-logo .tag b{color:#F5C518}
 .login-wrap{min-height:100vh;background:url('LoginBg.jpg') center/cover no-repeat;padding:22px;display:flex;flex-direction:column;justify-content:center;color:#fff;position:relative;overflow:hidden}
-.logo-box{text-align:center;margin-bottom:22px;position:relative;z-index:1}
-.logo-box img{width:220px;height:auto;border-radius:16px;background:transparent;object-fit:contain;border:none}
+.logo-box{text-align:center;margin-bottom:22px;position:relative;z-index:1;color:#fff}
+.logo-box .q-box{width:64px;height:64px;background:#FFF6EC;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#3E220F;margin:0 auto 8px}
+.logo-box h1{font-size:38px;letter-spacing:2px;line-height:1}
+.logo-box .all{font-size:10px;letter-spacing:4px;color:#F5D9A8;margin-top:4px;font-weight:700}
+.logo-box .tag{font-size:12px;margin-top:6px;color:#fff}
+.logo-box .tag b{color:#F5C518}
 .card{background:#FFF6EC;color:#222;border-radius:20px;padding:20px;border:1px solid #E8C97A;position:relative;z-index:1}
 .card h2{font-size:22px;color:#6B3F1D}
 .input{width:100%;padding:14px;border:2px solid #eee;border-radius:12px;font-size:15px;outline:none;margin-bottom:10px;background:#fff}
+.phone-row{display:flex;align-items:center;gap:0;border:2px solid #eee;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:10px}
+.phone-row span{padding:14px 10px;font-weight:700;color:#333;font-size:15px;border-right:1px solid #eee;background:#fff}
+.phone-row input{border:none;outline:none;padding:14px;font-size:15px;width:100%;background:#fff}
 .btn{width:100%;padding:15px;border:none;border-radius:12px;background:#6B3F1D;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 .btn:disabled{opacity:.6}
-.top-header{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;background:#FFF6EC;position:relative;overflow:hidden}
-.top-logo{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
-.top-logo img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#fff}
-.top-logo h1{font-size:28px;letter-spacing:1px;color:#3E220F;line-height:1}
-.top-logo p{font-size:9px;letter-spacing:4px;color:#8A6A3A;font-weight:700}
-.top-logo small{font-size:10px;color:#666}
+.terms-link{color:#2563EB;text-decoration:underline;cursor:pointer;font-weight:600}
+.terms-list{text-align:left;font-size:13px;line-height:1.7;color:#444;margin:10px 0}
+.terms-list b{color:#3E220F}
+.top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;background:#FFF6EC;position:relative;overflow:hidden}
+.home-logo{display:flex;align-items:center;gap:8px}
+.home-logo .hq{width:38px;height:38px;background:#3E220F;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#FFF6EC}
+.home-logo h3{font-size:20px;color:#3E220F;line-height:1;letter-spacing:1px}
+.home-logo small{font-size:7px;letter-spacing:2px;color:#8A6A3A;font-weight:700}
 .trust-badge{background:transparent;border:none;padding:7px 2px;border-radius:0;display:flex;align-items:center;gap:6px;box-shadow:none;position:relative;z-index:1}
 .search{margin:10px 16px;background:#FFF6EC;border:none !important;border-radius:14px;padding:13px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05) !important}
 .search input{border:none;outline:none;width:100%;font-size:14px;background:transparent}
@@ -60,9 +77,9 @@ body{background:#FFF6EC}
 .price{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .offer{font-size:11px;background:#FFE9C7;color:#8A4A00;padding:3px 7px;border-radius:20px;font-weight:700}
 .book-now-mini{margin-top:8px;background:#F5D9A8;border:none;width:100%;padding:9px;border-radius:10px;font-weight:700;cursor:pointer}
-.cat-row{display:flex;gap:18px;overflow-x:auto;padding:10px 16px}
-.cat{white-space:nowrap;background:transparent;border:none;padding:6px 2px;font-size:14px;cursor:pointer;color:#3E220F;font-weight:700}
-.cat.active{background:transparent;color:#3E220F;border:none;border-bottom:3px solid #3E220F;border-radius:0;padding-bottom:4px}
+.cat-row{display:flex;gap:10px;overflow-x:auto;padding:10px 16px}
+.cat{white-space:nowrap;background:transparent;border:1.5px solid #3E220F;padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;color:#3E220F;font-weight:700}
+.cat.active{background:transparent;color:#3E220F;border:2px solid #3E220F;border-radius:20px;box-shadow:0 2px 6px rgba(62,34,15,.15)}
 .footer{background:#3E220F;color:#FFF6EC;padding:24px 18px 30px;margin-top:10px}
 .footer h3{color:#F5C518;font-size:18px;margin-bottom:8px}
 .footer h4{color:#F5C518;font-size:15px;margin:16px 0 8px}
@@ -95,20 +112,21 @@ body{background:#FFF6EC}
 </style>
 </head>
 <body>
-<div id="loginScreen" class="screen active">
+<div id="splashScreen" class="screen active"><div class="splash-logo"><div class="q-box">Q</div><h1>QUIQ</h1><div class="all">ALL HOME SERVICES</div><div class="tag"><b>quiq</b> krega kaam quick</div></div></div>
+<div id="loginScreen" class="screen">
 <div class="login-wrap">
-<div class="logo-box"><img src="Logo.jpg" onerror="this.onerror=null;this.src='Quiq/Logo.jpg'"></div>
-<div class="card"><h2>Welcome</h2><p style="color:#666;font-size:13px;margin:6px 0 14px">Enter your name & number to continue</p>
-<input id="userName" class="input" placeholder="Enter your name">
-<input id="userPhone" class="input" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your mobile number">
+<div class="logo-box"><div class="q-box">Q</div><h1>QUIQ</h1><div class="all">ALL HOME SERVICES</div><div class="tag"><b>quiq</b> krega kaam quick</div></div>
+<div class="card"><h2>Welcome</h2><p style="color:#666;font-size:13px;margin:6px 0 14px">Login to book trusted home services</p>
+<input id="userName" class="input" placeholder="Full Name">
+<div class="phone-row"><span>+91</span><input id="userPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile Number"></div>
 <button class="btn" id="continueBtn" onclick="enterApp()">Continue</button>
-<p style="font-size:11px;color:#999;text-align:center;margin-top:10px">By continuing, you agree to be contacted by QuiqHomeServices</p>
+<p style="font-size:11px;color:#999;text-align:center;margin-top:10px">By continuing, you agree to our <span class="terms-link" onclick="openTerms()">Terms of Service</span> &amp; <span class="terms-link" onclick="openTerms()">Privacy Policy</span></p>
 </div>
 </div>
 </div>
 <div id="homeScreen" class="screen">
 <div class="top-header">
-<div class="top-logo"><img src="Logo.jpg" onerror="this.src='Quiq/Logo.jpg'"><div><h1>QUIQ</h1><p>SERVICES</p><small>Fast Trusted At Your Doorstep</small></div></div>
+<div class="home-logo"><div class="hq">Q</div><div><h3>QUIQ</h3><small>ALL HOME SERVICES</small></div></div>
 <div class="trust-badge"><span style="font-size:18px">⭐</span><div style="line-height:1.1"><b style="font-size:12px;color:#3E220F">4.9 Rated • 5000+ Happy Homes</b><br><span style="font-size:10px;color:#8A6A3A">Verified Experts • Responding in 30 min</span></div></div>
 </div>
 <div class="search">🔍 <input id="searchInput" placeholder="Search for services..." oninput="doSearch()" onfocus="onSearchFocus()" onblur="onSearchBlur()"></div>
@@ -191,6 +209,7 @@ South India<br><br>
 <div style="position:relative;flex:1;display:flex"><div id="map"></div></div>
 <div class="map-bottom"><button class="map-gps-btn" onclick="useMyGPS()">🎯 Use My GPS Location</button><p class="map-hint">Drag the pin or tap on the map to select your location. You can also switch to Satellite view.</p><p class="map-addr" id="mapAddress">Fetching address...</p><button class="map-confirm" onclick="confirmMapLocation()">Confirm Location ✅</button></div>
 </div>
+<div id="termsModal" class="modal"><div class="modal-box"><h2 style="color:#6B3F1D">Terms of Service &amp; Privacy Policy</h2><div class="terms-list"><p><b>3 Months Service Warranty:</b> Same problem returns in 3 months - FREE repair, no visit charge.</p><p><b>70% Refund Guarantee:</b> Not satisfied - 70% refund after verification within 48 hours of complaint.</p><p><b>Parts Warranty:</b> Only for parts we replaced. No warranty for old / not replaced parts.</p><p><b>Genuine Parts:</b> Genuine quality parts only. Customer can keep old part and check new part in bill.</p><p><b>Transparent Pricing:</b> Rate confirmed before work. No extra charge without permission.</p><p><b>Free Site Visit:</b> FREE for Home Painting etc. Work starts only after estimate.</p><p><b>Cancellation:</b> FREE before technician arrives. Visit charge may apply after arrival.</p><p><b>Payment:</b> Cash, UPI or Card. Pay only after work is completed.</p><p><b>Privacy:</b> Your name &amp; number are used only to contact you for booking. We never share your data.</p></div><button class="btn" onclick="closeTerms()">Got It</button></div></div>
 <div id="simpleBookModal" class="modal">
 <div class="modal-box">
 <h2 id="sbTitle">Washing Machine</h2>
@@ -212,7 +231,6 @@ South India<br><br>
 </div>
 <div id="successModal" class="modal"><div class="modal-box"><div style="font-size:60px">✅</div><h2 style="color:#25A100;font-size:24px">Booking Confirmed!</h2><p id="successText" style="color:#666;margin:10px 0;white-space:pre-line">Vendor will reach soon.</p><p style="font-size:13px;color:#888">WhatsApp is opening.</p><button class="btn" style="margin-top:16px" onclick="closeSuccess()">OK</button></div></div>
 <script>
-// ===== SETTINGS - FORMSUBMIT (1000/month) + WHATSAPP - FINAL =====
 const OWNER_WHATSAPP="919916830081";
 const OWNER_EMAIL="Squick553@gmail.com";
 let currentCity="South India";
@@ -248,7 +266,8 @@ const SERVICE_DETAILS={
 "UPS":{label:"What Is The Issue?",options:["Battery Issue","Not Charging","Beep / Tripping","Inverter Repair"],placeholder:"Example: UPS battery not charging..."},
 "Dishwasher":{label:"What Is The Issue?",options:["Not Cleaning Properly","Water Not Draining","Noise","Leakage"],placeholder:"Example: Dishwasher water not draining..."},
 "OTG":{label:"What Is The Issue?",options:["Not Heating","Timer Issue","Element Issue"],placeholder:"Example: OTG not heating..."},
-"Industrial Appliances":{label:"What Machine / Issue?",options:["Machine Service","Motor Issue","Not Working","Installation"],placeholder:"Example: Industrial machine, motor issue, factory..."}
+"Industrial Appliances":{label:"What Machine / Issue?",options:["Machine Service","Motor Issue","Not Working","Installation"],placeholder:"Example: Industrial machine, motor issue, factory..."},
+"Tailoring":{label:"What Tailoring Work?",options:["Blouse Stitching","Pant / Shirt Alteration","Kurti / Suit Stitching","Fall / Pico / Blouse Alteration","New Dress Stitching","Other Tailoring Work"],placeholder:"Example: Blouse stitching, 2 blouse, need in 2 days..."}
 };
 function getServiceDetail(name){
   if(SERVICE_DETAILS[name]) return SERVICE_DETAILS[name];
@@ -285,12 +304,15 @@ let services=[
 {name:"Industrial Appliances",img:"IndustrialAppliances.jpg",cat:"repair",old:1000,neww:700,desc:"Industrial machine service and repair.",rate:4.4,rev:"380"},
 {name:"Car Repair",img:"CarRepair.jpg",cat:"repair",old:500,neww:350,desc:"Car service, engine and full checkup.",rate:4.8,rev:"2.0k"},
 {name:"Home Cleaning",img:"HomeDeepCleaning.jpg",cat:"home",old:800,neww:560,desc:"Deep cleaning, kitchen and bathroom cleaning.",rate:4.9,rev:"4.8k"},
+{name:"Tailoring",img:"Tailoring.jpg",cat:"home",old:300,neww:210,desc:"Blouse stitching, alteration & new dress stitching at home.",rate:4.8,rev:"1.2k"},
 ];
 let selected=null,selectedPrice=350,currentUser=null,currentFilter='all';
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function sendEmail(subject, msg){
   return fetch("https://formsubmit.co/ajax/"+OWNER_EMAIL,{method:"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subject, message:msg, _template:"table"})}).catch(()=>{});
 }
+function openTerms(){document.getElementById('termsModal').classList.add('open')}
+function closeTerms(){document.getElementById('termsModal').classList.remove('open')}
 function enterApp(){
 let name=document.getElementById('userName').value.trim();
 let phone=document.getElementById('userPhone').value.trim().replace(/\D/g,'');
@@ -360,7 +382,7 @@ function useMyGPS(){
 function searchMapArea(){let q=document.getElementById('mapSearchInput').value.trim();if(!q){alert('Enter area name');return;}fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q+', South India')}&limit=1`).then(r=>r.json()).then(d=>{if(d.length>0){pickedLat=parseFloat(d[0].lat);pickedLng=parseFloat(d[0].lon);if(marker) marker.setLatLng([pickedLat,pickedLng]);map.setView([pickedLat,pickedLng],18);getAddressFromLatLng(pickedLat,pickedLng);}else{alert('Area not found. Try Koramangala, HSR, Hassan, Chennai');}});}
 function confirmMapLocation(){let link='https://www.google.com/maps?q='+pickedLat+','+pickedLng;let shortCity=pickedAddress.split(',')[0]||'South India';fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pickedLat}&lon=${pickedLng}&addressdetails=1`).then(r=>r.json()).then(d=>{let a=d.address||{};let city=a.suburb||a.neighbourhood||a.city_district||a.city||a.town||a.village||shortCity;currentCity=city;setCity(city);}).catch(()=>{setCity(shortCity);});savedLocation={lat:pickedLat,lng:pickedLng,link:link,text:pickedAddress};localStorage.setItem('quiq_location',JSON.stringify(savedLocation));localStorage.setItem('quiq_address',pickedAddress);document.getElementById('sbAddress').value=pickedAddress;updateMapLinkInForm();closeMapPicker();alert('Location Confirmed!\n'+pickedAddress);}
 function setCity(city){currentCity=city;let a=document.getElementById('cityName');if(a)a.innerText=city;let b=document.getElementById('cityName2');if(b)b.innerText=city;document.getElementById('sbCity').innerText=city;}
-function fixImg(el,file){if(el.dataset.tried){el.src='Logo.jpg';return;}el.dataset.tried='1';el.src='Quiq/'+file;}
+function fixImg(el,file){if(el.dataset.tried){el.src='Icon.png';return;}el.dataset.tried='1';el.src='Quiq/'+file;}
 function render(cat){currentFilter=cat;let g=document.getElementById('grid');g.innerHTML='';let q=document.getElementById('searchInput')?document.getElementById('searchInput').value.toLowerCase():'';services.filter(s=>(cat=='all'||s.cat==cat)&&(!q||s.name.toLowerCase().includes(q))).forEach((s,i)=>{g.innerHTML+=`<div class="item" onclick="openSimpleBook('${s.name}',${s.old},${s.neww})"><img src="${s.img}" onerror="fixImg(this,'${s.img}')"><div class="item-info"><b>${s.name}</b><p style="font-size:12px;color:#888">${s.desc}</p><div style="font-size:13px;color:#E8A33D;margin-top:4px">⭐ ${s.rate} (${s.rev})</div><div class="price"><span><s>Rs ${s.old}</s> <strong>Rs ${s.neww}</strong></span><span class="offer">30% OFF</span></div><button class="book-now-mini" onclick="event.stopPropagation();openSimpleBook('${s.name}',${s.old},${s.neww})">Book Now →</button></div></div>`})}
 function toggleBannersForSearch(isSearching){
 let ids=['premiumBanner','helpBox','gifBanner','locationBar','callBtn'];
@@ -426,7 +448,10 @@ if(addr) pickedAddress=addr;
 }else{pickedLat=13.0035; pickedLng=77.5891;}
 localStorage.removeItem('quiq_current');
 currentUser=null;
+showScreen('splashScreen');
+setTimeout(function(){
 showScreen('loginScreen');
+},3000);
 }
 </script>
 </body>
