@@ -32,7 +32,7 @@ body{background:linear-gradient(180deg,#FFF9EF,#FFF1DC);color:#222;padding-botto
 .slide h2{font-size:25px;line-height:1.15;margin:8px 0}.slide h2 i{color:#F5C518;font-family:Georgia,serif}.slide p{font-size:12px}
 .slide span{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#F5C518,#D99A00);color:#3E220F;font-weight:800;padding:9px 16px;border-radius:20px;font-size:13px}
 @keyframes slideQ{0%,28%{transform:translateX(0)}33%,61%{transform:translateX(-33.333%)}66%,94%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
-.offer{margin:0 18px 20px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#FFE9C4,#FFF6EC);border:1px solid #F0DFBB;display:flex;min-height:104px;cursor:pointer;position:relative;box-shadow:0 8px 20px rgba(62,34,15,.08)}
+.offer{margin:0 18px 20px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#FFE9C4,#FFF6EC);border:1px solid #F0DFBB;display:flex;min-height:104px;cursor:pointer;box-shadow:0 8px 20px rgba(62,34,15,.08)}
 .offer-l{width:62%;padding:16px 18px;color:#3E220F}.offer-l h2{font-size:34px;color:#6B3400}.offer-l h2 span{color:#C47A00}.offer-l p{font-size:13px}
 .offer-l small{display:inline-block;margin-top:8px;border:1px dashed #C47A00;padding:5px 10px;border-radius:12px;font-weight:700}
 .offer-r{width:38%}.offer-r img{width:100%;height:100%;object-fit:cover}
@@ -68,7 +68,6 @@ h2.title{color:#3E220F;font-size:24px}.title-row a{color:#8A4A00;font-weight:700
 .profile-box{margin:16px;background:rgba(62,34,15,.38);backdrop-filter:blur(18px);border:1px solid rgba(245,197,24,.55);border-radius:24px;padding:22px;color:#3E220F}
 .chips{display:flex;gap:8px;overflow:auto;padding:0 16px 12px}.chip{white-space:nowrap;background:#fff;border:1px solid #E8C97A;border-radius:20px;padding:8px 14px;cursor:pointer;font-weight:700;color:#3E220F}
 </style></head><body>
-
 <div id="splashScreen" class="screen active"><img src="Splash.jpg" onerror="this.src='Login.jpg'"></div>
 <div id="loginScreen" class="screen"><div class="login-wrap"><div class="card">
 <h2 style="color:#3E220F;font-family:Georgia,serif">Welcome to QUIQ</h2><p style="color:#8A6A3A;margin:8px 0 16px">QUIQ KAREGA KAAM QUICK</p>
@@ -81,36 +80,30 @@ h2.title{color:#3E220F;font-size:24px}.title-row a{color:#8A4A00;font-weight:700
 <div class="header"><div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>QUIQ KAREGA KAAM QUICK</small></div></div>
 <div style="display:flex;gap:8px"><button class="menu-btn" onclick="openDrawer()">☰</button>
 <button class="bell" onclick="alert('Koi new notification nahi hai')"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 3H4l2-3z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></button></div></div>
-
 <div id="locLine" onclick="openMap()"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/></svg>
 <div style="flex:1"><b>Home ⌄</b><span id="cityName">Select your location</span></div><span>›</span></div>
-
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input id="searchInput" placeholder="Search for services..." oninput="searchSvc(this.value)"><button class="filter">≋</button></div>
 <div id="searchResults"></div>
-
 <div class="slider"><div class="slider-track">
-<div class="slide" onclick="openCategory('cleaning')"><img src="Cleaning.jpg"><div><small>SLIDING OFFER</small><h2>Book Any Service, Get It Done <i>Quick!</i></h2><p>Trusted pros at your doorstep</p><span>Book Now →</span></div></div>
-<div class="slide" onclick="openCategory('ac')"><img src="AC.jpg"><div><small>SLIDING OFFER</small><h2>AC Service, Get It Done <i>Quick!</i></h2><p>Verified pros at your doorstep</p><span>Book Now →</span></div></div>
+<div class="slide" onclick="openCategory('cleaning')"><img src="HomeDeepCleaning.jpg"><div><small>SLIDING OFFER</small><h2>Book Any Service, Get It Done <i>Quick!</i></h2><p>Trusted pros at your doorstep</p><span>Book Now →</span></div></div>
+<div class="slide" onclick="openCategory('ac')"><img src="AcRepair.jpg"><div><small>SLIDING OFFER</small><h2>AC Service, Get It Done <i>Quick!</i></h2><p>Verified pros at your doorstep</p><span>Book Now →</span></div></div>
 <div class="slide" onclick="openCategory('beauty')"><img src="Beautician.jpg"><div><small>SLIDING OFFER</small><h2>Salon at Home, Get It Done <i>Quick!</i></h2><p>Trusted pros at your doorstep</p><span>Book Now →</span></div></div>
 </div></div>
-
-<div class="offer" onclick="openCategory('cleaning')"><div class="offer-l"><h2>30% <span>OFF</span></h2><p>On your first booking</p><small>Use code: QUIQ30</small></div><div class="offer-r"><img src="Cleaning.jpg"></div></div>
-
+<div class="offer" onclick="openCategory('cleaning')"><div class="offer-l"><h2>30% <span>OFF</span></h2><p>On your first booking</p><small>Use code: QUIQ30</small></div><div class="offer-r"><img src="HomeDeepCleaning.jpg"></div></div>
 <div class="title-row"><h2 class="title">Our Services</h2><a onclick="showScreen('allCatScreen')">See All ›</a></div>
 <div class="cat-grid" id="homeCats"></div>
-
-<div class="big-banner" onclick="showScreen('tailoringScreen')"><img src="Tailoring.jpg"><div><small>QUIQ TAILORING STUDIO</small><h2>Tailoring</h2><p>Perfect Fit, Stitched Quick!</p><p style="font-weight:400;font-size:12px">Blouses, Suits, Alterations and More</p><span>Book Tailor →</span></div></div>
-<div class="big-banner" onclick="showScreen('foodsScreen')"><img src="Foods.jpg"><div><small>QUIQ KITCHEN</small><h2>Foods</h2><p>Homemade, Fresh and Quick!</p><span>Order Now →</span></div></div>
-<div class="big-banner" onclick="showScreen('decorScreen')"><img src="Decoration.jpg"><div><small>QUIQ DECOR</small><h2>Decoration</h2><p>Party Ready, Quick!</p><span>Book Now →</span></div></div>
+<div class="big-banner" onclick="showScreen('tailoringScreen')"><img src="TailoringBannerFinal.jpg"><div><small>QUIQ TAILORING STUDIO</small><h2>Tailoring</h2><p>Perfect Fit, Stitched Quick!</p><p style="font-weight:400;font-size:12px">Blouses, Suits, Alterations and More</p><span>Book Tailor →</span></div></div>
+<div class="big-banner" onclick="showScreen('foodsScreen')"><img src="CateringBanner.jpg"><div><small>QUIQ KITCHEN</small><h2>Foods</h2><p>Homemade, Fresh and Quick!</p><span>Order Now →</span></div></div>
+<div class="big-banner" onclick="showScreen('decorScreen')"><img src="DecorationBanner.jpg"><div><small>QUIQ DECOR</small><h2>Decoration</h2><p>Party Ready, Quick!</p><span>Book Now →</span></div></div>
 <div class="trust">Verified Experts &nbsp;•&nbsp; On Time &nbsp;•&nbsp; Fair Price</div>
 </div>
 
 <div id="categoryScreen" class="screen"><div class="cat-page-head"><img id="catHeadImg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1 id="catHeadTitle"></h1></div><div class="svc-list" id="svcList"></div></div>
 <div id="allCatScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">All Categories</h2></div><div class="cat-grid" id="allCats"></div></div>
-<div id="foodsScreen" class="screen"><div class="cat-page-head"><img src="Foods.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Homemade Foods</h1></div><div class="chips" id="foodChips"></div><div class="svc-list" id="foodList"></div></div>
-<div id="decorScreen" class="screen"><div class="cat-page-head"><img src="Decoration.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Decoration</h1></div><div class="svc-list" id="decorList"></div></div>
-<div id="tailoringScreen" class="screen"><div class="cat-page-head"><img src="Tailoring.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Tailoring</h1></div><div class="svc-list" id="tailorList"></div></div>
+<div id="foodsScreen" class="screen"><div class="cat-page-head"><img src="CateringBanner.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Homemade Foods</h1></div><div class="chips" id="foodChips"></div><div class="svc-list" id="foodList"></div></div>
+<div id="decorScreen" class="screen"><div class="cat-page-head"><img src="DecorationBanner.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Decoration</h1></div><div class="svc-list" id="decorList"></div></div>
+<div id="tailoringScreen" class="screen"><div class="cat-page-head"><img src="TailoringBannerFinal.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Tailoring</h1></div><div class="svc-list" id="tailorList"></div></div>
 <div id="bookingsScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">My Bookings</h2></div><div class="svc-list" id="bookingList"></div></div>
 <div id="profileScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">Profile</h2></div><div class="profile-box" id="profileBox"></div><div style="padding:0 16px"><button class="btn" onclick="logout()">Logout</button></div></div>
 
@@ -131,24 +124,23 @@ h2.title{color:#3E220F;font-size:24px}.title-row a{color:#8A4A00;font-weight:700
 <select id="bookTime"><option>9 AM - 11 AM</option><option>11 AM - 1 PM</option><option>2 PM - 4 PM</option><option>4 PM - 6 PM</option><option>6 PM - 8 PM</option></select>
 <textarea id="custAddr" placeholder="Full address"></textarea><button class="btn" onclick="confirmBooking()">Confirm Booking</button>
 <button class="btn" style="margin-top:10px;background:#fff;color:#3E220F;border:1px solid #E8C97A" onclick="closeModal('bookModal')">Cancel</button></div></div>
-
 <div class="modal" id="mapModal"><div class="sheet"><h2>Select Location</h2><div id="map"></div><p id="mapAddr" style="font-weight:700;margin:8px 0">Tap on map to select</p>
 <button class="btn" onclick="saveLocation()">Save Location</button>
 <button class="btn" style="margin-top:10px;background:#fff;color:#3E220F;border:1px solid #E8C97A" onclick="closeModal('mapModal')">Cancel</button></div></div>
 
 <script>
 const CATS=[
-{id:'cleaning',name:'Cleaning',img:'Cleaning.jpg',items:[['Bathroom Cleaning',399,599],['Kitchen Cleaning',699,999],['Full Home Cleaning',1499,2199],['Sofa Cleaning',599,899]]},
-{id:'ac',name:'AC Repair',img:'AC.jpg',items:[['AC Service',499,799],['AC Repair',399,699],['Fridge Repair',449,749],['Washing Machine Repair',449,749]]},
-{id:'plumbing',name:'Plumbing',img:'Plumbing.jpg',items:[['Tap Repair',199,349],['Leakage Fix',349,599],['Blockage Removal',449,749]]},
+{id:'cleaning',name:'Cleaning',img:'HomeDeepCleaning.jpg',items:[['Bathroom Cleaning',399,599],['Kitchen Cleaning',699,999],['Full Home Cleaning',1499,2199],['Sofa Cleaning',599,899]]},
+{id:'ac',name:'AC Repair',img:'AcRepair.jpg',items:[['AC Service',499,799],['AC Repair',399,699],['Fridge Repair',449,749],['Washing Machine Repair',449,749]]},
+{id:'plumbing',name:'Plumbing',img:'Plumber.jpg',items:[['Tap Repair',199,349],['Leakage Fix',349,599],['Blockage Removal',449,749]]},
 {id:'electrician',name:'Electrician',img:'Electrician.jpg',items:[['Fan Repair',249,449],['Switch Board Repair',199,349],['Inverter Service',399,649]]},
-{id:'painting',name:'Painting',img:'Painting.jpg',items:[['1 Room Painting',2999,4499],['Full Home Painting',9999,14999],['Texture Wall',1499,2499]]},
+{id:'painting',name:'Painting',img:'HomePainting.jpg',items:[['1 Room Painting',2999,4499],['Full Home Painting',9999,14999],['Texture Wall',1499,2499]]},
 {id:'carpenter',name:'Carpenter',img:'Carpenter.jpg',items:[['Door Repair',349,599],['Furniture Repair',499,849],['Bed Repair',449,749]]},
 {id:'beauty',name:'Salon',img:'Beautician.jpg',items:[['Facial',799,1299],['Haircut at Home',299,499],['Waxing',499,899],['Bridal Makeup',4999,7999]]},
-{id:'pest',name:'Pest Control',img:'Pest.jpg',items:[['Cockroach Control',899,1399],['Termite Control',2499,3999],['Mosquito Control',799,1299]]}];
-const FOODS=[['Chicken Biryani','Biryani.jpg',249,'Biryani'],['Mutton Biryani','MuttonBiryani.jpg',349,'Biryani'],['Veg Biryani','VegBiryani.jpg',179,'Biryani'],['Butter Chicken','ButterChicken.jpg',299,'Main Course'],['Paneer Butter Masala','Paneer.jpg',229,'Main Course'],['Masala Dosa','Dosa.jpg',99,'South Indian'],['Idli Sambar','Idli.jpg',79,'South Indian'],['Chicken Kebab','Kebab.jpg',279,'Starters'],['Gulab Jamun','GulabJamun.jpg',99,'Desserts']];
-const DECOR=[['Birthday Decoration','Birthday.jpg',1999],['Balloon Decoration','Balloon.jpg',1499],['Wedding Decoration','Wedding.jpg',9999],['Baby Shower','BabyShower.jpg',2499]];
-const TAILOR=[['Blouse Stitching','Blouse.jpg',499],['Kurti Stitching','Kurti.jpg',699],['Lehenga Stitching','Lehenga.jpg',1999],['Alteration','Alteration.jpg',149]];
+{id:'pest',name:'Pest Control',img:'PestControl.jpg',items:[['Cockroach Control',899,1399],['Termite Control',2499,3999],['Mosquito Control',799,1299]]}];
+const FOODS=[['Chicken Biryani',249,'Biryani'],['Mutton Biryani',349,'Biryani'],['Veg Biryani',179,'Biryani'],['Butter Chicken',299,'Main Course'],['Paneer Butter Masala',229,'Main Course'],['Masala Dosa',99,'South Indian'],['Idli Sambar',79,'South Indian'],['Chicken Kebab',279,'Starters'],['Gulab Jamun',99,'Desserts']];
+const DECOR=[['Birthday Decoration',1999],['Balloon Decoration',1499],['Wedding Decoration',9999],['Baby Shower',2499]];
+const TAILOR=[['Blouse Stitching',499],['Kurti Stitching',699],['Lehenga Stitching',1999],['Alteration',149]];
 let selectedService=null,map=null,marker=null,selectedAddress='';
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');
 document.getElementById('bottomNav').classList.toggle('show',id!=='loginScreen'&&id!=='splashScreen');
@@ -160,11 +152,11 @@ function closeDrawer(){document.getElementById('drawer').classList.remove('open'
 function sendOtp(){let p=document.getElementById('phoneInput').value.trim();if(p.length!==10){alert('10 digit number dalo');return}localStorage.setItem('quiqPhone',p);document.getElementById('otpBox').style.display='block';alert('OTP hai 1234')}
 function verifyOtp(){if(document.getElementById('otpInput').value.trim()!=='1234'){alert('Galat OTP');return}localStorage.setItem('quiqLogin','1');showScreen('homeScreen')}
 function logout(){localStorage.removeItem('quiqLogin');closeDrawer();showScreen('loginScreen')}
-function catTile(c){return `<div class="cat-tile" onclick="openCategory('${c.id}')"><img src="${c.img}" onerror="this.src='Cleaning.jpg'"><b>${c.name}</b></div>`}
-function svcCard(name,img,price,old){return `<div class="svc"><img src="${img}" onerror="this.src='Cleaning.jpg'"><div class="svc-info"><h3>${name}</h3><p>Verified expert, on time service</p><div class="price"><s>Rs ${old}</s> <b>Rs ${price}</b></div><button class="book-btn" onclick="openBooking('${name}',${price})">Book</button></div></div>`}
+function catTile(c){return `<div class="cat-tile" onclick="openCategory('${c.id}')"><img src="${c.img}"><b>${c.name}</b></div>`}
+function svcCard(name,img,price,old){return `<div class="svc"><img src="${img}"><div class="svc-info"><h3>${name}</h3><p>Verified expert, on time service</p><div class="price"><s>Rs ${old}</s> <b>Rs ${price}</b></div><button class="book-btn" onclick="openBooking('${name}',${price})">Book</button></div></div>`}
 function openCategory(id){let c=CATS.find(x=>x.id===id);document.getElementById('catHeadImg').src=c.img;document.getElementById('catHeadTitle').textContent=c.name;
 document.getElementById('svcList').innerHTML=c.items.map(i=>svcCard(i[0],c.img,i[1],i[2])).join('');showScreen('categoryScreen')}
-function renderFoods(f){document.getElementById('foodList').innerHTML=FOODS.filter(x=>f==='All'||x[3]===f).map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('')}
+function renderFoods(f){document.getElementById('foodList').innerHTML=FOODS.filter(x=>f==='All'||x[2]===f).map(x=>svcCard(x[0],'Caterers.jpg',x[1],Math.round(x[1]*1.4))).join('')}
 function searchSvc(q){q=q.toLowerCase().trim();let box=document.getElementById('searchResults');if(!q){box.innerHTML='';return}let out=[];
 CATS.forEach(c=>c.items.forEach(i=>{if(i[0].toLowerCase().includes(q)||c.name.toLowerCase().includes(q))out.push(svcCard(i[0],c.img,i[1],i[2]))}));
 box.innerHTML='<div class="svc-list">'+(out.join('')||'<p>No service found</p>')+'</div>'}
@@ -185,8 +177,8 @@ fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+ll.lat+'&lo
 function saveLocation(){if(!selectedAddress){alert('Pehle map par tap karo');return}localStorage.setItem('quiqAddr',selectedAddress);document.getElementById('cityName').textContent=selectedAddress;closeModal('mapModal')}
 function init(){document.getElementById('homeCats').innerHTML=CATS.map(catTile).join('');document.getElementById('allCats').innerHTML=CATS.map(catTile).join('');
 document.getElementById('foodChips').innerHTML=['All','Biryani','Main Course','South Indian','Starters','Desserts'].map(f=>`<div class="chip" onclick="renderFoods('${f}')">${f}</div>`).join('');renderFoods('All');
-document.getElementById('decorList').innerHTML=DECOR.map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('');
-document.getElementById('tailorList').innerHTML=TAILOR.map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('');
+document.getElementById('decorList').innerHTML=DECOR.map(x=>svcCard(x[0],'DecorationBanner.jpg',x[1],Math.round(x[1]*1.4))).join('');
+document.getElementById('tailorList').innerHTML=TAILOR.map(x=>svcCard(x[0],'Tailoring.jpg',x[1],Math.round(x[1]*1.4))).join('');
 let a=localStorage.getItem('quiqAddr');if(a)document.getElementById('cityName').textContent=a;
 setTimeout(()=>showScreen(localStorage.getItem('quiqLogin')?'homeScreen':'loginScreen'),1800)}
 init();
