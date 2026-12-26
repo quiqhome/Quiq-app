@@ -1,374 +1,193 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiq Home Services</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#FFF6EC;color:#222;padding-bottom:96px;overflow-x:hidden}
-.screen{display:none;min-height:100vh}.screen.active{display:block}
-#splashScreen img{width:100%;height:100vh;object-fit:cover}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(180deg,#FFF9EF,#FFF1DC);color:#222;padding-bottom:104px}.screen{display:none;min-height:100vh}.screen.active{display:block}
+#splashScreen img{width:100%;height:100vh;object-fit:cover;display:block}
 .login-wrap{min-height:100vh;background:#2B1608 url('Login.jpg') top center/100% auto no-repeat;padding:96% 22px 20px}
 .card{background:#FFF6EC;border-radius:20px;padding:20px;border:1px solid #E8C97A;text-align:center}
 .phone-row{border:1px solid #E8C97A;border-radius:12px;background:#fff;margin-bottom:10px;padding:0 14px}
 .phone-row input{border:none;outline:none;padding:14px 0;width:100%;font-size:15px}
-.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#5A1300,#3E220F);color:#F5C518;font-size:16px;font-weight:800;cursor:pointer}
-.header{display:flex;align-items:center;gap:4px;padding:14px 16px;background:rgba(255,246,236,.96);position:sticky;top:0;z-index:20;border-bottom:1px solid #F0DFBB}
-.logo{display:flex;gap:9px;align-items:center}
-.logo .q{width:42px;height:42px;background:#3E220F;color:#F5C518;border:1px solid #E8C97A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;font-family:Georgia,serif}
-.logo h3{color:#3E220F;letter-spacing:2px;font-family:Georgia,serif;line-height:1.2}
-.logo small{font-size:8px;letter-spacing:1px;color:#8A6A3A;font-weight:800}
-.icon-btn{background:none;border:none;cursor:pointer;padding:6px;font-size:24px;color:#3E220F}
-#locLine{margin:12px 16px 0;padding:11px 14px;background:rgba(255,255,255,.5);border:1px solid #E8C97A;border-radius:14px;cursor:pointer;color:#3E220F;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
-.search{margin:14px 16px;background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px}
-.search input{border:none;outline:none;width:100%;font-size:15px}
-.slider{overflow:hidden;height:168px;margin:0 16px 16px;border-radius:24px}
-.slider-track{display:flex;width:1000%;height:100%;animation:slideQ 40s ease-in-out infinite}
-.slide{width:10%;flex-shrink:0;cursor:pointer}.slide img{width:100%;height:100%;object-fit:cover}
-@keyframes slideQ{0%,7%{transform:translateX(0)}10%,17%{transform:translateX(-10%)}20%,27%{transform:translateX(-20%)}30%,37%{transform:translateX(-30%)}40%,47%{transform:translateX(-40%)}50%,57%{transform:translateX(-50%)}60%,67%{transform:translateX(-60%)}70%,77%{transform:translateX(-70%)}80%,87%{transform:translateX(-80%)}90%,100%{transform:translateX(-90%)}}
-.offer{margin:0 16px 20px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(245,197,24,.6);display:flex;min-height:108px;cursor:pointer;position:relative}
-.offer-l{width:58%;padding:14px 18px;color:#3E220F}.offer-l small{letter-spacing:2px;color:#8A4A00;font-weight:800;font-size:10px}
-.offer-l h2{font-size:32px;font-family:Georgia,serif}.offer-l span{color:#8A4A00}
-.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover;opacity:.4}
-.booknow{position:absolute;right:14px;bottom:9px;background:#3E220F;color:#F5C518;font-weight:800;font-size:13px;padding:6px 13px;border-radius:20px}
-h2.title{padding:2px 16px 4px;color:#3E220F;font-size:23px;font-family:Georgia,serif}
-p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 16px 22px}
-.cat-tile{background:#fff;border:1px solid #E8C97A;border-radius:20px;padding:10px 6px 13px;text-align:center;cursor:pointer}
-.cat-tile img{width:100%;height:78px;object-fit:cover;border-radius:14px}
-.cat-tile b{display:block;margin-top:9px;font-size:13px;color:#3E220F}
-#categoryScreen .cat-grid{gap:10px;padding-bottom:14px}
-#categoryScreen .cat-tile{padding:7px 5px 9px;border-radius:16px}
-#categoryScreen .cat-tile img{height:52px}
-#categoryScreen .cat-tile b{font-size:12px;margin-top:6px}
-.trust-box{margin:0 16px 22px;padding:16px;border:1px solid #E8C97A;border-radius:18px;background:rgba(255,255,255,.45);color:#5A4632;font-size:13px;line-height:1.6}
-.trust-box b{color:#3E220F;display:block;margin-bottom:5px}
-.big-banner{margin:0 16px 16px;height:175px;border-radius:24px;overflow:hidden;position:relative;cursor:pointer}
-.big-banner img{width:100%;height:100%;object-fit:cover}
-.big-banner div{position:absolute;left:16px;bottom:15px;background:rgba(62,34,15,.92);color:#F5C518;padding:10px 16px;border-radius:20px;font-weight:800}
-.cat-head{position:relative;height:240px}.cat-head img{width:100%;height:100%;object-fit:cover}
-.cat-head .back{position:absolute;top:16px;left:16px;background:#3E220F;color:#F5C518;width:44px;height:44px;border-radius:50%;font-size:20px;border:1px solid #E8C97A;cursor:pointer}
-.cat-head h1{position:absolute;left:16px;bottom:16px;background:rgba(62,34,15,.92);color:#fff;padding:11px 18px;border-radius:14px;font-family:Georgia,serif}
-.svc-list{padding:16px;display:grid;gap:14px}
-.svc{background:#fff;border:1px solid #E8C97A;border-radius:20px;overflow:hidden;display:flex}
-.svc img{width:120px;height:136px;object-fit:cover}.svc-info{flex:1;padding:15px;min-width:0}
-.svc-info h3{color:#3E220F}.svc-info p{font-size:12px;color:#777;margin:5px 0}
-.price s{color:#999}.price b{font-size:17px;color:#5A1300}
-.book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 24px;border-radius:20px;font-weight:800;cursor:pointer}
-.bottom-nav{position:fixed;left:14px;right:14px;bottom:14px;background:rgba(62,34,15,.38);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:none;grid-template-columns:repeat(4,1fr);z-index:50;padding:12px 4px;border:1px solid rgba(245,197,24,.55);border-radius:28px}
-.bottom-nav.show{display:grid}
-.nav-item{text-align:center;color:#FFF6EC;font-size:12px;font-weight:700;cursor:pointer}
-.nav-item span{display:block;font-size:21px}.nav-item.active{color:#F5C518}
-.drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.18);z-index:90;display:none}
-.drawer-bg.open{display:block}
-.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:rgba(255,246,236,.38);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:91;transition:left .3s;overflow-y:auto}
-.drawer.open{left:0}
-.drawer-head{color:#fff;padding:26px 20px 20px;background:linear-gradient(150deg,rgba(62,34,15,.92),rgba(90,19,0,.92));text-align:center}
-.avatar{width:64px;height:64px;margin:0 auto;border-radius:18px;background:#3E220F;color:#F5C518;border:1px solid #E8C97A;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;font-family:Georgia,serif}
-.q-tag{color:#F5C518;font-weight:800;margin-top:8px}
-.drawer-head h3{margin-top:12px}.drawer-head p{color:#F5D9A8;font-size:13px}
-.menu-item{display:flex;justify-content:space-between;padding:16px 20px;cursor:pointer;border-bottom:1px solid rgba(200,169,106,.45);color:#3E220F;font-weight:700}
-.wrap{padding:16px}
-.acc-card{background:rgba(255,255,255,.12);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(245,197,24,.7);color:#3E220F;border-radius:20px;padding:16px;margin-bottom:12px}
-.acc-id{font-size:28px;font-weight:900;color:#5A1300;font-family:Georgia,serif}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:17px;text-align:center;color:#8A6A3A;font-size:13px;font-weight:700}
-.stat b{font-size:27px;color:#3E220F;display:block}
-.book-card{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:16px;margin-bottom:11px}
-.sid{font-weight:900;color:#5A1300}
-.status{float:right;background:#FFE9C7;color:#8A4A00;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:800}
-.modal{position:fixed;inset:0;background:rgba(43,22,8,.25);display:none;align-items:flex-end;z-index:99}
-.modal.open{display:flex}
-.sheet{background:rgba(255,246,236,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);width:100%;border-radius:26px 26px 0 0;padding:24px;max-height:94vh;overflow-y:auto;overflow-x:hidden}
-.sheet h2{color:#3E220F;font-family:Georgia,serif}
-.sheet p,.sheet li{font-size:14px;line-height:1.7;color:#444}.sheet ul{padding-left:19px}
-.small-input{width:100%;padding:14px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:rgba(255,255,255,.72);outline:none;font-size:15px}
-textarea.small-input{height:52px;resize:none}
-label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 0 2px}
-.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:1.5px solid #3E220F;color:#3E220F;background:rgba(255,255,255,.65);padding:9px 15px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer}
-.chip.sel{background:#3E220F;color:#F5C518}
-.dish{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.65);border:1px solid #E8C97A;border-radius:15px;padding:9px;margin-bottom:9px}
-.dish img{width:58px;height:58px;object-fit:cover;border-radius:11px}
-.dish b{flex:1;color:#3E220F;font-size:14px}
-.add-btn{background:#3E220F;color:#F5C518;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
-.add-btn.added{background:#2E7D32;color:#fff}
-.offer-row{display:flex;gap:8px;margin:7px 0}
-.offer-row input{flex:1;min-width:0;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:rgba(255,255,255,.72);outline:none;text-transform:uppercase}
-.offer-row button{background:#3E220F;color:#F5C518;border:none;padding:0 22px;border-radius:13px;font-weight:800;cursor:pointer}
-.loc-btn{width:100%;padding:13px;margin:2px 0 8px;border:1.5px solid #3E220F;border-radius:13px;background:rgba(62,34,15,.85);color:#F5C518;font-weight:800;cursor:pointer}
-.loc-msg{font-size:13px;font-weight:700;color:#2E7D32}
-.map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}
-.map-modal.open{display:flex}#map{flex:1;min-height:300px}
-.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#7A3B00,#3E220F);color:#F5C518;font-size:16px;font-weight:800;cursor:pointer}
+.header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 8px}
+.logo{display:flex;gap:8px;align-items:center}.logo .q{font-size:58px;line-height:.8;font-weight:900;font-family:Georgia,serif;color:#6B3400}
+.logo h3{color:#4A2400;letter-spacing:2px;font-family:Georgia,serif;font-size:38px;line-height:1}.logo small{font-size:8px;letter-spacing:2px;color:#B07A1E;font-weight:800}
+.bell{width:52px;height:52px;border-radius:50%;background:#fff;border:none;box-shadow:0 6px 18px rgba(62,34,15,.15);cursor:pointer;position:relative}
+.bell svg{width:26px;height:26px;stroke:#8A4A00;fill:none;stroke-width:2}.bell:after{content:'';position:absolute;top:10px;right:12px;width:9px;height:9px;background:#E65100;border-radius:50%}
+.menu-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:none;box-shadow:0 6px 18px rgba(62,34,15,.15);cursor:pointer;font-size:20px;color:#6B3400}
+#locLine{display:flex;align-items:center;gap:10px;margin:10px 18px 0;padding:12px 16px;width:62%;background:#fff;border-radius:20px;cursor:pointer;color:#3E220F;box-shadow:0 6px 18px rgba(62,34,15,.08)}
+#locLine svg{width:24px;height:24px;stroke:#B35C00;fill:#B35C00;flex-shrink:0}
+#locLine b{font-size:17px;display:block}#cityName{display:block;font-size:13px;color:#7A5A35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.search{margin:16px 18px;background:#fff;border:1px solid #F0DFBB;border-radius:20px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(62,34,15,.08)}
+.search svg{width:22px;height:22px;stroke:#8A6A3A;fill:none;stroke-width:2}.search input{border:none;outline:none;width:100%;font-size:15px;background:none}
+.filter{width:48px;height:42px;border:none;border-radius:14px;background:linear-gradient(135deg,#A85B00,#6B3400);color:#fff;font-size:18px;cursor:pointer}
+.slider{overflow:hidden;height:190px;margin:0 18px 16px;border-radius:24px;box-shadow:0 10px 24px rgba(62,34,15,.2)}
+.slider-track{display:flex;width:300%;height:100%;animation:slideQ 12s ease-in-out infinite}
+.slide{width:33.333%;height:100%;flex-shrink:0;position:relative;cursor:pointer;background:linear-gradient(100deg,#3E1D00 55%,#8A4A00)}
+.slide img{position:absolute;right:0;top:0;width:48%;height:100%;object-fit:cover}
+.slide div{position:absolute;left:18px;top:18px;width:58%;color:#fff;z-index:2}.slide small{letter-spacing:2px;color:#F5C518;font-weight:800;font-size:10px}
+.slide h2{font-size:25px;line-height:1.15;margin:8px 0}.slide h2 i{color:#F5C518;font-family:Georgia,serif}.slide p{font-size:12px}
+.slide span{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#F5C518,#D99A00);color:#3E220F;font-weight:800;padding:9px 16px;border-radius:20px;font-size:13px}
+@keyframes slideQ{0%,28%{transform:translateX(0)}33%,61%{transform:translateX(-33.333%)}66%,94%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
+.offer{margin:0 18px 20px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#FFE9C4,#FFF6EC);border:1px solid #F0DFBB;display:flex;min-height:104px;cursor:pointer;position:relative;box-shadow:0 8px 20px rgba(62,34,15,.08)}
+.offer-l{width:62%;padding:16px 18px;color:#3E220F}.offer-l h2{font-size:34px;color:#6B3400}.offer-l h2 span{color:#C47A00}.offer-l p{font-size:13px}
+.offer-l small{display:inline-block;margin-top:8px;border:1px dashed #C47A00;padding:5px 10px;border-radius:12px;font-weight:700}
+.offer-r{width:38%}.offer-r img{width:100%;height:100%;object-fit:cover}
+.title-row{display:flex;justify-content:space-between;align-items:center;padding:2px 18px 12px}
+h2.title{color:#3E220F;font-size:24px}.title-row a{color:#8A4A00;font-weight:700;cursor:pointer}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:0 18px 22px}
+.cat-tile{text-align:center;cursor:pointer}.cat-tile img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 8px 18px rgba(62,34,15,.18);background:#fff}
+.cat-tile b{display:block;margin-top:8px;font-size:12px;color:#3E220F}
+.big-banner{margin:0 18px 16px;height:175px;border-radius:24px;overflow:hidden;position:relative;cursor:pointer;background:linear-gradient(90deg,#FFE9C4,#FFF6EC);box-shadow:0 8px 20px rgba(62,34,15,.1)}
+.big-banner img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover}
+.big-banner div{position:absolute;left:18px;top:16px;width:60%;z-index:2;color:#3E220F}
+.big-banner small{letter-spacing:2px;color:#B07A1E;font-weight:800;font-size:9px}.big-banner h2{font-size:32px;margin:4px 0}.big-banner p{font-size:13px;font-weight:700}
+.big-banner span{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#A85B00,#6B3400);color:#fff;font-weight:800;padding:10px 16px;border-radius:20px;font-size:13px}
+.trust{margin:0 18px 16px;background:linear-gradient(135deg,#7A3B00,#3E220F);color:#FFF6EC;border-radius:20px;padding:16px;text-align:center;font-weight:700}
+.cat-page-head{position:relative;height:240px}.cat-page-head img{width:100%;height:100%;object-fit:cover}
+.cat-page-head .back{position:absolute;top:16px;left:16px;background:#3E220F;color:#F5C518;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;border:1px solid #E8C97A}
+.cat-page-head h1{position:absolute;left:16px;bottom:16px;background:rgba(62,34,15,.92);color:#fff;padding:11px 18px;border-radius:14px;font-family:Georgia,serif}
+.svc-list{padding:16px;display:grid;gap:14px}.svc{background:#fff;border:1px solid #E8C97A;border-radius:20px;overflow:hidden;display:flex}
+.svc img{width:120px;height:136px;object-fit:cover}.svc-info{flex:1;padding:15px}.svc-info h3{color:#3E220F}.svc-info p{font-size:12px;color:#777;margin:5px 0}
+.price s{color:#999}.price b{font-size:17px;color:#5A1300}.book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 24px;border-radius:20px;font-weight:800;cursor:pointer}
+.bottom-nav{position:fixed;left:14px;right:14px;bottom:14px;background:linear-gradient(135deg,#8A4A00,#3E1D00);display:none;grid-template-columns:repeat(5,1fr);z-index:50;padding:10px 6px;border-radius:30px;box-shadow:0 14px 32px rgba(43,22,8,.35)}
+.bottom-nav.show{display:grid}.nav-item{text-align:center;color:#FFE9C4;font-size:11px;font-weight:700;cursor:pointer;padding:8px 2px;border-radius:22px}
+.nav-item svg{width:25px;height:25px;display:block;margin:0 auto 3px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#F5C518;background:rgba(245,197,24,.18)}
+.drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.25);z-index:90;display:none}.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;left:-86%;width:78%;max-width:300px;height:100%;background:#FFF6EC;z-index:91;transition:left .3s;overflow-y:auto;box-shadow:8px 0 32px rgba(43,22,8,.22)}.drawer.open{left:0}
+.drawer-head{color:#fff;padding:30px 20px 22px;background:linear-gradient(150deg,#3E220F,#5A1300)}
+.drawer-head h2{font-family:Georgia,serif;letter-spacing:3px;color:#F5C518}.drawer a{display:block;padding:15px 20px;color:#3E220F;font-weight:700;text-decoration:none;border-bottom:1px solid #F0DFBB;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:flex-end}.modal.open{display:flex}
+.sheet{background:#FFF6EC;width:100%;border-radius:24px 24px 0 0;padding:20px;max-height:92vh;overflow:auto}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #E8C97A;border-radius:12px;background:#fff}
+#map{height:300px;border-radius:16px;margin:10px 0;z-index:1}
+.profile-box{margin:16px;background:rgba(62,34,15,.38);backdrop-filter:blur(18px);border:1px solid rgba(245,197,24,.55);border-radius:24px;padding:22px;color:#3E220F}
+.chips{display:flex;gap:8px;overflow:auto;padding:0 16px 12px}.chip{white-space:nowrap;background:#fff;border:1px solid #E8C97A;border-radius:20px;padding:8px 14px;cursor:pointer;font-weight:700;color:#3E220F}
 </style></head><body>
-<div id="splashScreen" class="screen active"><img src="Logo.jpg"></div>
+
+<div id="splashScreen" class="screen active"><img src="Splash.jpg" onerror="this.src='Login.jpg'"></div>
 <div id="loginScreen" class="screen"><div class="login-wrap"><div class="card">
-<h2 style="color:#4A1505;font-family:Georgia,serif">Welcome</h2>
-<p style="color:#666;font-size:13px;margin:7px 0 14px">Enter your name and mobile number</p>
-<div class="phone-row"><input id="userName" placeholder="Full Name"></div>
-<div class="phone-row"><input id="userPhone" type="tel" maxlength="10" placeholder="Mobile Number"></div>
-<button class="btn" onclick="enterApp()">Continue</button></div></div></div>
+<h2 style="color:#3E220F;font-family:Georgia,serif">Welcome to QUIQ</h2><p style="color:#8A6A3A;margin:8px 0 16px">QUIQ KAREGA KAAM QUICK</p>
+<div class="phone-row"><input id="phoneInput" type="tel" maxlength="10" placeholder="Enter 10 digit mobile number"></div>
+<button class="btn" onclick="sendOtp()">Send OTP</button>
+<div id="otpBox" style="display:none;margin-top:14px"><div class="phone-row"><input id="otpInput" type="tel" maxlength="4" placeholder="Enter OTP 1234"></div>
+<button class="btn" onclick="verifyOtp()">Verify and Continue</button></div></div></div></div>
+
 <div id="homeScreen" class="screen">
-<div class="header"><button class="icon-btn" onclick="openDrawer()">&#9776;</button>
-<div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>QUIQ KAREGA KAAM QUICK</small></div></div></div>
-<div id="locLine" onclick="openMap()"><span id="cityName">Select your location</span><b style="color:#8A4A00">Change</b></div>
-<div class="search"><input id="searchInput" placeholder="Search for services" oninput="doSearch()"></div>
-<div id="homeBody">
-<div class="slider"><div class="slider-track" id="sliderTrack"></div></div>
-<div class="offer" onclick="openCat('appliance')"><div class="offer-l"><small>LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>On your first 3 services</p><p>Use code: <b>FIRST30</b></p></div>
-<div class="offer-r"><img src="AcRepair.jpg"></div><span class="booknow">Book Now &#8250;</span></div>
-<h2 class="title">Our Services</h2><p class="sub">Premium care for your home, by verified experts</p>
+<div class="header"><div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>QUIQ KAREGA KAAM QUICK</small></div></div>
+<div style="display:flex;gap:8px"><button class="menu-btn" onclick="openDrawer()">☰</button>
+<button class="bell" onclick="alert('Koi new notification nahi hai')"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 3H4l2-3z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></button></div></div>
+
+<div id="locLine" onclick="openMap()"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/></svg>
+<div style="flex:1"><b>Home ⌄</b><span id="cityName">Select your location</span></div><span>›</span></div>
+
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="searchInput" placeholder="Search for services..." oninput="searchSvc(this.value)"><button class="filter">≋</button></div>
+<div id="searchResults"></div>
+
+<div class="slider"><div class="slider-track">
+<div class="slide" onclick="openCategory('cleaning')"><img src="Cleaning.jpg"><div><small>SLIDING OFFER</small><h2>Book Any Service, Get It Done <i>Quick!</i></h2><p>Trusted pros at your doorstep</p><span>Book Now →</span></div></div>
+<div class="slide" onclick="openCategory('ac')"><img src="AC.jpg"><div><small>SLIDING OFFER</small><h2>AC Service, Get It Done <i>Quick!</i></h2><p>Verified pros at your doorstep</p><span>Book Now →</span></div></div>
+<div class="slide" onclick="openCategory('beauty')"><img src="Beautician.jpg"><div><small>SLIDING OFFER</small><h2>Salon at Home, Get It Done <i>Quick!</i></h2><p>Trusted pros at your doorstep</p><span>Book Now →</span></div></div>
+</div></div>
+
+<div class="offer" onclick="openCategory('cleaning')"><div class="offer-l"><h2>30% <span>OFF</span></h2><p>On your first booking</p><small>Use code: QUIQ30</small></div><div class="offer-r"><img src="Cleaning.jpg"></div></div>
+
+<div class="title-row"><h2 class="title">Our Services</h2><a onclick="showScreen('allCatScreen')">See All ›</a></div>
 <div class="cat-grid" id="homeCats"></div>
-<div class="big-banner" onclick="openCat('tailoring')"><img src="TailoringBannerFinal.jpg"><div>Tailoring | 20% OFF</div></div>
-<div class="big-banner" onclick="openCat('catering')"><img src="CateringBanner.jpg"><div>Catering</div></div>
-<div class="big-banner" onclick="openCat('decoration')"><img src="DecorationBanner.jpg"><div>Decoration</div></div>
-</div><div id="searchResults" class="svc-list" style="display:none"></div></div>
-<div id="categoryScreen" class="screen">
-<div class="header"><button class="icon-btn" onclick="openDrawer()">&#9776;</button>
-<div class="logo"><div class="q">Q</div><div><h3>Categories</h3><small>QUIQ KAREGA KAAM QUICK</small></div></div></div>
-<h2 class="title" style="padding-top:16px">Categories</h2><p class="sub">Select a category to view services</p>
-<div class="cat-grid" id="allCats"></div>
-<div class="trust-box"><b>Trusted Home Services, Done Right</b>Every Quiq professional is verified, trained and rated by real customers. Transparent pricing, on-time arrival and a service guarantee on every booking.</div></div>
-<div id="catPageScreen" class="screen"><div class="cat-head"><img id="catImg">
-<button class="back" onclick="goTab('category')">&#8592;</button><h1 id="catTitle"></h1></div>
-<div class="svc-list" id="catServices"></div></div>
-<div id="bookingScreen" class="screen">
-<div class="header"><button class="icon-btn" onclick="openDrawer()">&#9776;</button>
-<div class="logo"><div class="q">Q</div><div><h3>My Bookings</h3><small>QUIQ</small></div></div></div>
-<div class="wrap" id="bookingList"></div></div>
-<div id="profileScreen" class="screen">
-<div class="header"><button class="icon-btn" onclick="openDrawer()">&#9776;</button>
-<div class="logo"><div class="q">Q</div><div><h3>Profile</h3><small>QUIQ</small></div></div></div>
-<div class="wrap"><div class="acc-card"><small style="font-weight:800;letter-spacing:2px">CLIENT ID</small>
-<div class="acc-id" id="accId">Q-1089</div><h3 id="accName" style="margin-top:8px"></h3>
-<p id="accPhone"></p><p id="accSince" style="font-size:13px"></p>
-<p style="margin-top:14px"><b>Home Address</b><br><span id="accAddress">No address saved yet</span></p></div>
-<div class="stats"><div class="stat"><b id="stTotal">0</b>Total Bookings</div>
-<div class="stat"><b id="stDone">0</b>Completed</div>
-<div class="stat"><b id="stOngoing">0</b>In Progress</div>
-<div class="stat"><b id="stCancel">0</b>Cancelled</div></div>
-<button class="btn" style="margin-top:16px" onclick="doLogout()">Logout</button></div></div>
+
+<div class="big-banner" onclick="showScreen('tailoringScreen')"><img src="Tailoring.jpg"><div><small>QUIQ TAILORING STUDIO</small><h2>Tailoring</h2><p>Perfect Fit, Stitched Quick!</p><p style="font-weight:400;font-size:12px">Blouses, Suits, Alterations and More</p><span>Book Tailor →</span></div></div>
+<div class="big-banner" onclick="showScreen('foodsScreen')"><img src="Foods.jpg"><div><small>QUIQ KITCHEN</small><h2>Foods</h2><p>Homemade, Fresh and Quick!</p><span>Order Now →</span></div></div>
+<div class="big-banner" onclick="showScreen('decorScreen')"><img src="Decoration.jpg"><div><small>QUIQ DECOR</small><h2>Decoration</h2><p>Party Ready, Quick!</p><span>Book Now →</span></div></div>
+<div class="trust">Verified Experts &nbsp;•&nbsp; On Time &nbsp;•&nbsp; Fair Price</div>
+</div>
+
+<div id="categoryScreen" class="screen"><div class="cat-page-head"><img id="catHeadImg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1 id="catHeadTitle"></h1></div><div class="svc-list" id="svcList"></div></div>
+<div id="allCatScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">All Categories</h2></div><div class="cat-grid" id="allCats"></div></div>
+<div id="foodsScreen" class="screen"><div class="cat-page-head"><img src="Foods.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Homemade Foods</h1></div><div class="chips" id="foodChips"></div><div class="svc-list" id="foodList"></div></div>
+<div id="decorScreen" class="screen"><div class="cat-page-head"><img src="Decoration.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Decoration</h1></div><div class="svc-list" id="decorList"></div></div>
+<div id="tailoringScreen" class="screen"><div class="cat-page-head"><img src="Tailoring.jpg"><button class="back" onclick="showScreen('homeScreen')">←</button><h1>Tailoring</h1></div><div class="svc-list" id="tailorList"></div></div>
+<div id="bookingsScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">My Bookings</h2></div><div class="svc-list" id="bookingList"></div></div>
+<div id="profileScreen" class="screen"><div class="title-row" style="margin-top:20px"><h2 class="title">Profile</h2></div><div class="profile-box" id="profileBox"></div><div style="padding:0 16px"><button class="btn" onclick="logout()">Logout</button></div></div>
+
 <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
-<div class="drawer" id="drawer"><div class="drawer-head"><div class="avatar">Q</div>
-<div class="q-tag">Quiq karega kaam quick</div>
-<h3 id="drawerName">Guest</h3><p id="drawerId"></p><p id="drawerPhone"></p></div>
-<div id="drawerMenu"></div></div>
-<div class="bottom-nav" id="bottomNav">
-<div class="nav-item" id="nav-home" onclick="goTab('home')"><span>&#8962;</span>Home</div>
-<div class="nav-item" id="nav-category" onclick="goTab('category')"><span>&#8862;</span>Category</div>
-<div class="nav-item" id="nav-booking" onclick="goTab('booking')"><span>&#9776;</span>Booking</div>
-<div class="nav-item" id="nav-profile" onclick="goTab('profile')"><span>&#9786;</span>Profile</div></div>
-<div class="modal" id="infoModal"><div class="sheet"><h2 id="infoTitle"></h2>
-<div id="infoBody" style="margin:12px 0"></div>
-<button class="btn" onclick="closeModal('infoModal')">Close</button></div></div>
-<div class="modal" id="bookModal"><div class="sheet"><h2 id="bookTitle"></h2>
-<p id="bookPrice" style="font-weight:800;color:#5A1300"></p>
-<label class="fl">Full Name</label><input class="small-input" id="bookName">
-<label class="fl">Mobile Number</label><input class="small-input" id="bookPhone" type="tel" maxlength="10">
-<label class="fl">Service Address</label><textarea class="small-input" id="bookAddress"></textarea>
-<button class="loc-btn" onclick="useGPS('bookAddress','bookLocMsg')">Use My Current Location</button>
-<p class="loc-msg" id="bookLocMsg"></p>
-<label class="fl">Date</label><input class="small-input" id="bookDate" type="date">
-<label class="fl">Time</label><div class="chip-row" id="timeChips"></div>
-<label class="fl">Offer Code</label><div class="offer-row"><input id="offerCode" placeholder="FIRST30">
-<button onclick="applyOffer()">Apply</button></div><p id="offerMsg" style="font-size:13px;font-weight:700"></p>
-<p id="finalPrice" style="font-weight:900;color:#3E220F;margin:8px 0"></p>
-<button class="btn" onclick="confirmBooking()">Confirm Booking</button>
-<button class="btn" style="background:#fff;color:#3E220F;margin-top:9px" onclick="closeModal('bookModal')">Cancel</button></div></div>
-<div class="modal" id="caterModal"><div class="sheet"><h2>Catering</h2>
-<p>Select dishes for your event</p><div id="dishList" style="margin:12px 0"></div>
-<label class="fl">Full Name</label><input class="small-input" id="caterName">
-<label class="fl">Mobile Number</label><input class="small-input" id="caterPhone" type="tel" maxlength="10">
-<label class="fl">Event Address</label><textarea class="small-input" id="caterAddress"></textarea>
-<button class="loc-btn" onclick="useGPS('caterAddress','caterLocMsg')">Use My Current Location</button>
-<p class="loc-msg" id="caterLocMsg"></p>
-<label class="fl">Guests</label><input class="small-input" id="caterGuests" type="number">
-<label class="fl">Date</label><input class="small-input" id="caterDate" type="date">
-<button class="btn" onclick="confirmCatering()">Confirm Catering</button>
-<button class="btn" style="background:#fff;color:#3E220F;margin-top:9px" onclick="closeModal('caterModal')">Cancel</button></div></div>
-<div class="modal" id="tailorModal"><div class="sheet"><h2>Tailoring</h2><p>20% OFF on stitching</p>
-<label class="fl">Garment Type</label><div class="chip-row" id="garmentChips"></div>
-<label class="fl">Full Name</label><input class="small-input" id="tailorName">
-<label class="fl">Mobile Number</label><input class="small-input" id="tailorPhone" type="tel" maxlength="10">
-<label class="fl">Pickup Address</label><textarea class="small-input" id="tailorAddress"></textarea>
-<button class="loc-btn" onclick="useGPS('tailorAddress','tailorLocMsg')">Use My Current Location</button>
-<p class="loc-msg" id="tailorLocMsg"></p>
-<label class="fl">Date</label><input class="small-input" id="tailorDate" type="date">
-<button class="btn" onclick="confirmTailoring()">Confirm Tailoring</button>
-<button class="btn" style="background:#fff;color:#3E220F;margin-top:9px" onclick="closeModal('tailorModal')">Cancel</button></div></div>
-<div class="map-modal" id="mapModal"><div class="map-head"><span>Select Location</span>
-<span onclick="closeMap()" style="cursor:pointer">Close</span></div><div id="map"></div>
-<div style="padding:16px;background:#FFF6EC">
-<p id="mapAddr" style="font-weight:700;color:#3E220F;margin-bottom:11px">Tap on the map to select your location</p>
-<button class="loc-btn" onclick="useGPS(null,'mapAddr')">Use My Current Location</button>
-<button class="btn" onclick="confirmLoc()">Confirm Location</button></div></div>
+<div class="drawer" id="drawer"><div class="drawer-head"><h2>QUIQ</h2><p>QUIQ KAREGA KAAM QUICK</p><p id="drawerPhone" style="margin-top:10px"></p></div>
+<a onclick="navTo('homeScreen')">Home</a><a onclick="navTo('allCatScreen')">Categories</a><a onclick="navTo('foodsScreen')">Homemade Foods</a><a onclick="navTo('decorScreen')">Decoration</a><a onclick="navTo('tailoringScreen')">Tailoring</a><a onclick="navTo('bookingsScreen')">My Bookings</a><a onclick="navTo('profileScreen')">Profile</a><a onclick="closeDrawer();openMap()">Change Location</a><a onclick="logout()">Logout</a></div>
+
+<nav class="bottom-nav" id="bottomNav">
+<div class="nav-item active" data-s="homeScreen" onclick="navTo('homeScreen')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+<div class="nav-item" data-s="allCatScreen" onclick="navTo('allCatScreen')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Category</div>
+<div class="nav-item" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</div>
+<div class="nav-item" data-s="bookingsScreen" onclick="navTo('bookingsScreen')"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M5 10h14M9 3v4M15 3v4"/></svg>Booking</div>
+<div class="nav-item" data-s="profileScreen" onclick="navTo('profileScreen')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</div>
+</nav>
+
+<div class="modal" id="bookModal"><div class="sheet"><h2 id="bookTitle"></h2><p id="bookPrice" style="color:#8A4A00;font-weight:800;margin:6px 0"></p>
+<input id="custName" placeholder="Your name"><input id="custPhone" placeholder="Mobile number"><input type="date" id="bookDate">
+<select id="bookTime"><option>9 AM - 11 AM</option><option>11 AM - 1 PM</option><option>2 PM - 4 PM</option><option>4 PM - 6 PM</option><option>6 PM - 8 PM</option></select>
+<textarea id="custAddr" placeholder="Full address"></textarea><button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+<button class="btn" style="margin-top:10px;background:#fff;color:#3E220F;border:1px solid #E8C97A" onclick="closeModal('bookModal')">Cancel</button></div></div>
+
+<div class="modal" id="mapModal"><div class="sheet"><h2>Select Location</h2><div id="map"></div><p id="mapAddr" style="font-weight:700;margin:8px 0">Tap on map to select</p>
+<button class="btn" onclick="saveLocation()">Save Location</button>
+<button class="btn" style="margin-top:10px;background:#fff;color:#3E220F;border:1px solid #E8C97A" onclick="closeModal('mapModal')">Cancel</button></div></div>
+
 <script>
-var WA='918951889729';
-var cats=[
-['cleaning','Cleaning','Banner1.jpg'],['appliance','AC & Appliance','AcRepair.jpg'],
-['plumbing','Plumbing','Banner3.jpg'],['electrician','Electrician','Electrician.jpg'],
-['painting','Painting','Banner5.jpg'],['carpenter','Carpenter','Carpenter.jpg'],
-['salon','Salon','Banner7.jpg'],['pest','Pest Control','PestControl.jpg'],
-['tailoring','Tailoring','Tailoring.jpg'],['catering','Catering','Catering.jpg'],
-['decoration','Decoration','Decoration.jpg'],['packers','Packers & Movers','Banner10.jpg']];
-var svcs=[
-['cleaning','Full Home Deep Cleaning','Complete deep cleaning',2499,3999,'Banner1.jpg'],
-['cleaning','Bathroom Cleaning','Deep cleaning and sanitisation',499,799,'Banner1.jpg'],
-['cleaning','Kitchen Cleaning','Degreasing and deep cleaning',899,1399,'Banner1.jpg'],
-['appliance','AC Service','Foam jet AC service',599,999,'AcRepair.jpg'],
-['appliance','AC Repair','Repair and gas refill',499,899,'AcRepair.jpg'],
-['appliance','Washing Machine Repair','Repair for all brands',399,699,'AcRepair.jpg'],
-['plumbing','Tap Repair','Leakage and fitting repair',199,349,'Banner3.jpg'],
-['plumbing','Blockage Removal','Drain blockage removal',399,649,'Banner3.jpg'],
-['electrician','Fan Repair','Fan repair and installation',249,449,'Electrician.jpg'],
-['electrician','Switch & Socket Repair','Switch board repair',149,299,'Electrician.jpg'],
-['painting','Full Home Painting','Premium painting with warranty',9999,14999,'Banner5.jpg'],
-['painting','1 Room Painting','Single room painting',2999,4499,'Banner5.jpg'],
-['carpenter','Furniture Repair','Door, bed and furniture repair',349,599,'Carpenter.jpg'],
-['salon','Haircut at Home','Haircut by expert stylist',299,499,'Banner7.jpg'],
-['salon','Facial & Cleanup','Glow facial at home',799,1299,'Banner7.jpg'],
-['pest','Cockroach Control','Gel treatment, safe for kids',899,1399,'PestControl.jpg'],
-['pest','Full Home Pest Control','Complete pest protection',1499,2299,'PestControl.jpg'],
-['decoration','Birthday Decoration','Balloon and theme decoration',1999,2999,'Decoration.jpg'],
-['decoration','Wedding Decoration','Stage and venue decoration',14999,21999,'Decoration.jpg'],
-['packers','Home Shifting','Safe packing and moving',4999,7999,'Banner10.jpg']];
-var dishes=[['Chicken Biryani',220],['Mutton Biryani',320],['Veg Biryani',160],
-['Butter Chicken',280],['Paneer Butter Masala',240],['Dal Tadka',160],
-['Jeera Rice',140],['Butter Naan',50],['Gulab Jamun',80],['Chicken Kebab',260]];
-var cur=null,selTime='',selGarment='',discount=0,selDishes={};
-var savedLoc=JSON.parse(localStorage.getItem('quiq_location')||'null');
-function $(id){return document.getElementById(id)}
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$(id).classList.add('active');window.scrollTo(0,0)}
-function goTab(t){closeDrawer();show(t+'Screen');
-document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
-if($('nav-'+t))$('nav-'+t).classList.add('active');
-if(t==='booking')renderBookings();if(t==='profile')renderProfile()}
-function enterApp(){var n=$('userName').value.trim(),p=$('userPhone').value.trim();
-if(!n)return alert('Please enter your name');
-if(p.length!==10)return alert('Please enter 10 digit mobile number');
-localStorage.setItem('quiq_user',JSON.stringify({name:n,phone:p,id:'Q-'+Math.floor(1000+Math.random()*9000),since:new Date().toDateString()}));startApp()}
-function startApp(){$('bottomNav').classList.add('show');renderAll();goTab('home');
-if(savedLoc)$('cityName').innerText=savedLoc.addr.split(',').slice(0,2).join(',')}
-function doLogout(){localStorage.removeItem('quiq_user');$('bottomNav').classList.remove('show');show('loginScreen')}
-function openDrawer(){$('drawer').classList.add('open');$('drawerBg').classList.add('open')}
-function closeDrawer(){$('drawer').classList.remove('open');$('drawerBg').classList.remove('open')}
-function closeModal(id){$(id).classList.remove('open')}
-function tile(c){return '<div class="cat-tile" onclick="openCat(\''+c[0]+'\')"><img src="'+c[2]+'"><b>'+c[1]+'</b></div>'}
-function card(s,i){return '<div class="svc"><img src="'+s[5]+'"><div class="svc-info"><h3>'+s[1]+'</h3><p>'+s[2]+'</p><p class="price"><s>Rs.'+s[4]+'</s> <b>Rs.'+s[3]+'</b></p><button class="book-btn" onclick="openBooking('+i+')">Book</button></div></div>'}
-function renderAll(){var u=JSON.parse(localStorage.getItem('quiq_user')||'{}');
-$('drawerName').innerText=u.name||'Guest';$('drawerId').innerText=u.id||'';$('drawerPhone').innerText=u.phone||'';
-$('sliderTrack').innerHTML=cats.slice(0,10).map(function(c,i){return '<div class="slide" onclick="openCat(\''+c[0]+'\')"><img src="Banner'+(i+1)+'.jpg"></div>'}).join('');
-$('homeCats').innerHTML=cats.slice(0,9).map(tile).join('');
-$('allCats').innerHTML=cats.map(tile).join('');
-var menu=[['Home',"goTab('home')"],['Categories',"goTab('category')"],['My Bookings',"goTab('booking')"],['Profile',"goTab('profile')"],['About Us',"openInfo('about')"],['Terms & Conditions',"openInfo('terms')"],['Privacy Policy',"openInfo('privacy')"],['Refund Policy',"openInfo('refund')"],['Contact Us',"openInfo('contact')"],['Logout','doLogout()']];
-$('drawerMenu').innerHTML=menu.map(function(m){return '<div class="menu-item" onclick="'+m[1]+'">'+m[0]+'<span>&#8250;</span></div>'}).join('');
-$('timeChips').innerHTML=['9 AM','11 AM','1 PM','3 PM','5 PM','7 PM'].map(function(t){return '<span class="chip" onclick="pick(this,\'time\',\''+t+'\')">'+t+'</span>'}).join('');
-$('garmentChips').innerHTML=['Blouse','Kurti','Suit','Lehenga','Shirt','Pant','Dress'].map(function(g){return '<span class="chip" onclick="pick(this,\'garment\',\''+g+'\')">'+g+'</span>'}).join('');
-$('dishList').innerHTML=dishes.map(function(d,i){return '<div class="dish"><img src="CateringBanner.jpg"><b>'+d[0]+'<br><span style="color:#5A1300">Rs.'+d[1]+'</span></b><button class="add-btn" id="dish'+i+'" onclick="toggleDish('+i+')">Add</button></div>'}).join('')}
-function pick(el,type,val){if(type==='time')selTime=val;else selGarment=val;
-el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel')});el.classList.add('sel')}
-function doSearch(){var q=$('searchInput').value.trim().toLowerCase();
-if(!q){$('homeBody').style.display='block';$('searchResults').style.display='none';return}
-$('homeBody').style.display='none';$('searchResults').style.display='grid';
-var r=svcs.map(function(s,i){return[s,i]}).filter(function(x){return x[0][1].toLowerCase().includes(q)});
-$('searchResults').innerHTML=r.length?r.map(function(x){return card(x[0],x[1])}).join(''):'<p>No service found</p>'}
-function openCat(id){if(id==='catering'){prefill('cater');return $('caterModal').classList.add('open')}
-if(id==='tailoring'){prefill('tailor');return $('tailorModal').classList.add('open')}
-var c=cats.find(function(x){return x[0]===id});if(!c)return;
-$('catImg').src=c[2];$('catTitle').innerText=c[1];
-$('catServices').innerHTML=svcs.map(function(s,i){return[s,i]}).filter(function(x){return x[0][0]===id}).map(function(x){return card(x[0],x[1])}).join('')||'<p>Coming soon</p>';
-show('catPageScreen')}
-function prefill(p){var u=JSON.parse(localStorage.getItem('quiq_user')||'{}');
-$(p+'Name').value=u.name||'';$(p+'Phone').value=u.phone||'';
-if(savedLoc)$(p+'Address').value=savedLoc.addr}
-function openBooking(i){cur=svcs[i];discount=0;$('offerCode').value='';$('offerMsg').innerText='';
-$('bookTitle').innerText=cur[1];$('bookPrice').innerText='Rs.'+cur[3]+' (MRP Rs.'+cur[4]+')';
-prefill('book');updateFinal();$('bookModal').classList.add('open')}
-function applyOffer(){if($('offerCode').value.trim().toUpperCase()==='FIRST30'){
-discount=Math.round(cur[3]*.3);$('offerMsg').style.color='#2E7D32';
-$('offerMsg').innerText='Offer applied. You saved Rs.'+discount}
-else{discount=0;$('offerMsg').style.color='#C62828';$('offerMsg').innerText='Invalid offer code'}updateFinal()}
-function updateFinal(){$('finalPrice').innerText='Total to pay: Rs.'+(cur[3]-discount)}
-function toggleDish(i){var b=$('dish'+i);
-if(selDishes[i]){delete selDishes[i];b.innerText='Add';b.classList.remove('added')}
-else{selDishes[i]=dishes[i][0];b.innerText='Added';b.classList.add('added')}}
-function saveBooking(b){var a=JSON.parse(localStorage.getItem('quiq_bookings')||'[]');
-a.unshift(b);localStorage.setItem('quiq_bookings',JSON.stringify(a))}
-function sendWA(t){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')}
-function valid(p){return $(p+'Name').value.trim()&&$(p+'Phone').value.trim().length===10&&$(p+'Address').value.trim()}
-function confirmBooking(){if(!valid('book')||!$('bookDate').value||!selTime)return alert('Please fill all details and select time');
-var total=cur[3]-discount,id='QB'+Date.now().toString().slice(-6);
-saveBooking({id:id,service:cur[1],price:total,date:$('bookDate').value,time:selTime,status:'Confirmed'});
-closeModal('bookModal');
-sendWA('New Booking '+id+'\nService: '+cur[1]+'\nName: '+$('bookName').value+'\nPhone: '+$('bookPhone').value+'\nAddress: '+$('bookAddress').value+'\nDate: '+$('bookDate').value+' '+selTime+'\nTotal: Rs.'+total);
-alert('Booking confirmed. ID: '+id);goTab('booking')}
-function confirmCatering(){var list=Object.values(selDishes);
-if(!list.length)return alert('Please select at least one dish');
-if(!valid('cater')||!$('caterGuests').value||!$('caterDate').value)return alert('Please fill all details');
-var id='QC'+Date.now().toString().slice(-6);
-saveBooking({id:id,service:'Catering',price:0,date:$('caterDate').value,time:'',status:'Confirmed'});
-closeModal('caterModal');
-sendWA('New Catering '+id+'\nDishes: '+list.join(', ')+'\nGuests: '+$('caterGuests').value+'\nName: '+$('caterName').value+'\nPhone: '+$('caterPhone').value+'\nAddress: '+$('caterAddress').value+'\nDate: '+$('caterDate').value);
-alert('Catering confirmed. ID: '+id);goTab('booking')}
-function confirmTailoring(){if(!selGarment)return alert('Please select garment type');
-if(!valid('tailor')||!$('tailorDate').value)return alert('Please fill all details');
-var id='QT'+Date.now().toString().slice(-6);
-saveBooking({id:id,service:'Tailoring - '+selGarment,price:0,date:$('tailorDate').value,time:'',status:'Confirmed'});
-closeModal('tailorModal');
-sendWA('New Tailoring '+id+'\nGarment: '+selGarment+'\nName: '+$('tailorName').value+'\nPhone: '+$('tailorPhone').value+'\nAddress: '+$('tailorAddress').value+'\nDate: '+$('tailorDate').value);
-alert('Tailoring confirmed. ID: '+id);goTab('booking')}
-function renderBookings(){var a=JSON.parse(localStorage.getItem('quiq_bookings')||'[]');
-$('bookingList').innerHTML=a.length?a.map(function(b){return '<div class="book-card"><span class="sid">'+b.id+'</span><span class="status">'+b.status+'</span><h3 style="margin:8px 0;color:#3E220F">'+b.service+'</h3><p>'+b.date+' '+b.time+'</p>'+(b.price?'<p><b>Rs.'+b.price+'</b></p>':'')+'</div>'}).join(''):'<p style="text-align:center;color:#8A6A3A;padding:30px">No bookings yet</p>'}
-function renderProfile(){var u=JSON.parse(localStorage.getItem('quiq_user')||'{}');
-var a=JSON.parse(localStorage.getItem('quiq_bookings')||'[]');
-$('accId').innerText=u.id||'Q-1089';$('accName').innerText=u.name||'';$('accPhone').innerText=u.phone||'';
-$('accSince').innerText=u.since?'Member since '+u.since:'';
-$('accAddress').innerText=savedLoc?savedLoc.addr:'No address saved yet';
-$('stTotal').innerText=a.length;
-$('stDone').innerText=a.filter(function(b){return b.status==='Completed'}).length;
-$('stOngoing').innerText=a.filter(function(b){return b.status==='Confirmed'}).length;
-$('stCancel').innerText=a.filter(function(b){return b.status==='Cancelled'}).length}
-function openInfo(t){closeDrawer();var d={
-about:['About Us','<p>Quiq karega kaam quick. Verified professionals for cleaning, repair, salon, catering, tailoring and more.</p>'],
-terms:['Terms & Conditions','<ul><li>Booking is confirmed after our team calls you.</li><li>Please provide correct address and phone.</li><li>Service time may vary slightly.</li></ul>'],
-privacy:['Privacy Policy','<p>Your details are used only to provide your booked service. We never sell your data.</p>'],
-refund:['Refund Policy','<p>If we cannot provide the service, your advance will be fully refunded within 3 working days.</p>'],
-contact:['Contact Us','<p>WhatsApp: 8951889729</p><p>8 AM to 9 PM, all days</p>']};
-$('infoTitle').innerText=d[t][0];$('infoBody').innerHTML=d[t][1];$('infoModal').classList.add('open')}
-function getAddr(lat,lng,cb){fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng)
-.then(function(r){return r.json()}).then(function(d){cb(d.display_name||lat+', '+lng)})
-.catch(function(){cb(lat+', '+lng)})}
-function setLoc(lat,lng,addr){savedLoc={lat:lat,lng:lng,addr:addr};
-localStorage.setItem('quiq_location',JSON.stringify(savedLoc));
-$('cityName').innerText=addr.split(',').slice(0,2).join(',')}
-function useGPS(input,msg){if(!navigator.geolocation)return $(msg).innerText='Location not available';
-$(msg).innerText='Getting your location...';
-navigator.geolocation.getCurrentPosition(function(p){
-getAddr(p.coords.latitude,p.coords.longitude,function(addr){
-setLoc(p.coords.latitude,p.coords.longitude,addr);
-if(input)$(input).value=addr;$(msg).innerText='Location set: '+addr.split(',').slice(0,2).join(',')})},
-function(){$(msg).innerText='Permission denied, please write address manually'},
-{enableHighAccuracy:true,timeout:10000})}
-var map=null,marker=null,picked=null;
-function openMap(){$('mapModal').classList.add('open');
-setTimeout(function(){if(!map){map=L.map('map').setView([12.9716,77.5946],12);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-map.on('click',function(e){picked=e.latlng;
-if(marker)marker.setLatLng(picked);else marker=L.marker(picked).addTo(map);
-$('mapAddr').innerText='Getting address...';
-getAddr(picked.lat,picked.lng,function(a){picked.addr=a;$('mapAddr').innerText=a})})}
-map.invalidateSize()},300)}
-function closeMap(){$('mapModal').classList.remove('open')}
-function confirmLoc(){if(picked&&picked.addr){setLoc(picked.lat,picked.lng,picked.addr);closeMap();alert('Location saved')}
-else if(savedLoc)closeMap();else alert('Tap on the map or use current location')}
-var qY=0;
-document.addEventListener('touchstart',function(e){qY=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchmove',function(e){
-if(!document.querySelector('.modal.open'))return;
-var s=e.target.closest?e.target.closest('.sheet'):null;
-if(!s)return e.preventDefault();
-if(s.scrollTop<=0&&e.touches[0].clientY>qY)e.preventDefault()},{passive:false});
-window.onload=function(){setTimeout(function(){
-if(localStorage.getItem('quiq_user'))startApp();else show('loginScreen')},1800)};
+const CATS=[
+{id:'cleaning',name:'Cleaning',img:'Cleaning.jpg',items:[['Bathroom Cleaning',399,599],['Kitchen Cleaning',699,999],['Full Home Cleaning',1499,2199],['Sofa Cleaning',599,899]]},
+{id:'ac',name:'AC Repair',img:'AC.jpg',items:[['AC Service',499,799],['AC Repair',399,699],['Fridge Repair',449,749],['Washing Machine Repair',449,749]]},
+{id:'plumbing',name:'Plumbing',img:'Plumbing.jpg',items:[['Tap Repair',199,349],['Leakage Fix',349,599],['Blockage Removal',449,749]]},
+{id:'electrician',name:'Electrician',img:'Electrician.jpg',items:[['Fan Repair',249,449],['Switch Board Repair',199,349],['Inverter Service',399,649]]},
+{id:'painting',name:'Painting',img:'Painting.jpg',items:[['1 Room Painting',2999,4499],['Full Home Painting',9999,14999],['Texture Wall',1499,2499]]},
+{id:'carpenter',name:'Carpenter',img:'Carpenter.jpg',items:[['Door Repair',349,599],['Furniture Repair',499,849],['Bed Repair',449,749]]},
+{id:'beauty',name:'Salon',img:'Beautician.jpg',items:[['Facial',799,1299],['Haircut at Home',299,499],['Waxing',499,899],['Bridal Makeup',4999,7999]]},
+{id:'pest',name:'Pest Control',img:'Pest.jpg',items:[['Cockroach Control',899,1399],['Termite Control',2499,3999],['Mosquito Control',799,1299]]}];
+const FOODS=[['Chicken Biryani','Biryani.jpg',249,'Biryani'],['Mutton Biryani','MuttonBiryani.jpg',349,'Biryani'],['Veg Biryani','VegBiryani.jpg',179,'Biryani'],['Butter Chicken','ButterChicken.jpg',299,'Main Course'],['Paneer Butter Masala','Paneer.jpg',229,'Main Course'],['Masala Dosa','Dosa.jpg',99,'South Indian'],['Idli Sambar','Idli.jpg',79,'South Indian'],['Chicken Kebab','Kebab.jpg',279,'Starters'],['Gulab Jamun','GulabJamun.jpg',99,'Desserts']];
+const DECOR=[['Birthday Decoration','Birthday.jpg',1999],['Balloon Decoration','Balloon.jpg',1499],['Wedding Decoration','Wedding.jpg',9999],['Baby Shower','BabyShower.jpg',2499]];
+const TAILOR=[['Blouse Stitching','Blouse.jpg',499],['Kurti Stitching','Kurti.jpg',699],['Lehenga Stitching','Lehenga.jpg',1999],['Alteration','Alteration.jpg',149]];
+let selectedService=null,map=null,marker=null,selectedAddress='';
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');
+document.getElementById('bottomNav').classList.toggle('show',id!=='loginScreen'&&id!=='splashScreen');
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.s===id));window.scrollTo(0,0);
+if(id==='bookingsScreen')renderBookings();if(id==='profileScreen')renderProfile()}
+function navTo(id){closeDrawer();showScreen(id)}
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBg').classList.add('open');document.getElementById('drawerPhone').textContent=localStorage.getItem('quiqPhone')||''}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBg').classList.remove('open')}
+function sendOtp(){let p=document.getElementById('phoneInput').value.trim();if(p.length!==10){alert('10 digit number dalo');return}localStorage.setItem('quiqPhone',p);document.getElementById('otpBox').style.display='block';alert('OTP hai 1234')}
+function verifyOtp(){if(document.getElementById('otpInput').value.trim()!=='1234'){alert('Galat OTP');return}localStorage.setItem('quiqLogin','1');showScreen('homeScreen')}
+function logout(){localStorage.removeItem('quiqLogin');closeDrawer();showScreen('loginScreen')}
+function catTile(c){return `<div class="cat-tile" onclick="openCategory('${c.id}')"><img src="${c.img}" onerror="this.src='Cleaning.jpg'"><b>${c.name}</b></div>`}
+function svcCard(name,img,price,old){return `<div class="svc"><img src="${img}" onerror="this.src='Cleaning.jpg'"><div class="svc-info"><h3>${name}</h3><p>Verified expert, on time service</p><div class="price"><s>Rs ${old}</s> <b>Rs ${price}</b></div><button class="book-btn" onclick="openBooking('${name}',${price})">Book</button></div></div>`}
+function openCategory(id){let c=CATS.find(x=>x.id===id);document.getElementById('catHeadImg').src=c.img;document.getElementById('catHeadTitle').textContent=c.name;
+document.getElementById('svcList').innerHTML=c.items.map(i=>svcCard(i[0],c.img,i[1],i[2])).join('');showScreen('categoryScreen')}
+function renderFoods(f){document.getElementById('foodList').innerHTML=FOODS.filter(x=>f==='All'||x[3]===f).map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('')}
+function searchSvc(q){q=q.toLowerCase().trim();let box=document.getElementById('searchResults');if(!q){box.innerHTML='';return}let out=[];
+CATS.forEach(c=>c.items.forEach(i=>{if(i[0].toLowerCase().includes(q)||c.name.toLowerCase().includes(q))out.push(svcCard(i[0],c.img,i[1],i[2]))}));
+box.innerHTML='<div class="svc-list">'+(out.join('')||'<p>No service found</p>')+'</div>'}
+function openBooking(name,price){selectedService={name,price};document.getElementById('bookTitle').textContent=name;document.getElementById('bookPrice').textContent='Rs '+price;
+document.getElementById('custPhone').value=localStorage.getItem('quiqPhone')||'';document.getElementById('custAddr').value=localStorage.getItem('quiqAddr')||'';document.getElementById('bookModal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function confirmBooking(){let b={service:selectedService.name,price:selectedService.price,name:document.getElementById('custName').value,date:document.getElementById('bookDate').value,time:document.getElementById('bookTime').value,addr:document.getElementById('custAddr').value};
+if(!b.name||!b.date||!b.addr){alert('Naam, date aur address bhar do');return}
+let all=JSON.parse(localStorage.getItem('quiqBookings')||'[]');all.unshift(b);localStorage.setItem('quiqBookings',JSON.stringify(all));closeModal('bookModal');alert('Booking ho gayi');showScreen('bookingsScreen')}
+function renderBookings(){let all=JSON.parse(localStorage.getItem('quiqBookings')||'[]');
+document.getElementById('bookingList').innerHTML=all.length?all.map(b=>`<div class="svc"><div class="svc-info"><h3>${b.service||''}</h3><p>${b.date||''} ${b.time||''}</p><p>${b.addr||''}</p><div class="price"><b>Rs ${b.price||''}</b></div></div></div>`).join(''):'<p>Abhi koi booking nahi hai</p>'}
+function renderProfile(){document.getElementById('profileBox').innerHTML=`<h3>QUIQ User</h3><p style="margin:10px 0">${localStorage.getItem('quiqPhone')||''}</p><p>${localStorage.getItem('quiqAddr')||'Location select nahi ki'}</p><button class="book-btn" onclick="openMap()">Change Location</button>`}
+function openMap(){document.getElementById('mapModal').classList.add('open');setTimeout(()=>{if(!map){map=L.map('map').setView([12.9716,77.5946],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'OpenStreetMap'}).addTo(map);map.on('click',e=>setPin(e.latlng))}map.invalidateSize();
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{let ll={lat:p.coords.latitude,lng:p.coords.longitude};map.setView(ll,15);setPin(ll)},()=>{})},200)}
+function setPin(ll){if(marker)marker.setLatLng(ll);else marker=L.marker(ll).addTo(map);
+fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+ll.lat+'&lon='+ll.lng).then(r=>r.json()).then(d=>{selectedAddress=d.display_name||'';document.getElementById('mapAddr').textContent=selectedAddress}).catch(()=>{selectedAddress=ll.lat.toFixed(5)+', '+ll.lng.toFixed(5);document.getElementById('mapAddr').textContent=selectedAddress})}
+function saveLocation(){if(!selectedAddress){alert('Pehle map par tap karo');return}localStorage.setItem('quiqAddr',selectedAddress);document.getElementById('cityName').textContent=selectedAddress;closeModal('mapModal')}
+function init(){document.getElementById('homeCats').innerHTML=CATS.map(catTile).join('');document.getElementById('allCats').innerHTML=CATS.map(catTile).join('');
+document.getElementById('foodChips').innerHTML=['All','Biryani','Main Course','South Indian','Starters','Desserts'].map(f=>`<div class="chip" onclick="renderFoods('${f}')">${f}</div>`).join('');renderFoods('All');
+document.getElementById('decorList').innerHTML=DECOR.map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('');
+document.getElementById('tailorList').innerHTML=TAILOR.map(x=>svcCard(x[0],x[1],x[2],Math.round(x[2]*1.4))).join('');
+let a=localStorage.getItem('quiqAddr');if(a)document.getElementById('cityName').textContent=a;
+setTimeout(()=>showScreen(localStorage.getItem('quiqLogin')?'homeScreen':'loginScreen'),1800)}
+init();
 </script></body></html>
