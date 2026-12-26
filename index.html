@@ -16,19 +16,22 @@ body{background:#FFF6EC;color:#222;padding-bottom:96px}.screen{display:none;min-
 .logo{display:flex;gap:9px;align-items:center}.logo .q{width:42px;height:42px;background:#3E220F;color:#F5C518;border:1px solid #E8C97A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;font-family:Georgia,serif}
 .logo h3{color:#3E220F;letter-spacing:3px;font-family:Georgia,serif}.logo small{font-size:7px;letter-spacing:2.5px;color:#8A6A3A;font-weight:800}
 .icon-btn{background:none;border:none;cursor:pointer;padding:6px}.icon-btn svg{width:26px;height:26px;stroke:#3E220F;fill:none;stroke-width:2;stroke-linecap:round}
-.loc{font-weight:800;color:#3E220F;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:4px}
-.loc svg{width:18px;height:18px;stroke:#8A4A00;fill:none;stroke-width:2}
+#locLine{display:flex;align-items:center;gap:7px;margin:12px 16px 0;padding:11px 14px;background:rgba(255,255,255,.55);border:1px solid #E8C97A;border-radius:14px;cursor:pointer;color:#3E220F;font-weight:700;font-size:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#locLine svg{width:19px;height:19px;stroke:#8A4A00;fill:none;stroke-width:2;flex-shrink:0}
+#cityName{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#locLine b{color:#8A4A00;font-size:13px}
 .search{margin:14px 16px;background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(62,34,15,.08)}
 .search svg{width:20px;height:20px;stroke:#8A6A3A;fill:none;stroke-width:2;stroke-linecap:round}
 .search input{border:none;outline:none;width:100%;font-size:15px}
-.offer{margin:0 16px 16px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#3E220F,#7A3E16 58%,#F5D9A8 58%);display:flex;min-height:168px;cursor:pointer;position:relative}
-.offer-l{width:58%;padding:20px;color:#fff}.offer-l small{letter-spacing:2px;color:#F5C518;font-weight:800;font-size:10px}
-.offer-l h2{font-size:48px;font-family:Georgia,serif}.offer-l span{color:#F5C518}.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover}
-.offer .booknow{position:absolute;right:14px;bottom:12px;background:#3E220F;color:#F5C518;font-weight:800;font-size:13px;padding:8px 16px;border-radius:20px;border:1px solid #E8C97A}
-.slider{overflow:hidden;height:168px;margin:0 16px 20px;border-radius:24px}
+.slider{overflow:hidden;height:168px;margin:0 16px 16px;border-radius:24px}
 .slider-track{display:flex;width:1000%;height:100%;animation:slideQ 40s ease-in-out infinite}
 .slide{width:10%;height:100%;flex-shrink:0;cursor:pointer}.slide img{width:100%;height:100%;object-fit:cover}
 @keyframes slideQ{0%,7%{transform:translateX(0)}10%,17%{transform:translateX(-10%)}20%,27%{transform:translateX(-20%)}30%,37%{transform:translateX(-30%)}40%,47%{transform:translateX(-40%)}50%,57%{transform:translateX(-50%)}60%,67%{transform:translateX(-60%)}70%,77%{transform:translateX(-70%)}80%,87%{transform:translateX(-80%)}90%,100%{transform:translateX(-90%)}}
+.offer{margin:0 16px 20px;border-radius:24px;overflow:hidden;background:rgba(62,34,15,.34);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(245,197,24,.55);display:flex;min-height:108px;cursor:pointer;position:relative}
+.offer-l{width:58%;padding:14px 18px;color:#3E220F}.offer-l small{letter-spacing:2px;color:#8A4A00;font-weight:800;font-size:10px}
+.offer-l h2{font-size:32px;font-family:Georgia,serif}.offer-l span{color:#8A4A00}.offer-l p{font-size:13px}
+.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.offer .booknow{position:absolute;right:14px;bottom:9px;background:#3E220F;color:#F5C518;font-weight:800;font-size:13px;padding:6px 13px;border-radius:20px;border:1px solid #E8C97A}
 h2.title{padding:2px 16px 4px;color:#3E220F;font-size:23px;font-family:Georgia,serif}
 p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 16px 22px}
@@ -65,25 +68,27 @@ p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .stat b{font-size:27px;color:#3E220F;display:block}
 .book-card{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:16px;margin-bottom:11px}
 .sid{font-weight:900;color:#5A1300}.status{float:right;background:#FFE9C7;color:#8A4A00;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:800}
-.modal{position:fixed;inset:0;background:rgba(43,22,8,.6);display:none;align-items:flex-end;z-index:99}
-.modal.open{display:flex}.sheet{background:#FFF6EC;width:100%;border-radius:26px 26px 0 0;padding:24px;max-height:94vh;overflow:auto}
-.sheet h2{color:#3E220F;font-family:Georgia,serif}.sheet p,.sheet li{font-size:14px;line-height:1.75;color:#555}
+.modal{position:fixed;inset:0;background:rgba(43,22,8,.25);display:none;align-items:flex-end;z-index:99}
+.modal.open{display:flex}.sheet{background:rgba(255,246,236,.55);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-top:1px solid rgba(232,201,122,.8);width:100%;border-radius:26px 26px 0 0;padding:24px;max-height:94vh;overflow:auto}
+.sheet h2{color:#3E220F;font-family:Georgia,serif}.sheet p,.sheet li{font-size:14px;line-height:1.75;color:#444}
 .sheet ul{padding-left:19px}
-.small-input{width:100%;padding:14px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:#fff;outline:none;font-size:15px}
+.small-input{width:100%;padding:14px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:rgba(255,255,255,.72);outline:none;font-size:15px}
 label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 0 2px}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:1.5px solid #3E220F;color:#3E220F;background:#fff;padding:9px 15px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer}
+.chip{border:1.5px solid #3E220F;color:#3E220F;background:rgba(255,255,255,.65);padding:9px 15px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer}
 .chip.sel{background:#3E220F;color:#F5C518}
-.dish{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #E8C97A;border-radius:15px;padding:9px;margin-bottom:9px}
+.dish{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.65);border:1px solid #E8C97A;border-radius:15px;padding:9px;margin-bottom:9px}
 .dish img{width:58px;height:58px;object-fit:cover;border-radius:11px}.dish b{flex:1;color:#3E220F;font-size:14px}
 .add-btn{background:#3E220F;color:#F5C518;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .add-btn.added{background:#2E7D32;color:#fff}
 .offer-row{display:flex;gap:8px;margin:7px 0}
-.offer-row input{flex:1;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:#fff;outline:none;font-size:15px;text-transform:uppercase}
+.offer-row input{flex:1;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:rgba(255,255,255,.72);outline:none;font-size:15px;text-transform:uppercase}
 .offer-row button{background:#3E220F;color:#F5C518;border:none;padding:0 22px;border-radius:13px;font-weight:800;cursor:pointer}
 .offer-msg{font-size:13px;font-weight:700;margin:2px 0 8px}
+.loc-btn{width:100%;padding:13px;margin:2px 0 8px;border:1.5px solid #3E220F;border-radius:13px;background:rgba(62,34,15,.85);color:#F5C518;font-weight:800;font-size:14px;cursor:pointer}
+.loc-msg{font-size:13px;font-weight:700;margin:0 0 8px;color:#2E7D32}
 .map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}.map-modal.open{display:flex}
-#map{flex:1}.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
+#map{flex:1;min-height:300px}.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
 </style></head><body>
 <div id="splashScreen" class="screen active"><img src="Logo.jpg?v=100"></div>
 <div id="loginScreen" class="screen"><div class="login-wrap"><div class="card">
@@ -95,14 +100,14 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <div id="homeScreen" class="screen">
 <div class="header"><div style="display:flex;align-items:center;gap:4px">
 <button class="icon-btn" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-<div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>ALL HOME SERVICES</small></div></div></div>
-<div class="loc" onclick="openMapPicker()"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="cityName">South India</span></div></div>
+<div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>ALL HOME SERVICES</small></div></div></div></div>
+<div id="locLine" onclick="openMapPicker()"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="cityName">Select your location</span><b>Change</b></div>
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input id="searchInput" placeholder="Search for services" oninput="doSearch()"></div>
 <div id="homeBody">
+<div class="slider"><div class="slider-track" id="sliderTrack"></div></div>
 <div class="offer" onclick="openCategory('appliance')"><div class="offer-l"><small>LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>On your first 3 services</p><p>Use code: <b>FIRST30</b></p></div>
 <div class="offer-r"><img src="AcRepair.jpg" onerror="this.src='Banner1.jpg'"></div><span class="booknow">Book Now &#8250;</span></div>
-<div class="slider"><div class="slider-track" id="sliderTrack"></div></div>
 <h2 class="title">Our Services</h2><p class="sub">Premium care for your home, by verified experts</p>
 <div class="cat-grid" id="homeCats"></div>
 <div class="big-banner" onclick="openCategory('tailoring')"><img src="TailoringBannerFinal.jpg"><div>Tailoring &nbsp;|&nbsp; 20% OFF</div></div>
@@ -143,7 +148,8 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <div id="bookModal" class="modal"><div class="sheet"><h2 id="bkTitle"></h2><p id="bkPrice"></p>
 <label class="fl" id="bkOptLabel">Select an option</label><div class="chip-row" id="bkOptions"></div>
 <input class="small-input" id="bkPhone" placeholder="Mobile Number">
-<input class="small-input" id="bkAddress" placeholder="Full Address">
+<input class="small-input" id="bkAddress" placeholder="Full Address (manually likho)">
+<button class="loc-btn" onclick="autoLoc('bkAddress','bkLocMsg')">Send My Automatic Location</button><p class="loc-msg" id="bkLocMsg"></p>
 <label class="fl">Not listed above? Write here (Optional)</label>
 <textarea class="small-input" id="bkNote" rows="3" placeholder="Write your requirement here (Optional)"></textarea>
 <label class="fl">Offer code (Optional)</label>
@@ -157,7 +163,8 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <label class="fl">How many persons?</label><input class="small-input" id="caterPersons" type="number" placeholder="Example: 150">
 <label class="fl">Date and time</label><input class="small-input" id="caterDate" type="date"><input class="small-input" id="caterTime" type="time">
 <input class="small-input" id="caterPhone" placeholder="Mobile Number">
-<input class="small-input" id="caterAddress" placeholder="Full Address">
+<input class="small-input" id="caterAddress" placeholder="Full Address (manually likho)">
+<button class="loc-btn" onclick="autoLoc('caterAddress','caterLocMsg')">Send My Automatic Location</button><p class="loc-msg" id="caterLocMsg"></p>
 <label class="fl">Not listed above? Write here (Optional)</label>
 <textarea class="small-input" id="caterNote" rows="3" placeholder="Write your requirement here (Optional)"></textarea>
 <label class="fl">Offer code (Optional)</label>
@@ -179,7 +186,8 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <label class="fl">Booking date</label><input class="small-input" id="tailorDate" type="date">
 <label class="fl">Delivery date</label><input class="small-input" id="tailorDelDate" type="date">
 <input class="small-input" id="tailorPhone" placeholder="Mobile Number">
-<input class="small-input" id="tailorAddress" placeholder="Full Address">
+<input class="small-input" id="tailorAddress" placeholder="Full Address (manually likho)">
+<button class="loc-btn" onclick="autoLoc('tailorAddress','tailorLocMsg')">Send My Automatic Location</button><p class="loc-msg" id="tailorLocMsg"></p>
 <label class="fl">Not listed above? Write here (Optional)</label>
 <textarea class="small-input" id="tailorNote" rows="3" placeholder="Measurements or any other requirement (Optional)"></textarea>
 <label class="fl">Offer code (Optional)</label>
@@ -199,7 +207,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <button class="btn" style="background:#F5C518;color:#3E220F;margin-top:8px" onclick="confirmLoc()">Confirm Location</button></div></div>
 <script>
 const OWNER_EMAIL="squick553@gmail.com",OWNER_PHONE="9916830081";
-let currentUser=null,selected=null,selectedPrice=0,selectedOption="",savedLocation=null,map=null,marker=null,lat=13.0035,lng=77.5891,pickedAddress="South India";
+let currentUser=null,selected=null,selectedPrice=0,selectedOption="",savedLocation=null,map=null,marker=null,lat=13.0035,lng=77.5891,pickedAddress="";
 let caterSet=new Set(),caterCat='nonveg',tailorCart={},tailorCat='gents',offerApplied={};
 const CATS=[{id:'appliance',name:'AC & Appliance',img:'AcRepair.jpg'},{id:'cleaning',name:'Cleaning',img:'HomeDeepCleaning.jpg'},{id:'beauty',name:'Beauty',img:'Beautician.jpg'},{id:'painting',name:'Painting & Interior',img:'HomePainting.jpg'},{id:'home',name:'Plumber & Electrician',img:'Plumber.jpg'},{id:'catering',name:'Catering',img:'CateringBanner.jpg'},{id:'tailoring',name:'Tailoring',img:'TailoringBannerFinal.jpg'},{id:'decoration',name:'Decoration',img:'DecorationBanner.jpg'}];
 const SERVICES=[['AC Repair','AcRepair.jpg','appliance',800,599],['Fridge Repair','Fridge.jpg','appliance',450,315],['Washing Machine','WashingMachine.jpg','appliance',450,315],['Microwave','Microwave.jpg','appliance',350,245],['Geyser','Geyser.jpg','appliance',300,210],['Chimney','Chimney.jpg','appliance',400,280],['TV Repair','TvRepair.jpg','appliance',400,280],['Water Purifier','WaterPurifier.jpg','appliance',250,175],['Home Cleaning','HomeDeepCleaning.jpg','cleaning',800,560],['Sump Cleaning','SumpCleaning.jpg','cleaning',300,210],['Pest Control','PestControl.jpg','cleaning',200,140],['Beautician','Beautician.jpg','beauty',350,245],['Mehendi','Mehendi.jpg','beauty',300,210],['Home Painting','HomePainting.jpg','painting',17,12],['Interior','Interior.jpg','painting',2000,1400],['POP Design','POPDesign.jpg','painting',1500,1050],['Plumber','Plumber.jpg','home',400,280],['Electrician','Electrician.jpg','home',200,140],['Carpenter','Carpenter.jpg','home',500,350],['CCTV Service','Cctv.jpg','home',350,245],['Catering','Caterers.jpg','catering',0,0],['Tailoring','Tailoring.jpg','tailoring',0,0],['Decoration','DecorationBanner.jpg','decoration',2000,1400]].map(a=>({name:a[0],img:a[1],cat:a[2],old:a[3],price:a[4]}));
@@ -226,16 +234,26 @@ function resetOffer(k){offerApplied[k]=false;let i=document.getElementById(k+'Of
 function applyOffer(k){let c=document.getElementById(k+'Offer').value.trim().toUpperCase(),m=document.getElementById(k+'OfferMsg');if(c=='FIRST30'){offerApplied[k]=true;m.innerText='FIRST30 applied, 30% OFF';m.style.color='#2E7D32'}else{offerApplied[k]=false;m.innerText=c?'Code sahi nahi hai, bina code bhi booking hogi':'';m.style.color='#C62828'}}
 function offerPrice(k,p){return offerApplied[k]?Math.round(p*0.7):p}
 function offerText(k){return offerApplied[k]?' | Offer: FIRST30 (30% OFF)':''}
-function openBook(name,old,price){if(name=='Catering')return openCatering();if(name=='Tailoring')return openTailor();selected=name;selectedPrice=price;selectedOption="";resetOffer('bk');bkTitle.innerText=name;bkPrice.innerHTML=price?'<s>Rs '+old+'</s> <b>Rs '+price+'</b>':'Price will be confirmed on call';bkOptLabel.innerText='What do you need in '+name+'?';bkOptions.innerHTML=(OPTIONS[name]||['General Service']).map(o=>'<div class="chip" onclick="pickOption(this,\''+o+'\')">'+o+'</div>').join('');bkNote.value='';if(currentUser){bkPhone.value=currentUser.phone;if(currentUser.address)bkAddress.value=currentUser.address}bookModal.classList.add('open')}
+function autoLoc(inputId,msgId){let inp=document.getElementById(inputId),msg=document.getElementById(msgId);msg.style.color='#2E7D32';msg.innerText='Location le raha hai...';
+ if(!navigator.geolocation){msg.style.color='#C62828';msg.innerText='Location nahi mili, address haath se likh do.';return}
+ navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lng=p.coords.longitude;
+  savedLocation={lat:lat,lng:lng,link:'https://www.google.com/maps?q='+lat+','+lng};
+  localStorage.setItem('quiq_location',JSON.stringify(savedLocation));
+  fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng).then(r=>r.json()).then(d=>{
+   inp.value=d.display_name||(lat+','+lng);pickedAddress=inp.value;cityName.innerText=inp.value.split(',').slice(0,2).join(',');
+   msg.innerText='Location mil gayi, address bhar gaya. Chaaho to haath se badal bhi sakte ho.'}).catch(()=>{inp.value=lat+','+lng;msg.innerText='Location mil gayi.'})},
+ function(){msg.style.color='#C62828';msg.innerText='Permission nahi mili, koi baat nahi, address haath se likh do.'},
+ {enableHighAccuracy:true,timeout:10000})}
+function openBook(name,old,price){if(name=='Catering')return openCatering();if(name=='Tailoring')return openTailor();selected=name;selectedPrice=price;selectedOption="";resetOffer('bk');bkLocMsg.innerText='';bkTitle.innerText=name;bkPrice.innerHTML=price?'<s>Rs '+old+'</s> <b>Rs '+price+'</b>':'Price will be confirmed on call';bkOptLabel.innerText='What do you need in '+name+'?';bkOptions.innerHTML=(OPTIONS[name]||['General Service']).map(o=>'<div class="chip" onclick="pickOption(this,\''+o+'\')">'+o+'</div>').join('');bkNote.value='';if(currentUser){bkPhone.value=currentUser.phone;if(currentUser.address)bkAddress.value=currentUser.address}bookModal.classList.add('open')}
 function pickOption(el,o){selectedOption=o;document.querySelectorAll('#bkOptions .chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
 function saveBooking(service,details,price,address,phone,extra){ensureId();let b={serviceId:nextId('quiq_service_counter','QS',1087),clientId:currentUser.clientId,service:service,details:details,price:price||0,address:address,status:'In Progress',date:new Date().toLocaleString('en-IN')};let all=bookings();all.unshift(b);localStorage.setItem('quiq_bookings',JSON.stringify(all));currentUser.address=address;localStorage.setItem('quiq_current',JSON.stringify(currentUser));sendEmail("Booking "+b.serviceId+" "+service,"Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nService: "+service+"\nDetails: "+details+"\nPrice: Rs "+(price||'On call')+"\nStatus: In Progress\nName: "+currentUser.name+"\nPhone: "+phone+"\nAddress: "+address+"\nCustomer wrote: "+(extra||'-')+"\nMap: "+(savedLocation?savedLocation.link:'Not shared'));successText.innerText="Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nStatus: In Progress\nYour "+service+" booking is confirmed.";successModal.classList.add('open');return b}
 function confirmBook(){if(!selectedOption&&!bkNote.value)return alert('Please select an option, or write in the box below');if(!bkAddress.value)return alert('Please enter your full address');bookModal.classList.remove('open');saveBooking(selected,(selectedOption||'Customer requirement')+offerText('bk'),offerPrice('bk',selectedPrice),bkAddress.value,bkPhone.value,bkNote.value)}
-function openCatering(){caterSet=new Set();resetOffer('cater');renderCaterTabs();renderCater();if(currentUser){caterPhone.value=currentUser.phone;if(currentUser.address)caterAddress.value=currentUser.address}caterModal.classList.add('open')}
+function openCatering(){caterSet=new Set();resetOffer('cater');caterLocMsg.innerText='';renderCaterTabs();renderCater();if(currentUser){caterPhone.value=currentUser.phone;if(currentUser.address)caterAddress.value=currentUser.address}caterModal.classList.add('open')}
 function renderCaterTabs(){const T=[['nonveg','Non-Vegetarian'],['veg','Vegetarian'],['vegfood','Vegetarian Food'],['dessert','Desserts']];caterTabs.innerHTML=T.map(t=>'<div class="chip '+(caterCat==t[0]?'sel':'')+'" onclick="caterCat=\''+t[0]+'\';renderCaterTabs();renderCater()">'+t[1]+'</div>').join('')}
 function renderCater(){caterList.innerHTML=MENU_CATER.filter(d=>d[2]==caterCat).map(d=>{let a=caterSet.has(d[0]);return '<div class="dish"><img src="'+d[1]+'" onerror="this.src=\'Caterers.jpg\'"><b>'+d[0]+'</b><button class="add-btn '+(a?'added':'')+'" onclick="toggleDish(\''+d[0]+'\')">'+(a?'Added':'Add')+'</button></div>'}).join('')}
 function toggleDish(n){caterSet.has(n)?caterSet.delete(n):caterSet.add(n);renderCater()}
 function confirmCatering(){let list=Array.from(caterSet);if(!list.length&&!caterNote.value)return alert('Please add at least one dish, or write in the box below');if(!caterPersons.value||!caterAddress.value)return alert('Please enter number of persons and full address');caterModal.classList.remove('open');saveBooking('Catering',(list.join(', ')||'Customer requirement')+' | '+caterPersons.value+' persons | '+caterDate.value+' '+caterTime.value+offerText('cater'),0,caterAddress.value,caterPhone.value,caterNote.value)}
-function openTailor(){tailorCart={};resetOffer('tailor');renderTailorTabs();renderTailor();let d=new Date();tailorDate.value=d.toISOString().split('T')[0];d.setDate(d.getDate()+4);tailorDelDate.value=d.toISOString().split('T')[0];if(currentUser){tailorPhone.value=currentUser.phone;if(currentUser.address)tailorAddress.value=currentUser.address}tailorModal.classList.add('open')}
+function openTailor(){tailorCart={};resetOffer('tailor');tailorLocMsg.innerText='';renderTailorTabs();renderTailor();let d=new Date();tailorDate.value=d.toISOString().split('T')[0];d.setDate(d.getDate()+4);tailorDelDate.value=d.toISOString().split('T')[0];if(currentUser){tailorPhone.value=currentUser.phone;if(currentUser.address)tailorAddress.value=currentUser.address}tailorModal.classList.add('open')}
 function renderTailorTabs(){const T=[['gents','Gents'],['ladies','Ladies'],['boys','Boys'],['girls','Girls / Kids']];tailorTabs.innerHTML=T.map(t=>'<div class="chip '+(tailorCat==t[0]?'sel':'')+'" onclick="tailorCat=\''+t[0]+'\';renderTailorTabs();renderTailor()">'+t[1]+'</div>').join('')}
 function renderTailor(){tailorList.innerHTML=TAILOR[tailorCat].map(a=>{let k=tailorCat+'|'+a[0],q=tailorCart[k]?tailorCart[k].qty:0;return '<div class="dish"><b>'+a[0]+'<br><s style="color:#999;font-size:12px">Rs '+Math.round(a[1]/0.8)+'</s> <span style="color:#5A1300">Rs '+a[1]+'</span></b>'+(q?'<button class="add-btn" onclick="tailorQty(\''+a[0]+'\',-1)">-</button><b style="flex:0">'+q+'</b><button class="add-btn" onclick="tailorQty(\''+a[0]+'\',1)">+</button>':'<button class="add-btn" onclick="tailorAdd(\''+a[0]+'\','+a[1]+')">Add</button>')+'</div>'}).join('');let t=0,p=0;Object.values(tailorCart).forEach(i=>{t+=i.price*i.qty;p+=i.qty});tailorSummary.innerText=p?'Selected: '+p+' piece(s) | Total: Rs '+t:''}
 function tailorAdd(n,p){tailorCart[tailorCat+'|'+n]={name:n,cat:tailorCat,price:p,qty:1};renderTailor()}
@@ -247,9 +265,26 @@ function renderBookings(){let all=myBookings();bookingList.innerHTML=all.length?
 function renderProfile(){ensureId();let all=myBookings();accClientId.innerText=currentUser.clientId;accName.innerText=currentUser.name;accPhone.innerText=currentUser.phone;accSince.innerText=currentUser.since?'Member since '+currentUser.since:'';accAddress.innerText=currentUser.address||'No address saved yet';stTotal.innerText=all.length;stDone.innerText=all.filter(b=>b.status=='Completed').length;stOngoing.innerText=all.filter(b=>b.status=='In Progress'||b.status=='Ongoing').length;stCancel.innerText=all.filter(b=>b.status=='Cancelled').length}
 function enterApp(){let name=userName.value.trim(),phone=userPhone.value.replace(/\D/g,'');if(!name||phone.length!=10)return alert('Please enter your name and 10 digit mobile number');let old=null;try{old=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}currentUser=(old&&old.phone==phone)?old:{name:name,phone:phone,since:new Date().toLocaleDateString('en-IN')};currentUser.name=name;ensureId();localStorage.setItem('quiq_current',JSON.stringify(currentUser));sendEmail("New Client "+currentUser.clientId,"Client ID: "+currentUser.clientId+"\nName: "+name+"\nPhone: "+phone);bottomNav.classList.add('show');goTab('home')}
 function doLogout(){closeDrawer();localStorage.removeItem('quiq_current');currentUser=null;bottomNav.classList.remove('show');show('loginScreen')}
-function openMapPicker(){closeDrawer();mapPicker.classList.add('open');setTimeout(()=>{if(!map){map=L.map('map').setView([lat,lng],17);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);marker=L.marker([lat,lng],{draggable:true}).addTo(map);marker.on('dragend',()=>{let c=marker.getLatLng();lat=c.lat;lng=c.lng;getAddr()});map.on('click',e=>{lat=e.latlng.lat;lng=e.latlng.lng;marker.setLatLng(e.latlng);getAddr()})}map.invalidateSize();getAddr()},200)}
-function getAddr(){fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng).then(r=>r.json()).then(d=>{pickedAddress=d.display_name||'South India';mapAddress.innerText=pickedAddress})}
-function useGPS(){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;marker.setLatLng([lat,lng]);map.setView([lat,lng],18);getAddr()})}
-function confirmLoc(){savedLocation={lat:lat,lng:lng,link:'https://www.google.com/maps?q='+lat+','+lng};localStorage.setItem('quiq_location',JSON.stringify(savedLocation));cityName.innerText=pickedAddress.split(',')[0];if(currentUser){currentUser.address=pickedAddress;localStorage.setItem('quiq_current',JSON.stringify(currentUser))}mapPicker.classList.remove('open')}
-window.onload=()=>{catTiles(homeCats);catTiles(allCats);sliderTrack.innerHTML=SLIDES.map(s=>'<div class="slide" onclick="openBook(\''+s[1]+'\','+s[2]+','+s[3]+')"><img src="'+s[0]+'"></div>').join('');drawerMenu.innerHTML=MENU.map(m=>'<div class="menu-item" onclick="'+m[2]+'"><svg viewBox="0 0 24 24">'+ICONS[m[0]]+'</svg>'+m[1]+'<span class="arrow">&#8250;</span></div>').join('');try{currentUser=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}try{savedLocation=JSON.parse(localStorage.getItem('quiq_location'))}catch(e){}ensureId();setTimeout(()=>{if(currentUser&&currentUser.name){bottomNav.classList.add('show');goTab('home')}else show('loginScreen')},2500)};
+function openMapPicker(){closeDrawer();
+ if(!navigator.geolocation)return alert('Location is phone par nahi mil rahi, address booking me haath se likh do.');
+ navigator.geolocation.getCurrentPosition(function(p){
+  lat=p.coords.latitude;lng=p.coords.longitude;
+  savedLocation={lat:lat,lng:lng,link:'https://www.google.com/maps?q='+lat+','+lng};
+  localStorage.setItem('quiq_location',JSON.stringify(savedLocation));
+  mapPicker.classList.add('open');
+  setTimeout(function(){
+   if(!map){map=L.map('map').setView([lat,lng],17);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OpenStreetMap'}).addTo(map);
+    marker=L.marker([lat,lng],{draggable:true}).addTo(map);
+    marker.on('dragend',function(){let c=marker.getLatLng();lat=c.lat;lng=c.lng;getAddr()});
+    map.on('click',function(e){lat=e.latlng.lat;lng=e.latlng.lng;marker.setLatLng(e.latlng);getAddr()})}
+   else{map.setView([lat,lng],17);marker.setLatLng([lat,lng])}
+   map.invalidateSize();setTimeout(function(){map.invalidateSize()},400);getAddr()},250)},
+ function(){alert('Location permission nahi mili, isliye map nahi khulega. Koi baat nahi, booking me address haath se likh sakte ho.')},
+ {enableHighAccuracy:true,timeout:10000})}
+function getAddr(){fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng).then(r=>r.json()).then(d=>{pickedAddress=d.display_name||(lat+','+lng);mapAddress.innerText=pickedAddress}).catch(()=>{pickedAddress=lat+','+lng;mapAddress.innerText=pickedAddress})}
+function useGPS(){navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lng=p.coords.longitude;marker.setLatLng([lat,lng]);map.setView([lat,lng],18);map.invalidateSize();getAddr()},
+ function(){alert('Location permission nahi mili.')},{enableHighAccuracy:true,timeout:10000})}
+function confirmLoc(){savedLocation={lat:lat,lng:lng,link:'https://www.google.com/maps?q='+lat+','+lng};localStorage.setItem('quiq_location',JSON.stringify(savedLocation));cityName.innerText=pickedAddress.split(',').slice(0,2).join(',');if(currentUser){currentUser.address=pickedAddress;localStorage.setItem('quiq_current',JSON.stringify(currentUser))}mapPicker.classList.remove('open')}
+window.onload=()=>{catTiles(homeCats);catTiles(allCats);sliderTrack.innerHTML=SLIDES.map(s=>'<div class="slide" onclick="openBook(\''+s[1]+'\','+s[2]+','+s[3]+')"><img src="'+s[0]+'"></div>').join('');drawerMenu.innerHTML=MENU.map(m=>'<div class="menu-item" onclick="'+m[2]+'"><svg viewBox="0 0 24 24">'+ICONS[m[0]]+'</svg>'+m[1]+'<span class="arrow">&#8250;</span></div>').join('');try{currentUser=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}try{savedLocation=JSON.parse(localStorage.getItem('quiq_location'))}catch(e){}if(currentUser&&currentUser.address)cityName.innerText=currentUser.address.split(',').slice(0,2).join(',');ensureId();setTimeout(()=>{if(currentUser&&currentUser.name){bottomNav.classList.add('show');goTab('home')}else show('loginScreen')},2500)};
 </script></body></html>
