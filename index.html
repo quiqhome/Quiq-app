@@ -1,124 +1,153 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuiqHomeServices</title>
+<title>Quiq Home Services</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#FFF6EC;color:#222;padding-bottom:82px}
+body{background:#FFF6EC;color:#222;padding-bottom:86px}
 .screen{display:none;min-height:100vh}.screen.active{display:block}
 #splashScreen img{width:100%;height:100vh;object-fit:cover;display:block}
 .login-wrap{min-height:100vh;background:#2B1608 url('Login.jpg') top center/100% auto no-repeat;padding:96% 22px 20px}
-.card{background:#FFF6EC;border-radius:18px;padding:16px;border:1px solid #E8C97A;text-align:center}
-.phone-row{display:flex;gap:10px;border:1px solid #eee;border-radius:10px;background:#fff;margin-bottom:9px;padding:0 12px;align-items:center}
-.phone-row input{border:none;outline:none;padding:12px 0;width:100%;font-size:15px}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#5A1300;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
-.header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#FFF6EC;position:sticky;top:0;z-index:20}
-.logo{display:flex;gap:8px;align-items:center}.logo .q{width:40px;height:40px;background:#3E220F;color:#FFF6EC;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900}
-.logo h3{color:#3E220F;letter-spacing:1px}.logo small{font-size:7px;letter-spacing:2px;color:#8A6A3A;font-weight:800}
-.loc{font-weight:800;color:#3E220F;cursor:pointer;font-size:14px}
-.search{margin:6px 16px 14px;background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px;display:flex;gap:10px;box-shadow:0 3px 12px rgba(62,34,15,.08)}
+.card{background:#FFF6EC;border-radius:20px;padding:20px;border:1px solid #E8C97A;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.phone-row{display:flex;gap:10px;border:1px solid #E8C97A;border-radius:12px;background:#fff;margin-bottom:10px;padding:0 14px;align-items:center}
+.phone-row input{border:none;outline:none;padding:14px 0;width:100%;font-size:15px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#5A1300,#3E220F);color:#F5C518;font-size:16px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,246,236,.96);position:sticky;top:0;z-index:20;border-bottom:1px solid #F0DFBB}
+.logo{display:flex;gap:9px;align-items:center}.logo .q{width:42px;height:42px;background:#3E220F;color:#F5C518;border:1px solid #E8C97A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;font-family:Georgia,serif}
+.logo h3{color:#3E220F;letter-spacing:3px;font-family:Georgia,serif}.logo small{font-size:7px;letter-spacing:2.5px;color:#8A6A3A;font-weight:800}
+.icon-btn{background:none;border:none;cursor:pointer;padding:6px}.icon-btn svg{width:26px;height:26px;stroke:#3E220F;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.loc{font-weight:800;color:#3E220F;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:4px}
+.loc svg{width:18px;height:18px;stroke:#8A4A00;fill:none;stroke-width:2}
+.search{margin:14px 16px;background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(62,34,15,.08)}
+.search svg{width:20px;height:20px;stroke:#8A6A3A;fill:none;stroke-width:2;stroke-linecap:round}
 .search input{border:none;outline:none;width:100%;font-size:15px}
-.offer{margin:0 16px 18px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#7A3E16,#A85A1E 58%,#F5D9A8 58%);display:flex;min-height:165px}
-.offer-l{width:58%;padding:18px;color:#fff}.offer-l h2{font-size:46px}.offer-l span{color:#F5C518}
-.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover}
-h2.title{padding:4px 16px 12px;color:#3E220F;font-size:22px}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 16px 20px}
-.cat-tile{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:10px 6px 12px;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(62,34,15,.06)}
-.cat-tile img{width:100%;height:76px;object-fit:cover;border-radius:13px}
-.cat-tile b{display:block;margin-top:8px;font-size:13px;color:#3E220F;line-height:1.25}
-.big-banner{margin:0 16px 16px;height:170px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer}
+.offer{margin:0 16px 16px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#3E220F,#7A3E16 58%,#F5D9A8 58%);display:flex;min-height:168px;box-shadow:0 10px 24px rgba(62,34,15,.18)}
+.offer-l{width:58%;padding:20px;color:#fff}.offer-l small{letter-spacing:2px;color:#F5C518;font-weight:800;font-size:10px}
+.offer-l h2{font-size:48px;font-family:Georgia,serif}.offer-l span{color:#F5C518}.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover}
+.slider{overflow:hidden;height:168px;margin:0 16px 20px;border-radius:24px;box-shadow:0 10px 24px rgba(62,34,15,.15)}
+.slider-track{display:flex;width:1000%;height:100%;animation:slideQ 40s ease-in-out infinite}
+.slide{width:10%;height:100%;flex-shrink:0;cursor:pointer}.slide img{width:100%;height:100%;object-fit:cover}
+@keyframes slideQ{0%,7%{transform:translateX(0)}10%,17%{transform:translateX(-10%)}20%,27%{transform:translateX(-20%)}30%,37%{transform:translateX(-30%)}40%,47%{transform:translateX(-40%)}50%,57%{transform:translateX(-50%)}60%,67%{transform:translateX(-60%)}70%,77%{transform:translateX(-70%)}80%,87%{transform:translateX(-80%)}90%,100%{transform:translateX(-90%)}}
+h2.title{padding:2px 16px 4px;color:#3E220F;font-size:23px;font-family:Georgia,serif}
+p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 16px 22px}
+.cat-tile{background:#fff;border:1px solid #E8C97A;border-radius:20px;padding:10px 6px 13px;text-align:center;cursor:pointer;box-shadow:0 5px 14px rgba(62,34,15,.07)}
+.cat-tile img{width:100%;height:78px;object-fit:cover;border-radius:14px}
+.cat-tile b{display:block;margin-top:9px;font-size:13px;color:#3E220F;line-height:1.25}
+.big-banner{margin:0 16px 16px;height:175px;border-radius:24px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 10px 24px rgba(62,34,15,.15)}
 .big-banner img{width:100%;height:100%;object-fit:cover}
-.big-banner div{position:absolute;left:16px;bottom:14px;background:rgba(62,34,15,.88);color:#F5C518;padding:9px 14px;border-radius:20px;font-weight:800}
-.cat-page-head{position:relative;height:230px}.cat-page-head img{width:100%;height:100%;object-fit:cover}
-.cat-page-head .back{position:absolute;top:16px;left:16px;background:#3E220F;color:#F5C518;border:none;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
-.cat-page-head h1{position:absolute;left:16px;bottom:16px;background:rgba(62,34,15,.9);color:#fff;padding:10px 16px;border-radius:14px;font-size:24px}
+.big-banner div{position:absolute;left:16px;bottom:15px;background:rgba(62,34,15,.92);color:#F5C518;padding:10px 16px;border-radius:20px;font-weight:800;font-size:14px}
+.cat-page-head{position:relative;height:240px}.cat-page-head img{width:100%;height:100%;object-fit:cover}
+.cat-page-head .back{position:absolute;top:16px;left:16px;background:#3E220F;color:#F5C518;border:1px solid #E8C97A;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.cat-page-head h1{position:absolute;left:16px;bottom:16px;background:rgba(62,34,15,.92);color:#fff;padding:11px 18px;border-radius:14px;font-size:24px;font-family:Georgia,serif}
 .svc-list{padding:16px;display:grid;gap:14px}
-.svc{background:#fff;border:1px solid #E8C97A;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 3px 12px rgba(62,34,15,.07)}
-.svc img{width:118px;height:132px;object-fit:cover}
-.svc-info{flex:1;padding:14px}.svc-info h3{color:#3E220F;font-size:17px}
-.svc-info p{font-size:12px;color:#777;margin:5px 0}.price s{color:#999}.price b{font-size:17px;color:#5A1300}
-.book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 22px;border-radius:20px;font-weight:800;cursor:pointer}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#3E220F;display:none;grid-template-columns:repeat(4,1fr);z-index:50;padding:9px 4px 12px;border-top:2px solid #F5C518}
-.bottom-nav.show{display:grid}
-.nav-item{text-align:center;color:#E8DCC8;font-size:12px;font-weight:700;cursor:pointer}
-.nav-item .ic{font-size:23px;display:block;margin-bottom:2px}
+.svc{background:#fff;border:1px solid #E8C97A;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 5px 16px rgba(62,34,15,.08)}
+.svc img{width:120px;height:136px;object-fit:cover}.svc-info{flex:1;padding:15px}
+.svc-info h3{color:#3E220F;font-size:17px}.svc-info p{font-size:12px;color:#777;margin:5px 0}
+.price s{color:#999}.price b{font-size:17px;color:#5A1300}
+.book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 24px;border-radius:20px;font-weight:800;cursor:pointer}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#3E220F;display:none;grid-template-columns:repeat(4,1fr);z-index:50;padding:10px 4px 13px;border-top:2px solid #F5C518}
+.bottom-nav.show{display:grid}.nav-item{text-align:center;color:#E8DCC8;font-size:12px;font-weight:700;cursor:pointer}
+.nav-item svg{width:24px;height:24px;display:block;margin:0 auto 3px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:#F5C518}
-.wrap{padding:16px}.acc-card{background:#fff;border:2px solid #E8C97A;border-radius:20px;padding:20px;margin-bottom:14px}
-.acc-id{font-size:30px;font-weight:900;color:#3E220F}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:16px;text-align:center}
-.stat b{font-size:26px;color:#3E220F;display:block}
-.book-card{background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px;margin-bottom:11px}
-.sid{font-weight:900;color:#5A1300}.status{float:right;background:#FFE9C7;color:#8A4A00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:99}
-.modal.open{display:flex}.sheet{background:#FFF6EC;width:100%;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
-.small-input{width:100%;padding:13px;border:2px solid #E8C97A;border-radius:12px;margin:7px 0;background:#fff;outline:none}
+.drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.55);z-index:90;display:none}.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:#FFF6EC;z-index:91;transition:left .3s;overflow-y:auto;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+.drawer.open{left:0}
+.drawer-head{background:linear-gradient(150deg,#3E220F,#5A1300);color:#fff;padding:30px 20px 22px}
+.drawer-head .avatar{width:62px;height:62px;border-radius:50%;background:#F5C518;color:#3E220F;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;font-family:Georgia,serif;border:2px solid #FFF6EC}
+.drawer-head h3{margin-top:12px;font-size:20px}.drawer-head p{color:#F5D9A8;font-size:13px;margin-top:3px}
+.menu-item{display:flex;align-items:center;gap:15px;padding:16px 20px;cursor:pointer;border-bottom:1px solid #F3E5C8;color:#3E220F;font-weight:700;font-size:15px}
+.menu-item svg{width:22px;height:22px;stroke:#8A4A00;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.menu-item .arrow{margin-left:auto;color:#C8A96A}
+.wrap{padding:16px}.acc-card{background:linear-gradient(150deg,#3E220F,#5A1300);color:#fff;border:1px solid #E8C97A;border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 12px 26px rgba(62,34,15,.22)}
+.acc-id{font-size:32px;font-weight:900;color:#F5C518;font-family:Georgia,serif;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:17px;text-align:center;color:#8A6A3A;font-size:13px;font-weight:700}
+.stat b{font-size:27px;color:#3E220F;display:block}
+.book-card{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:16px;margin-bottom:11px;box-shadow:0 4px 14px rgba(62,34,15,.06)}
+.sid{font-weight:900;color:#5A1300}.status{float:right;background:#FFE9C7;color:#8A4A00;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(43,22,8,.6);display:none;align-items:flex-end;z-index:99}
+.modal.open{display:flex}.sheet{background:#FFF6EC;width:100%;border-radius:26px 26px 0 0;padding:24px;max-height:92vh;overflow:auto}
+.sheet h2{color:#3E220F;font-family:Georgia,serif}.sheet p,.sheet li{font-size:14px;line-height:1.75;color:#555}
+.sheet ul{padding-left:19px;margin:8px 0}
+.small-input{width:100%;padding:14px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:#fff;outline:none;font-size:15px}
 .map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}.map-modal.open{display:flex}
-#map{flex:1}.map-head{background:#3E220F;color:#fff;padding:15px;display:flex;justify-content:space-between}
+#map{flex:1}.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
 </style></head><body>
 
 <div id="splashScreen" class="screen active"><img src="Logo.jpg?v=100"></div>
 
 <div id="loginScreen" class="screen"><div class="login-wrap"><div class="card">
-<h2 style="color:#4A1505">Welcome</h2><p style="color:#666;font-size:12px;margin:6px 0 12px">Enter your name and mobile number</p>
-<div class="phone-row">👤<input id="userName" placeholder="Full Name"></div>
-<div class="phone-row">📞<input id="userPhone" type="tel" maxlength="10" placeholder="Mobile Number"></div>
+<h2 style="color:#4A1505;font-family:Georgia,serif">Welcome</h2>
+<p style="color:#666;font-size:13px;margin:7px 0 14px">Enter your name and mobile number to continue</p>
+<div class="phone-row"><input id="userName" placeholder="Full Name"></div>
+<div class="phone-row"><input id="userPhone" type="tel" maxlength="10" placeholder="Mobile Number"></div>
 <button class="btn" onclick="enterApp()">Continue</button></div></div></div>
 
-<!-- HOME -->
 <div id="homeScreen" class="screen">
-<div class="header"><div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>ALL HOME SERVICES</small></div></div>
-<div class="loc" onclick="openMapPicker()">📍 <span id="cityName">South India</span> ▼</div></div>
-<div class="search">🔍<input id="searchInput" placeholder="Search for services..." oninput="doSearch()"></div>
+<div class="header"><div style="display:flex;align-items:center;gap:4px">
+<button class="icon-btn" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="logo"><div class="q">Q</div><div><h3>QUIQ</h3><small>ALL HOME SERVICES</small></div></div></div>
+<div class="loc" onclick="openMapPicker()"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="cityName">South India</span></div></div>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="searchInput" placeholder="Search for services" oninput="doSearch()"></div>
 <div id="homeBody">
-<div class="offer"><div class="offer-l"><small>✨ LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>First 3 Services</p><p>Code: <b>FIRST30</b></p></div>
+<div class="offer"><div class="offer-l"><small>LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>On your first 3 services</p><p style="margin-top:6px">Use code: <b>FIRST30</b></p></div>
 <div class="offer-r"><img src="AcRepair.jpg" onerror="this.src='Banner1.jpg'"></div></div>
-<h2 class="title">What do you need?</h2><div class="cat-grid" id="homeCats"></div>
-<div class="big-banner" onclick="openCategory('tailoring')"><img src="TailoringBannerFinal.jpg"><div>Tailoring • 20% OFF →</div></div>
-<div class="big-banner" onclick="openCategory('catering')"><img src="CateringBanner.jpg"><div>Catering →</div></div>
-<div class="big-banner" onclick="openCategory('decoration')"><img src="DecorationBanner.jpg"><div>Decoration →</div></div>
-</div><div id="searchResults" class="svc-list" style="display:none"></div>
-</div>
+<div class="slider"><div class="slider-track" id="sliderTrack"></div></div>
+<h2 class="title">Our Services</h2><p class="sub">Premium care for your home, by verified experts</p>
+<div class="cat-grid" id="homeCats"></div>
+<div class="big-banner" onclick="openCategory('tailoring')"><img src="TailoringBannerFinal.jpg"><div>Tailoring &nbsp;|&nbsp; 20% OFF</div></div>
+<div class="big-banner" onclick="openCategory('catering')"><img src="CateringBanner.jpg"><div>Catering</div></div>
+<div class="big-banner" onclick="openCategory('decoration')"><img src="DecorationBanner.jpg"><div>Decoration</div></div>
+</div><div id="searchResults" class="svc-list" style="display:none"></div></div>
 
-<!-- CATEGORY LIST -->
 <div id="categoryScreen" class="screen">
-<div class="header"><div class="logo"><div class="q">Q</div><div><h3>Categories</h3><small>ALL HOME SERVICES</small></div></div></div>
-<h2 class="title">All Categories</h2><div class="cat-grid" id="allCats"></div></div>
+<div class="header"><div style="display:flex;align-items:center;gap:4px">
+<button class="icon-btn" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="logo"><div class="q">Q</div><div><h3>Categories</h3><small>ALL HOME SERVICES</small></div></div></div></div>
+<h2 class="title" style="padding-top:16px">All Categories</h2><p class="sub">Select a category to view services</p>
+<div class="cat-grid" id="allCats"></div></div>
 
-<!-- CATEGORY PAGE -->
 <div id="catPageScreen" class="screen">
-<div class="cat-page-head"><img id="catPageImg"><button class="back" onclick="goTab('category')">←</button><h1 id="catPageTitle"></h1></div>
+<div class="cat-page-head"><img id="catPageImg"><button class="back" onclick="goTab('category')">&#8592;</button><h1 id="catPageTitle"></h1></div>
 <div class="svc-list" id="catServices"></div></div>
 
-<!-- BOOKINGS -->
 <div id="bookingScreen" class="screen">
-<div class="header"><div class="logo"><div class="q">Q</div><div><h3>My Bookings</h3><small>QUIQ</small></div></div></div>
+<div class="header"><div style="display:flex;align-items:center;gap:4px">
+<button class="icon-btn" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="logo"><div class="q">Q</div><div><h3>My Bookings</h3><small>QUIQ</small></div></div></div></div>
 <div class="wrap" id="bookingList"></div></div>
 
-<!-- PROFILE -->
 <div id="profileScreen" class="screen">
-<div class="header"><div class="logo"><div class="q">Q</div><div><h3>Profile</h3><small>QUIQ</small></div></div></div>
-<div class="wrap"><div class="acc-card"><small style="color:#8A6A3A;font-weight:800">CLIENT ID</small>
-<div class="acc-id" id="accClientId">Q-1089</div><h3 id="accName"></h3><p id="accPhone"></p>
-<p id="accSince" style="color:#888;font-size:13px"></p>
-<p style="margin-top:12px"><b>🏠 Ghar ka Address</b><br><span id="accAddress">Address save nahi hai</span></p></div>
-<div class="stats"><div class="stat"><b id="stTotal">0</b>Kul Booking</div>
-<div class="stat"><b id="stDone">0</b>Kaam Khatm</div>
-<div class="stat"><b id="stOngoing">0</b>Chal Raha Hai</div>
-<div class="stat"><b id="stCancel">0</b>Cancel Hui</div></div>
+<div class="header"><div style="display:flex;align-items:center;gap:4px">
+<button class="icon-btn" onclick="openDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="logo"><div class="q">Q</div><div><h3>Profile</h3><small>QUIQ</small></div></div></div></div>
+<div class="wrap"><div class="acc-card"><small style="color:#F5D9A8;font-weight:800;letter-spacing:2px">CLIENT ID</small>
+<div class="acc-id" id="accClientId">Q-1089</div><h3 id="accName" style="margin-top:8px"></h3>
+<p id="accPhone" style="color:#F5D9A8"></p><p id="accSince" style="color:#E8DCC8;font-size:13px"></p>
+<p style="margin-top:14px"><b style="color:#F5C518">Home Address</b><br><span id="accAddress">No address saved yet</span></p></div>
+<div class="stats"><div class="stat"><b id="stTotal">0</b>Total Bookings</div>
+<div class="stat"><b id="stDone">0</b>Completed</div>
+<div class="stat"><b id="stOngoing">0</b>Ongoing</div>
+<div class="stat"><b id="stCancel">0</b>Cancelled</div></div>
 <button class="btn" style="margin-top:16px" onclick="doLogout()">Logout</button></div></div>
 
-<!-- BOTTOM MENU -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+<div class="drawer-head"><div class="avatar" id="drawerAvatar">Q</div>
+<h3 id="drawerName">Guest</h3><p id="drawerId">Client ID: -</p><p id="drawerPhone"></p></div>
+<div id="drawerMenu"></div></div>
+
 <div class="bottom-nav" id="bottomNav">
-<div class="nav-item" id="nav-home" onclick="goTab('home')"><span class="ic">🏠</span>Home</div>
-<div class="nav-item" id="nav-category" onclick="goTab('category')"><span class="ic">🗂️</span>Category</div>
-<div class="nav-item" id="nav-booking" onclick="goTab('booking')"><span class="ic">📋</span>Booking</div>
-<div class="nav-item" id="nav-profile" onclick="goTab('profile')"><span class="ic">👤</span>Profile</div>
+<div class="nav-item" id="nav-home" onclick="goTab('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</div>
+<div class="nav-item" id="nav-category" onclick="goTab('category')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Category</div>
+<div class="nav-item" id="nav-booking" onclick="goTab('booking')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg>Booking</div>
+<div class="nav-item" id="nav-profile" onclick="goTab('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</div>
 </div>
 
-<!-- BOOKING SHEET -->
 <div id="bookModal" class="modal"><div class="sheet">
-<h2 id="bkTitle" style="color:#3E220F"></h2><p id="bkPrice" style="margin:6px 0"></p>
+<h2 id="bkTitle"></h2><p id="bkPrice" style="margin:7px 0"></p>
 <input class="small-input" id="bkPhone" placeholder="Mobile Number">
 <input class="small-input" id="bkAddress" placeholder="Full Address">
 <select class="small-input" id="bkType"><option>General Repair</option><option>Installation</option><option>Service / Cleaning</option><option>Not Working</option><option>Other</option></select>
@@ -127,95 +156,117 @@ h2.title{padding:4px 16px 12px;color:#3E220F;font-size:22px}
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="bookModal.classList.remove('open')">Cancel</button>
 </div></div>
 
-<div id="successModal" class="modal"><div class="sheet" style="text-align:center">
-<div style="font-size:34px">✓</div><h2>Booking Confirmed</h2>
-<p id="successText" style="white-space:pre-line;margin:12px 0;line-height:1.7"></p>
-<button class="btn" onclick="successModal.classList.remove('open');goTab('booking')">My Bookings Dekho</button></div></div>
+<div id="infoModal" class="modal"><div class="sheet">
+<h2 id="infoTitle"></h2><div id="infoBody" style="margin:12px 0"></div>
+<button class="btn" onclick="infoModal.classList.remove('open')">Close</button></div></div>
 
-<div id="mapPicker" class="map-modal"><div class="map-head"><b>📍 Select Location</b><span onclick="mapPicker.classList.remove('open')">✕</span></div>
+<div id="successModal" class="modal"><div class="sheet" style="text-align:center">
+<h2>Booking Confirmed</h2><p id="successText" style="white-space:pre-line;margin:12px 0"></p>
+<button class="btn" onclick="successModal.classList.remove('open');goTab('booking')">View My Bookings</button></div></div>
+
+<div id="mapPicker" class="map-modal"><div class="map-head"><span>Select Location</span><span onclick="mapPicker.classList.remove('open')">Close</span></div>
 <div id="map"></div><div style="padding:14px"><p id="mapAddress" style="font-weight:700;margin-bottom:10px"></p>
-<button class="btn" onclick="useGPS()">🎯 Use My GPS Location</button>
-<button class="btn" style="background:#F5C518;color:#3E220F;margin-top:8px" onclick="confirmLoc()">Confirm Location ✅</button></div></div>
+<button class="btn" onclick="useGPS()">Use My GPS Location</button>
+<button class="btn" style="background:#F5C518;color:#3E220F;margin-top:8px" onclick="confirmLoc()">Confirm Location</button></div></div>
 
 <script>
-const OWNER_EMAIL="squick553@gmail.com";
+const OWNER_EMAIL="squick553@gmail.com",OWNER_PHONE="9916830081";
 let currentUser=null,selected=null,selectedPrice=0,savedLocation=null,map=null,marker=null,lat=13.0035,lng=77.5891,pickedAddress="South India";
-
 const CATS=[
-{id:'appliance',name:'AC & Appliance',img:'AcRepair.jpg'},
-{id:'cleaning',name:'Cleaning',img:'HomeDeepCleaning.jpg'},
-{id:'beauty',name:'Beauty',img:'Beautician.jpg'},
-{id:'painting',name:'Painting & Interior',img:'HomePainting.jpg'},
-{id:'home',name:'Plumber & Electrician',img:'Plumber.jpg'},
-{id:'catering',name:'Catering',img:'CateringBanner.jpg'},
-{id:'tailoring',name:'Tailoring',img:'TailoringBannerFinal.jpg'},
-{id:'decoration',name:'Decoration',img:'DecorationBanner.jpg'}];
-
+{id:'appliance',name:'AC & Appliance',img:'AcRepair.jpg'},{id:'cleaning',name:'Cleaning',img:'HomeDeepCleaning.jpg'},
+{id:'beauty',name:'Beauty',img:'Beautician.jpg'},{id:'painting',name:'Painting & Interior',img:'HomePainting.jpg'},
+{id:'home',name:'Plumber & Electrician',img:'Plumber.jpg'},{id:'catering',name:'Catering',img:'CateringBanner.jpg'},
+{id:'tailoring',name:'Tailoring',img:'TailoringBannerFinal.jpg'},{id:'decoration',name:'Decoration',img:'DecorationBanner.jpg'}];
 const SERVICES=[
 ['AC Repair','AcRepair.jpg','appliance',800,599],['Fridge Repair','Fridge.jpg','appliance',450,315],
 ['Washing Machine','WashingMachine.jpg','appliance',450,315],['Microwave','Microwave.jpg','appliance',350,245],
 ['Geyser','Geyser.jpg','appliance',300,210],['Chimney','Chimney.jpg','appliance',400,280],
 ['TV Repair','TvRepair.jpg','appliance',400,280],['Water Purifier','WaterPurifier.jpg','appliance',250,175],
 ['Home Cleaning','HomeDeepCleaning.jpg','cleaning',800,560],['Sump Cleaning','SumpCleaning.jpg','cleaning',300,210],
-['Pest Control','PestControl.jpg','cleaning',200,140],
-['Beautician','Beautician.jpg','beauty',350,245],['Mehendi','Mehendi.jpg','beauty',300,210],
-['Home Painting','HomePainting.jpg','painting',17,12],['Interior','Interior.jpg','painting',2000,1400],
-['POP Design','POPDesign.jpg','painting',1500,1050],
+['Pest Control','PestControl.jpg','cleaning',200,140],['Beautician','Beautician.jpg','beauty',350,245],
+['Mehendi','Mehendi.jpg','beauty',300,210],['Home Painting','HomePainting.jpg','painting',17,12],
+['Interior','Interior.jpg','painting',2000,1400],['POP Design','POPDesign.jpg','painting',1500,1050],
 ['Plumber','Plumber.jpg','home',400,280],['Electrician','Electrician.jpg','home',200,140],
 ['Carpenter','Carpenter.jpg','home',500,350],['CCTV Service','Cctv.jpg','home',350,245],
 ['Catering','Caterers.jpg','catering',0,0],['Tailoring','Tailoring.jpg','tailoring',0,0],
 ['Decoration','DecorationBanner.jpg','decoration',2000,1400]
 ].map(a=>({name:a[0],img:a[1],cat:a[2],old:a[3],price:a[4]}));
-
+const SLIDES=[["Banner1.jpg","AC Repair",800,599],["Banner2.jpg","Fridge Repair",450,315],["Banner3.jpg","Washing Machine",450,315],["Banner4.jpg","Plumber",400,280],["Banner5.jpg","Home Cleaning",800,560],["Banner6.jpg","Beautician",350,245],["Banner7.jpg","Home Painting",17,12],["Cctv.jpg","CCTV Service",350,245],["Banner8.jpg","Chimney",400,280],["Banner10.jpg","Microwave",350,245]];
+const ICONS={
+profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>',
+booking:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/>',
+services:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+address:'<path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+offers:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
+support:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14"/><circle cx="12" cy="17" r=".5"/>',
+policies:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5"/>',
+rate:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+logout:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/>'};
+const MENU=[
+['profile','Profile',"goTab('profile')"],['booking','My Bookings',"goTab('booking')"],
+['services','Services',"goTab('category')"],['address','My Address','openMapPicker()'],
+['offers','Offers',"showInfo('offers')"],['support','Support',"location.href='tel:"+OWNER_PHONE+"'"],
+['help','Help',"showInfo('help')"],['policies','Policies',"showInfo('policies')"],
+['about','About Quiq',"showInfo('about')"],['rate','Rate Us',"showInfo('rate')"],
+['logout','Logout','doLogout()']];
 function nextId(k,p,s){let n=parseInt(localStorage.getItem(k)||s);localStorage.setItem(k,n+1);return p+"-"+n}
 function ensureId(){if(currentUser&&!currentUser.clientId){currentUser.clientId=nextId('quiq_client_counter','Q',1089);localStorage.setItem('quiq_current',JSON.stringify(currentUser))}}
 function bookings(){try{return JSON.parse(localStorage.getItem('quiq_bookings')||'[]')}catch(e){return[]}}
 function sendEmail(s,m){fetch("https://formsubmit.co/ajax/"+OWNER_EMAIL,{method:"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:s,message:m})}).catch(()=>{})}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function goTab(tab){
- document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+function goTab(tab){closeDrawer();document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
  document.getElementById('nav-'+tab).classList.add('active');
- if(tab=='booking')renderBookings(); if(tab=='profile')renderProfile();
- show(tab+'Screen'); window.scrollTo(0,0);
-}
+ if(tab=='booking')renderBookings();if(tab=='profile')renderProfile();show(tab+'Screen');window.scrollTo(0,0)}
+function openDrawer(){ensureId();if(currentUser){drawerName.innerText=currentUser.name;drawerId.innerText='Client ID: '+currentUser.clientId;drawerPhone.innerText=currentUser.phone;drawerAvatar.innerText=currentUser.name.charAt(0).toUpperCase()}
+ drawer.classList.add('open');drawerBg.classList.add('open')}
+function closeDrawer(){drawer.classList.remove('open');drawerBg.classList.remove('open')}
+function showInfo(k){closeDrawer();const INFO={
+offers:['Offers','<p><b>FIRST30</b> - 30% off on your first 3 services.</p><p>Tailoring - 20% off on stitching.</p>'],
+help:['Help','<ul><li><b>How do I book?</b> Select a category, choose a service and tap Book.</li><li><b>When do I pay?</b> After the work is completed. Cash, UPI or Card.</li><li><b>How do I cancel?</b> Call us before the technician arrives. Cancellation is free.</li><li><b>Support:</b> +91 '+OWNER_PHONE+', 7 AM to 10 PM.</li></ul>'],
+policies:['Policies','<ul><li><b>3 Months Service Warranty:</b> If the same problem returns, we repair it free of cost.</li><li><b>70% Refund Guarantee</b> after verification within 48 hours.</li><li><b>Parts Warranty</b> on parts replaced by us.</li><li><b>Genuine parts</b> and transparent pricing.</li><li><b>Free cancellation</b> before the technician arrives.</li></ul>'],
+about:['About Quiq','<p>Quiq Home Services is South India\'s trusted home service partner, with 30+ services in one application.</p><p style="margin-top:10px"><b>Office:</b> Brigade, Shantala Nagar, Bangalore - 560001</p><p><b>Phone:</b> +91 '+OWNER_PHONE+'</p><p><b>Hours:</b> Monday to Sunday, 7 AM to 10 PM</p><p><b>Rating:</b> 4.9, 5000+ happy homes</p>'],
+rate:['Rate Us','<p>Thank you for choosing Quiq. Your rating helps us serve you better.</p>']};
+ infoTitle.innerText=INFO[k][0];infoBody.innerHTML=INFO[k][1];infoModal.classList.add('open')}
 function catTiles(el){el.innerHTML=CATS.map(c=>'<div class="cat-tile" onclick="openCategory(\''+c.id+'\')"><img src="'+c.img+'" onerror="this.src=\'Banner1.jpg\'"><b>'+c.name+'</b></div>').join('')}
-function svcCard(s){return '<div class="svc"><img src="'+s.img+'" onerror="this.src=\'Banner1.jpg\'"><div class="svc-info"><h3>'+s.name+'</h3><p>⭐ 4.8 • Verified Expert</p><p class="price">'+(s.price?'<s>Rs '+s.old+'</s> <b>Rs '+s.price+'</b>':'<b>Price on Call</b>')+'</p><button class="book-btn" onclick="openBook(\''+s.name+'\','+s.old+','+s.price+')">Book →</button></div></div>'}
+function svcCard(s){return '<div class="svc"><img src="'+s.img+'" onerror="this.src=\'Banner1.jpg\'"><div class="svc-info"><h3>'+s.name+'</h3><p>4.8 Rated &nbsp;|&nbsp; Verified Expert</p><p class="price">'+(s.price?'<s>Rs '+s.old+'</s> <b>Rs '+s.price+'</b>':'<b>Price on Call</b>')+'</p><button class="book-btn" onclick="openBook(\''+s.name+'\','+s.old+','+s.price+')">Book</button></div></div>'}
 function openCategory(id){let c=CATS.find(x=>x.id==id);catPageTitle.innerText=c.name;catPageImg.src=c.img;
- catServices.innerHTML=SERVICES.filter(s=>s.cat==id).map(svcCard).join('')||'<p>Coming soon</p>';
+ catServices.innerHTML=SERVICES.filter(s=>s.cat==id).map(svcCard).join('');
  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
  document.getElementById('nav-category').classList.add('active');show('catPageScreen');window.scrollTo(0,0)}
 function doSearch(){let q=searchInput.value.toLowerCase();homeBody.style.display=q?'none':'';searchResults.style.display=q?'grid':'none';
- if(q)searchResults.innerHTML=SERVICES.filter(s=>s.name.toLowerCase().includes(q)).map(svcCard).join('')||'<p>Service nahi mili</p>'}
+ if(q)searchResults.innerHTML=SERVICES.filter(s=>s.name.toLowerCase().includes(q)).map(svcCard).join('')||'<p>No service found</p>'}
 function openBook(name,old,price){selected=name;selectedPrice=price;bkTitle.innerText=name;
- bkPrice.innerHTML=price?'<s>Rs '+old+'</s> <b>Rs '+price+'</b>':'Price call par confirm hoga';
+ bkPrice.innerHTML=price?'<s>Rs '+old+'</s> <b>Rs '+price+'</b>':'Price will be confirmed on call';
  if(currentUser){bkPhone.value=currentUser.phone;if(currentUser.address)bkAddress.value=currentUser.address}
  bookModal.classList.add('open')}
-function confirmBook(){if(!bkAddress.value)return alert('Full address bharo');ensureId();
+function confirmBook(){if(!bkAddress.value)return alert('Please enter your full address');ensureId();
  let b={serviceId:nextId('quiq_service_counter','QS',1087),clientId:currentUser.clientId,service:selected,details:bkType.value,price:selectedPrice,address:bkAddress.value,status:'Ongoing',date:new Date().toLocaleString('en-IN')};
  let all=bookings();all.unshift(b);localStorage.setItem('quiq_bookings',JSON.stringify(all));
  currentUser.address=bkAddress.value;localStorage.setItem('quiq_current',JSON.stringify(currentUser));
  sendEmail("Booking "+b.serviceId+" "+selected,"Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nService: "+selected+"\nType: "+bkType.value+"\nPrice: Rs "+selectedPrice+"\nName: "+currentUser.name+"\nPhone: "+bkPhone.value+"\nAddress: "+bkAddress.value+"\nDetails: "+bkNote.value+"\nMap: "+(savedLocation?savedLocation.link:'Not shared'));
  bookModal.classList.remove('open');
- successText.innerText="Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\n"+selected+" booking confirmed.";
+ successText.innerText="Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nYour "+selected+" booking is confirmed.";
  successModal.classList.add('open')}
 function myBookings(){return bookings().filter(b=>currentUser&&b.clientId==currentUser.clientId)}
 function renderBookings(){let all=myBookings();
- bookingList.innerHTML=all.length?all.map(b=>'<div class="book-card"><span class="sid">'+b.serviceId+'</span><span class="status">'+b.status+'</span><h3 style="margin:8px 0 4px;color:#3E220F">'+b.service+'</h3><p style="color:#666;font-size:13px">'+b.details+'<br>'+b.date+(b.price?'<br>Rs '+b.price:'')+'</p></div>').join(''):'<p style="color:#888;text-align:center;padding:30px">Abhi koi booking nahi hai</p>'}
+ bookingList.innerHTML=all.length?all.map(b=>'<div class="book-card"><span class="sid">'+b.serviceId+'</span><span class="status">'+b.status+'</span><h3 style="margin:9px 0 4px;color:#3E220F">'+b.service+'</h3><p style="color:#666;font-size:13px;line-height:1.6">'+b.details+'<br>'+b.date+(b.price?'<br>Rs '+b.price:'')+'</p></div>').join(''):'<p style="color:#888;text-align:center;padding:34px">No bookings yet</p>'}
 function renderProfile(){ensureId();let all=myBookings();
- accClientId.innerText=currentUser.clientId;accName.innerText=currentUser.name;
- accPhone.innerText='📞 '+currentUser.phone;accSince.innerText=currentUser.since?'Kab se jude hain: '+currentUser.since:'';
- if(currentUser.address)accAddress.innerText=currentUser.address;
+ accClientId.innerText=currentUser.clientId;accName.innerText=currentUser.name;accPhone.innerText=currentUser.phone;
+ accSince.innerText=currentUser.since?'Member since '+currentUser.since:'';
+ accAddress.innerText=currentUser.address||'No address saved yet';
  stTotal.innerText=all.length;stDone.innerText=all.filter(b=>b.status=='Completed').length;
  stOngoing.innerText=all.filter(b=>b.status=='Ongoing').length;stCancel.innerText=all.filter(b=>b.status=='Cancelled').length}
 function enterApp(){let name=userName.value.trim(),phone=userPhone.value.replace(/\D/g,'');
- if(!name||phone.length!=10)return alert('Naam aur 10 digit number bharo');
+ if(!name||phone.length!=10)return alert('Please enter your name and 10 digit mobile number');
  let old=null;try{old=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}
  currentUser=(old&&old.phone==phone)?old:{name:name,phone:phone,since:new Date().toLocaleDateString('en-IN')};
  currentUser.name=name;ensureId();localStorage.setItem('quiq_current',JSON.stringify(currentUser));
  sendEmail("New Client "+currentUser.clientId,"Client ID: "+currentUser.clientId+"\nName: "+name+"\nPhone: "+phone);
  bottomNav.classList.add('show');goTab('home')}
-function doLogout(){localStorage.removeItem('quiq_current');currentUser=null;bottomNav.classList.remove('show');show('loginScreen')}
-function openMapPicker(){mapPicker.classList.add('open');setTimeout(()=>{if(!map){map=L.map('map').setView([lat,lng],17);
+function doLogout(){closeDrawer();localStorage.removeItem('quiq_current');currentUser=null;bottomNav.classList.remove('show');show('loginScreen')}
+function openMapPicker(){closeDrawer();mapPicker.classList.add('open');setTimeout(()=>{if(!map){map=L.map('map').setView([lat,lng],17);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
  marker=L.marker([lat,lng],{draggable:true}).addTo(map);
  marker.on('dragend',()=>{let c=marker.getLatLng();lat=c.lat;lng=c.lng;getAddr()});
@@ -228,6 +279,8 @@ function confirmLoc(){savedLocation={lat:lat,lng:lng,link:'https://www.google.co
  if(currentUser){currentUser.address=pickedAddress;localStorage.setItem('quiq_current',JSON.stringify(currentUser))}
  mapPicker.classList.remove('open')}
 window.onload=()=>{catTiles(homeCats);catTiles(allCats);
+ sliderTrack.innerHTML=SLIDES.map(s=>'<div class="slide" onclick="openBook(\''+s[1]+'\','+s[2]+','+s[3]+')"><img src="'+s[0]+'"></div>').join('');
+ drawerMenu.innerHTML=MENU.map(m=>'<div class="menu-item" onclick="'+m[2]+'"><svg viewBox="0 0 24 24">'+ICONS[m[0]]+'</svg>'+m[1]+'<span class="arrow">&#8250;</span></div>').join('');
  try{currentUser=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}
  try{savedLocation=JSON.parse(localStorage.getItem('quiq_location'))}catch(e){}
  ensureId();setTimeout(()=>{if(currentUser&&currentUser.name){bottomNav.classList.add('show');goTab('home')}else show('loginScreen')},2500)};
