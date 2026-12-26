@@ -5,7 +5,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#FFF6EC;color:#222;padding-bottom:86px}.screen{display:none;min-height:100vh}.screen.active{display:block}
+body{background:#FFF6EC;color:#222;padding-bottom:96px}.screen{display:none;min-height:100vh}.screen.active{display:block}
 #splashScreen img{width:100%;height:100vh;object-fit:cover;display:block}
 .login-wrap{min-height:100vh;background:#2B1608 url('Login.jpg') top center/100% auto no-repeat;padding:96% 22px 20px}
 .card{background:#FFF6EC;border-radius:20px;padding:20px;border:1px solid #E8C97A;text-align:center}
@@ -21,9 +21,10 @@ body{background:#FFF6EC;color:#222;padding-bottom:86px}.screen{display:none;min-
 .search{margin:14px 16px;background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:15px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(62,34,15,.08)}
 .search svg{width:20px;height:20px;stroke:#8A6A3A;fill:none;stroke-width:2;stroke-linecap:round}
 .search input{border:none;outline:none;width:100%;font-size:15px}
-.offer{margin:0 16px 16px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#3E220F,#7A3E16 58%,#F5D9A8 58%);display:flex;min-height:168px}
+.offer{margin:0 16px 16px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#3E220F,#7A3E16 58%,#F5D9A8 58%);display:flex;min-height:168px;cursor:pointer;position:relative}
 .offer-l{width:58%;padding:20px;color:#fff}.offer-l small{letter-spacing:2px;color:#F5C518;font-weight:800;font-size:10px}
 .offer-l h2{font-size:48px;font-family:Georgia,serif}.offer-l span{color:#F5C518}.offer-r{width:42%}.offer-r img{width:100%;height:100%;object-fit:cover}
+.offer .booknow{position:absolute;right:14px;bottom:12px;background:#3E220F;color:#F5C518;font-weight:800;font-size:13px;padding:8px 16px;border-radius:20px;border:1px solid #E8C97A}
 .slider{overflow:hidden;height:168px;margin:0 16px 20px;border-radius:24px}
 .slider-track{display:flex;width:1000%;height:100%;animation:slideQ 40s ease-in-out infinite}
 .slide{width:10%;height:100%;flex-shrink:0;cursor:pointer}.slide img{width:100%;height:100%;object-fit:cover}
@@ -45,16 +46,19 @@ p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .svc-info h3{color:#3E220F}.svc-info p{font-size:12px;color:#777;margin:5px 0}
 .price s{color:#999}.price b{font-size:17px;color:#5A1300}
 .book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 24px;border-radius:20px;font-weight:800;cursor:pointer}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#3E220F;display:none;grid-template-columns:repeat(4,1fr);z-index:50;padding:10px 4px 13px;border-top:2px solid #F5C518}
+.bottom-nav{position:fixed;left:14px;right:14px;bottom:14px;background:rgba(62,34,15,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none;grid-template-columns:repeat(4,1fr);z-index:50;padding:12px 4px 13px;border:1px solid rgba(245,197,24,.45);border-radius:28px;box-shadow:0 12px 32px rgba(43,22,8,.35)}
 .bottom-nav.show{display:grid}.nav-item{text-align:center;color:#E8DCC8;font-size:12px;font-weight:700;cursor:pointer}
 .nav-item svg{width:24px;height:24px;display:block;margin:0 auto 3px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:#F5C518}
-.drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.55);z-index:90;display:none}.drawer-bg.open{display:block}
-.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:#FFF6EC;z-index:91;transition:left .3s;overflow-y:auto}
-.drawer.open{left:0}.drawer-head{background:linear-gradient(150deg,#3E220F,#5A1300);color:#fff;padding:30px 20px 22px}
+.drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.35);z-index:90;display:none}.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:rgba(255,246,236,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:91;transition:left .3s;overflow-y:auto;box-shadow:8px 0 32px rgba(43,22,8,.25)}
+.drawer.open{left:0}
+.drawer-head{background:linear-gradient(150deg,#3E220F,#5A1300);color:#fff;padding:30px 20px 22px;position:relative;overflow:hidden}
+.drawer-head:before{content:"❄ 🧊 🔧 🪛 👨‍🔧 💄 ✂️ 🧴 🔌 🛠 🌀 🪮 ❄ 🧊 🔧 💄 👨‍🔧 ✂️ 🔌 🪛 🧴 🛠 ❄ 🔧 💄 ✂️ 🧊 👨‍🔧 🔌 🪮";position:absolute;inset:6px;font-size:21px;line-height:2;letter-spacing:13px;opacity:.17;pointer-events:none;word-break:break-all}
+.drawer-head>*{position:relative;z-index:1}
 .avatar{width:62px;height:62px;border-radius:50%;background:#F5C518;color:#3E220F;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;font-family:Georgia,serif}
 .drawer-head h3{margin-top:12px}.drawer-head p{color:#F5D9A8;font-size:13px;margin-top:3px}
-.menu-item{display:flex;align-items:center;gap:15px;padding:16px 20px;cursor:pointer;border-bottom:1px solid #F3E5C8;color:#3E220F;font-weight:700}
+.menu-item{display:flex;align-items:center;gap:15px;padding:16px 20px;cursor:pointer;border-bottom:1px solid rgba(200,169,106,.45);color:#3E220F;font-weight:700}
 .menu-item svg{width:22px;height:22px;stroke:#8A4A00;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .menu-item .arrow{margin-left:auto;color:#C8A96A}
 .wrap{padding:16px}.acc-card{background:linear-gradient(150deg,#3E220F,#5A1300);color:#fff;border-radius:22px;padding:22px;margin-bottom:14px}
@@ -76,6 +80,10 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 .dish img{width:58px;height:58px;object-fit:cover;border-radius:11px}.dish b{flex:1;color:#3E220F;font-size:14px}
 .add-btn{background:#3E220F;color:#F5C518;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .add-btn.added{background:#2E7D32;color:#fff}
+.offer-row{display:flex;gap:8px;margin:7px 0}
+.offer-row input{flex:1;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:#fff;outline:none;font-size:15px;text-transform:uppercase}
+.offer-row button{background:#3E220F;color:#F5C518;border:none;padding:0 22px;border-radius:13px;font-weight:800;cursor:pointer}
+.offer-msg{font-size:13px;font-weight:700;margin:2px 0 8px}
 .map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}.map-modal.open{display:flex}
 #map{flex:1}.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
 </style></head><body>
@@ -95,8 +103,8 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input id="searchInput" placeholder="Search for services" oninput="doSearch()"></div>
 <div id="homeBody">
-<div class="offer"><div class="offer-l"><small>LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>On your first 3 services</p><p>Use code: <b>FIRST30</b></p></div>
-<div class="offer-r"><img src="AcRepair.jpg" onerror="this.src='Banner1.jpg'"></div></div>
+<div class="offer" onclick="openCategory('appliance')"><div class="offer-l"><small>LIMITED OFFER</small><h2>30% <span>OFF</span></h2><p>On your first 3 services</p><p>Use code: <b>FIRST30</b></p></div>
+<div class="offer-r"><img src="AcRepair.jpg" onerror="this.src='Banner1.jpg'"></div><span class="booknow">Book Now &#8250;</span></div>
 <div class="slider"><div class="slider-track" id="sliderTrack"></div></div>
 <h2 class="title">Our Services</h2><p class="sub">Premium care for your home, by verified experts</p>
 <div class="cat-grid" id="homeCats"></div>
@@ -128,7 +136,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <p id="accPhone" style="color:#F5D9A8"></p><p id="accSince" style="color:#E8DCC8;font-size:13px"></p>
 <p style="margin-top:14px"><b style="color:#F5C518">Home Address</b><br><span id="accAddress">No address saved yet</span></p></div>
 <div class="stats"><div class="stat"><b id="stTotal">0</b>Total Bookings</div>
-<div class="stat"><b id="stDone">0</b>Completed</div><div class="stat"><b id="stOngoing">0</b>Ongoing</div>
+<div class="stat"><b id="stDone">0</b>Completed</div><div class="stat"><b id="stOngoing">0</b>In Progress</div>
 <div class="stat"><b id="stCancel">0</b>Cancelled</div></div>
 <button class="btn" style="margin-top:16px" onclick="doLogout()">Logout</button></div></div>
 
@@ -142,17 +150,18 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <div class="nav-item" id="nav-booking" onclick="goTab('booking')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg>Booking</div>
 <div class="nav-item" id="nav-profile" onclick="goTab('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</div></div>
 
-<!-- NORMAL BOOKING -->
 <div id="bookModal" class="modal"><div class="sheet"><h2 id="bkTitle"></h2><p id="bkPrice"></p>
 <label class="fl" id="bkOptLabel">Select an option</label><div class="chip-row" id="bkOptions"></div>
 <input class="small-input" id="bkPhone" placeholder="Mobile Number">
 <input class="small-input" id="bkAddress" placeholder="Full Address">
-<label class="fl">Not listed above? Write here</label>
-<textarea class="small-input" id="bkNote" rows="3" placeholder="Write your requirement here"></textarea>
+<label class="fl">Not listed above? Write here (Optional)</label>
+<textarea class="small-input" id="bkNote" rows="3" placeholder="Write your requirement here (Optional)"></textarea>
+<label class="fl">Offer code (Optional)</label>
+<div class="offer-row"><input id="bkOffer" placeholder="Offer code (Optional)"><button onclick="applyOffer('bk')">Apply</button></div>
+<p class="offer-msg" id="bkOfferMsg"></p>
 <button class="btn" onclick="confirmBook()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="bookModal.classList.remove('open')">Cancel</button></div></div>
 
-<!-- CATERING -->
 <div id="caterModal" class="modal"><div class="sheet"><h2>Catering</h2>
 <p>Select dishes. Price will be confirmed on call.</p>
 <div class="chip-row" id="caterTabs"></div><div id="caterList"></div>
@@ -160,12 +169,14 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <label class="fl">Date and time</label><input class="small-input" id="caterDate" type="date"><input class="small-input" id="caterTime" type="time">
 <input class="small-input" id="caterPhone" placeholder="Mobile Number">
 <input class="small-input" id="caterAddress" placeholder="Full Address">
-<label class="fl">Not listed above? Write here</label>
-<textarea class="small-input" id="caterNote" rows="3" placeholder="Write your requirement here"></textarea>
+<label class="fl">Not listed above? Write here (Optional)</label>
+<textarea class="small-input" id="caterNote" rows="3" placeholder="Write your requirement here (Optional)"></textarea>
+<label class="fl">Offer code (Optional)</label>
+<div class="offer-row"><input id="caterOffer" placeholder="Offer code (Optional)"><button onclick="applyOffer('cater')">Apply</button></div>
+<p class="offer-msg" id="caterOfferMsg"></p>
 <button class="btn" onclick="confirmCatering()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="caterModal.classList.remove('open')">Cancel</button></div></div>
 
-<!-- TAILORING -->
 <div id="tailorModal" class="modal"><div class="sheet"><h2>Tailoring</h2>
 <p>Professional stitching and alteration &nbsp;|&nbsp; 20% OFF</p>
 <div class="chip-row" id="tailorTabs"></div><div id="tailorList"></div>
@@ -181,8 +192,11 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <label class="fl">Delivery date</label><input class="small-input" id="tailorDelDate" type="date">
 <input class="small-input" id="tailorPhone" placeholder="Mobile Number">
 <input class="small-input" id="tailorAddress" placeholder="Full Address">
-<label class="fl">Not listed above? Write here</label>
-<textarea class="small-input" id="tailorNote" rows="3" placeholder="Measurements or any other requirement"></textarea>
+<label class="fl">Not listed above? Write here (Optional)</label>
+<textarea class="small-input" id="tailorNote" rows="3" placeholder="Measurements or any other requirement (Optional)"></textarea>
+<label class="fl">Offer code (Optional)</label>
+<div class="offer-row"><input id="tailorOffer" placeholder="Offer code (Optional)"><button onclick="applyOffer('tailor')">Apply</button></div>
+<p class="offer-msg" id="tailorOfferMsg"></p>
 <button class="btn" onclick="confirmTailor()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="tailorModal.classList.remove('open')">Cancel</button></div></div>
 
@@ -202,7 +216,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 
 <script>
 const OWNER_EMAIL="squick553@gmail.com",OWNER_PHONE="9916830081";
 let currentUser=null,selected=null,selectedPrice=0,selectedOption="",savedLocation=null,map=null,marker=null,lat=13.0035,lng=77.5891,pickedAddress="South India";
-let caterSet=new Set(),caterCat='nonveg',tailorCart={},tailorCat='gents';
+let caterSet=new Set(),caterCat='nonveg',tailorCart={},tailorCat='gents',offerApplied={};
 
 const CATS=[{id:'appliance',name:'AC & Appliance',img:'AcRepair.jpg'},{id:'cleaning',name:'Cleaning',img:'HomeDeepCleaning.jpg'},
 {id:'beauty',name:'Beauty',img:'Beautician.jpg'},{id:'painting',name:'Painting & Interior',img:'HomePainting.jpg'},
@@ -224,7 +238,6 @@ const SERVICES=[
 ['Decoration','DecorationBanner.jpg','decoration',2000,1400]
 ].map(a=>({name:a[0],img:a[1],cat:a[2],old:a[3],price:a[4]}));
 
-/* HAR SERVICE KE APNE OPTION */
 const OPTIONS={
 'AC Repair':['General Service','Gas Refill','Installation','Not Cooling','Water Leakage','Deep Cleaning'],
 'Fridge Repair':['Not Cooling','Not Working','Gas Refill','Door Problem','Sound Problem'],
@@ -296,7 +309,7 @@ function openDrawer(){ensureId();if(currentUser){drawerName.innerText=currentUse
  drawer.classList.add('open');drawerBg.classList.add('open')}
 function closeDrawer(){drawer.classList.remove('open');drawerBg.classList.remove('open')}
 function showInfo(k){closeDrawer();const INFO={
-offers:['Offers','<p><b>FIRST30</b> - 30% off on your first 3 services.</p><p>Tailoring - 20% off on stitching.</p>'],
+offers:['Offers','<p><b>FIRST30</b> - 30% off on your first 3 services. Booking page par offer code me FIRST30 dalo.</p><p>Tailoring - 20% off on stitching.</p>'],
 help:['Help','<ul><li><b>How do I book?</b> Select a category, choose a service and tap Book.</li><li><b>When do I pay?</b> After the work is completed.</li><li><b>How do I cancel?</b> Call us before the technician arrives. Cancellation is free.</li><li><b>Support:</b> +91 '+OWNER_PHONE+'</li></ul>'],
 policies:['Policies','<ul><li><b>3 Months Service Warranty</b></li><li><b>70% Refund Guarantee</b> after verification within 48 hours.</li><li><b>Parts Warranty</b> on parts replaced by us.</li><li><b>Free cancellation</b> before the technician arrives.</li></ul>'],
 about:['About Quiq','<p>Quiq Home Services is South India\'s trusted home service partner.</p><p><b>Office:</b> Brigade, Shantala Nagar, Bangalore - 560001</p><p><b>Phone:</b> +91 '+OWNER_PHONE+'</p><p><b>Hours:</b> 7 AM to 10 PM, all days</p>'],
@@ -311,11 +324,17 @@ function openCategory(id){let c=CATS.find(x=>x.id==id);catPageTitle.innerText=c.
 function doSearch(){let q=searchInput.value.toLowerCase();homeBody.style.display=q?'none':'';searchResults.style.display=q?'grid':'none';
  if(q)searchResults.innerHTML=SERVICES.filter(s=>s.name.toLowerCase().includes(q)).map(svcCard).join('')||'<p>No service found</p>'}
 
-/* BOOKING OPEN: CATERING / TAILORING ALAG, BAKI APNE OPTION */
+function resetOffer(k){offerApplied[k]=false;let i=document.getElementById(k+'Offer'),m=document.getElementById(k+'OfferMsg');if(i)i.value='';if(m)m.innerText=''}
+function applyOffer(k){let c=document.getElementById(k+'Offer').value.trim().toUpperCase(),m=document.getElementById(k+'OfferMsg');
+ if(c=='FIRST30'){offerApplied[k]=true;m.innerText='FIRST30 applied, 30% OFF';m.style.color='#2E7D32'}
+ else{offerApplied[k]=false;m.innerText=c?'Code sahi nahi hai, bina code bhi booking hogi':'';m.style.color='#C62828'}}
+function offerPrice(k,p){return offerApplied[k]?Math.round(p*0.7):p}
+function offerText(k){return offerApplied[k]?' | Offer: FIRST30 (30% OFF)':''}
+
 function openBook(name,old,price){
  if(name=='Catering')return openCatering();
  if(name=='Tailoring')return openTailor();
- selected=name;selectedPrice=price;selectedOption="";
+ selected=name;selectedPrice=price;selectedOption="";resetOffer('bk');
  bkTitle.innerText=name;bkPrice.innerHTML=price?'<s>Rs '+old+'</s> <b>Rs '+price+'</b>':'Price will be confirmed on call';
  bkOptLabel.innerText='What do you need in '+name+'?';
  bkOptions.innerHTML=(OPTIONS[name]||['General Service']).map(o=>'<div class="chip" onclick="pickOption(this,\''+o+'\')">'+o+'</div>').join('');
@@ -325,19 +344,18 @@ function openBook(name,old,price){
 function pickOption(el,o){selectedOption=o;document.querySelectorAll('#bkOptions .chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
 
 function saveBooking(service,details,price,address,phone,extra){ensureId();
- let b={serviceId:nextId('quiq_service_counter','QS',1087),clientId:currentUser.clientId,service:service,details:details,price:price||0,address:address,status:'Ongoing',date:new Date().toLocaleString('en-IN')};
+ let b={serviceId:nextId('quiq_service_counter','QS',1087),clientId:currentUser.clientId,service:service,details:details,price:price||0,address:address,status:'In Progress',date:new Date().toLocaleString('en-IN')};
  let all=bookings();all.unshift(b);localStorage.setItem('quiq_bookings',JSON.stringify(all));
  currentUser.address=address;localStorage.setItem('quiq_current',JSON.stringify(currentUser));
- sendEmail("Booking "+b.serviceId+" "+service,"Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nService: "+service+"\nDetails: "+details+"\nPrice: Rs "+(price||'On call')+"\nName: "+currentUser.name+"\nPhone: "+phone+"\nAddress: "+address+"\nCustomer wrote: "+(extra||'-')+"\nMap: "+(savedLocation?savedLocation.link:'Not shared'));
- successText.innerText="Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nYour "+service+" booking is confirmed.";
+ sendEmail("Booking "+b.serviceId+" "+service,"Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nService: "+service+"\nDetails: "+details+"\nPrice: Rs "+(price||'On call')+"\nStatus: In Progress\nName: "+currentUser.name+"\nPhone: "+phone+"\nAddress: "+address+"\nCustomer wrote: "+(extra||'-')+"\nMap: "+(savedLocation?savedLocation.link:'Not shared'));
+ successText.innerText="Service ID: "+b.serviceId+"\nClient ID: "+b.clientId+"\nStatus: In Progress\nYour "+service+" booking is confirmed.";
  successModal.classList.add('open');return b}
 function confirmBook(){if(!selectedOption&&!bkNote.value)return alert('Please select an option, or write in the box below');
  if(!bkAddress.value)return alert('Please enter your full address');
  bookModal.classList.remove('open');
- saveBooking(selected,selectedOption||'Customer requirement',selectedPrice,bkAddress.value,bkPhone.value,bkNote.value)}
+ saveBooking(selected,(selectedOption||'Customer requirement')+offerText('bk'),offerPrice('bk',selectedPrice),bkAddress.value,bkPhone.value,bkNote.value)}
 
-/* CATERING */
-function openCatering(){caterSet=new Set();renderCaterTabs();renderCater();
+function openCatering(){caterSet=new Set();resetOffer('cater');renderCaterTabs();renderCater();
  if(currentUser){caterPhone.value=currentUser.phone;if(currentUser.address)caterAddress.value=currentUser.address}
  caterModal.classList.add('open')}
 function renderCaterTabs(){const T=[['nonveg','Non-Vegetarian'],['veg','Vegetarian'],['vegfood','Vegetarian Food'],['dessert','Desserts']];
@@ -350,10 +368,9 @@ function confirmCatering(){let list=Array.from(caterSet);
  if(!list.length&&!caterNote.value)return alert('Please add at least one dish, or write in the box below');
  if(!caterPersons.value||!caterAddress.value)return alert('Please enter number of persons and full address');
  caterModal.classList.remove('open');
- saveBooking('Catering',(list.join(', ')||'Customer requirement')+' | '+caterPersons.value+' persons | '+caterDate.value+' '+caterTime.value,0,caterAddress.value,caterPhone.value,caterNote.value)}
+ saveBooking('Catering',(list.join(', ')||'Customer requirement')+' | '+caterPersons.value+' persons | '+caterDate.value+' '+caterTime.value+offerText('cater'),0,caterAddress.value,caterPhone.value,caterNote.value)}
 
-/* TAILORING */
-function openTailor(){tailorCart={};renderTailorTabs();renderTailor();
+function openTailor(){tailorCart={};resetOffer('tailor');renderTailorTabs();renderTailor();
  let d=new Date();tailorDate.value=d.toISOString().split('T')[0];
  d.setDate(d.getDate()+4);tailorDelDate.value=d.toISOString().split('T')[0];
  if(currentUser){tailorPhone.value=currentUser.phone;if(currentUser.address)tailorAddress.value=currentUser.address}
@@ -375,17 +392,18 @@ function confirmTailor(){let items=Object.values(tailorCart);
  let lines=items.map(i=>i.cat.toUpperCase()+' - '+i.name+' x '+i.qty);
  let total=items.reduce((s,i)=>s+i.price*i.qty,0);
  tailorModal.classList.remove('open');
- saveBooking('Tailoring',(lines.join(', ')||'Customer requirement')+' | '+tailorType.value+' | '+tailorMode.value+(sampleDress.checked?' | Same measurement as sample dress':'')+' | Booking: '+tailorDate.value+' | Delivery: '+tailorDelDate.value,total,tailorAddress.value,tailorPhone.value,tailorNote.value)}
+ saveBooking('Tailoring',(lines.join(', ')||'Customer requirement')+' | '+tailorType.value+' | '+tailorMode.value+(sampleDress.checked?' | Same measurement as sample dress':'')+' | Booking: '+tailorDate.value+' | Delivery: '+tailorDelDate.value+offerText('tailor'),offerPrice('tailor',total),tailorAddress.value,tailorPhone.value,tailorNote.value)}
 
 function myBookings(){return bookings().filter(b=>currentUser&&b.clientId==currentUser.clientId)}
+function statusName(s){return s=='Ongoing'?'In Progress':s}
 function renderBookings(){let all=myBookings();
- bookingList.innerHTML=all.length?all.map(b=>'<div class="book-card"><span class="sid">'+b.serviceId+'</span><span class="status">'+b.status+'</span><h3 style="margin:9px 0 4px;color:#3E220F">'+b.service+'</h3><p style="color:#666;font-size:13px;line-height:1.6">'+b.details+'<br>'+b.date+(b.price?'<br>Rs '+b.price:'')+'</p></div>').join(''):'<p style="color:#888;text-align:center;padding:34px">No bookings yet</p>'}
+ bookingList.innerHTML=all.length?all.map(b=>'<div class="book-card"><span class="sid">'+b.serviceId+'</span><span class="status">'+statusName(b.status)+'</span><h3 style="margin:9px 0 4px;color:#3E220F">'+b.service+'</h3><p style="color:#666;font-size:13px;line-height:1.6">'+b.details+'<br>'+b.date+(b.price?'<br>Rs '+b.price:'')+'</p></div>').join(''):'<p style="color:#888;text-align:center;padding:34px">No bookings yet</p>'}
 function renderProfile(){ensureId();let all=myBookings();
  accClientId.innerText=currentUser.clientId;accName.innerText=currentUser.name;accPhone.innerText=currentUser.phone;
  accSince.innerText=currentUser.since?'Member since '+currentUser.since:'';
  accAddress.innerText=currentUser.address||'No address saved yet';
  stTotal.innerText=all.length;stDone.innerText=all.filter(b=>b.status=='Completed').length;
- stOngoing.innerText=all.filter(b=>b.status=='Ongoing').length;stCancel.innerText=all.filter(b=>b.status=='Cancelled').length}
+ stOngoing.innerText=all.filter(b=>b.status=='In Progress'||b.status=='Ongoing').length;stCancel.innerText=all.filter(b=>b.status=='Cancelled').length}
 function enterApp(){let name=userName.value.trim(),phone=userPhone.value.replace(/\D/g,'');
  if(!name||phone.length!=10)return alert('Please enter your name and 10 digit mobile number');
  let old=null;try{old=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}
