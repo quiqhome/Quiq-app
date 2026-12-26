@@ -5,7 +5,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-html,body{overflow-x:hidden;max-width:100%;overscroll-behavior:none;overscroll-behavior-y:none}
 body{background:#FFF6EC;color:#222;padding-bottom:96px}.screen{display:none;min-height:100vh}.screen.active{display:block}
 #splashScreen img{width:100%;height:100vh;object-fit:cover;display:block}
 .login-wrap{min-height:100vh;background:#2B1608 url('Login.jpg') top center/100% auto no-repeat;padding:96% 22px 20px}
@@ -46,7 +45,7 @@ p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .cat-page-head h1{position:absolute;left:16px;bottom:16px;background:rgba(62,34,15,.92);color:#fff;padding:11px 18px;border-radius:14px;font-family:Georgia,serif}
 .svc-list{padding:16px;display:grid;gap:14px}
 .svc{background:#fff;border:1px solid #E8C97A;border-radius:20px;overflow:hidden;display:flex}
-.svc img{width:120px;height:136px;object-fit:cover}.svc-info{flex:1;padding:15px;min-width:0}
+.svc img{width:120px;height:136px;object-fit:cover}.svc-info{flex:1;padding:15px}
 .svc-info h3{color:#3E220F}.svc-info p{font-size:12px;color:#777;margin:5px 0}
 .price s{color:#999}.price b{font-size:17px;color:#5A1300}
 .book-btn{margin-top:9px;background:#3E220F;color:#F5C518;border:none;padding:10px 24px;border-radius:20px;font-weight:800;cursor:pointer}
@@ -55,7 +54,7 @@ p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .nav-item svg{width:24px;height:24px;display:block;margin:0 auto 3px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:#F5C518}
 .drawer-bg{position:fixed;inset:0;background:rgba(43,22,8,.18);z-index:90;display:none}.drawer-bg.open{display:block}
-.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:rgba(255,246,236,.38);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);z-index:91;transition:left .3s;overflow-y:auto;overflow-x:hidden;box-shadow:8px 0 32px rgba(43,22,8,.22)}
+.drawer{position:fixed;top:0;left:-86%;width:82%;max-width:340px;height:100%;background:rgba(255,246,236,.38);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);z-index:91;transition:left .3s;overflow-y:auto;box-shadow:8px 0 32px rgba(43,22,8,.22)}
 .drawer.open{left:0}
 .drawer-head{color:#fff;padding:30px 20px 22px;position:relative;overflow:hidden;background-color:#3E220F;background-image:linear-gradient(150deg,rgba(62,34,15,.88),rgba(90,19,0,.88)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='150' viewBox='0 0 240 150' fill='none' stroke='%23F5C518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='14' width='46' height='24' rx='4'/%3E%3Cpath d='M20 28h34M24 44c4 5 8 5 12 0M40 44c4 5 8 5 12 0'/%3E%3Crect x='86' y='10' width='30' height='52' rx='4'/%3E%3Cpath d='M86 28h30M108 18v5M108 34v8'/%3E%3Crect x='142' y='12' width='42' height='50' rx='5'/%3E%3Ccircle cx='163' cy='40' r='13'/%3E%3Ccircle cx='163' cy='40' r='6'/%3E%3Cpath d='M150 20h8M174 20h4'/%3E%3Cpath d='M210 14a10 10 0 1 0 8 16l-16 24a5 5 0 0 0 8 6l14-22a10 10 0 0 0-14-24z'/%3E%3Cpath d='M26 92l28 28M54 92L26 120'/%3E%3Ccircle cx='22' cy='88' r='7'/%3E%3Ccircle cx='58' cy='88' r='7'/%3E%3Cpath d='M92 84h14v36H92zM96 84V68l6-8v24M92 104h14'/%3E%3Cpath d='M140 118l26-34M158 78l14 14-8 8-14-14zM132 126l8-8'/%3E%3Ccircle cx='212' cy='104' r='17'/%3E%3Cpath d='M212 92v12l8 6M212 82v6M212 120v6M190 104h6M228 104h6'/%3E%3C/svg%3E");background-size:auto,240px 150px}
 .avatar{width:62px;height:62px;border-radius:50%;background:#F5C518;color:#3E220F;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;font-family:Georgia,serif}
@@ -69,29 +68,25 @@ p.sub{padding:0 16px 14px;color:#8A6A3A;font-size:13px}
 .stat b{font-size:27px;color:#3E220F;display:block}
 .book-card{background:#fff;border:1px solid #E8C97A;border-radius:18px;padding:16px;margin-bottom:11px}
 .sid{font-weight:900;color:#5A1300}.status{float:right;background:#FFE9C7;color:#8A4A00;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:800}
-.modal{position:fixed;inset:0;background:rgba(43,22,8,.25);display:none;z-index:99;overflow:hidden;overscroll-behavior:none}
-.modal.open{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;background:rgba(255,246,236,.55);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-top:1px solid rgba(232,201,122,.8);width:100%;max-width:100%;border-radius:26px 26px 0 0;padding:16px 20px 18px;max-height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;transform:none;animation:none;touch-action:pan-y}
-.sheet *{max-width:100%}
+.modal{position:fixed;inset:0;background:rgba(43,22,8,.25);display:none;align-items:flex-end;z-index:99}
+.modal.open{display:flex}.sheet{background:rgba(255,246,236,.55);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-top:1px solid rgba(232,201,122,.8);width:100%;border-radius:26px 26px 0 0;padding:24px;max-height:94vh;overflow:auto}
 .sheet h2{color:#3E220F;font-family:Georgia,serif}.sheet p,.sheet li{font-size:14px;line-height:1.75;color:#444}
 .sheet ul{padding-left:19px}
-.small-input{display:block;width:100%;padding:13px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:rgba(255,255,255,.72);outline:none;font-size:15px}
-textarea.small-input{height:64px;min-height:64px;resize:none}
-label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:10px 0 2px}
+.small-input{width:100%;padding:14px;border:1.5px solid #E8C97A;border-radius:13px;margin:7px 0;background:rgba(255,255,255,.72);outline:none;font-size:15px}
+label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:12px 0 2px}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{border:1.5px solid #3E220F;color:#3E220F;background:rgba(255,255,255,.65);padding:9px 15px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer}
 .chip.sel{background:#3E220F;color:#F5C518}
 .dish{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.65);border:1px solid #E8C97A;border-radius:15px;padding:9px;margin-bottom:9px}
-.dish img{width:58px;height:58px;object-fit:cover;border-radius:11px}.dish b{flex:1;color:#3E220F;font-size:14px;min-width:0}
-.add-btn{background:#3E220F;color:#F5C518;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer;flex-shrink:0}
+.dish img{width:58px;height:58px;object-fit:cover;border-radius:11px}.dish b{flex:1;color:#3E220F;font-size:14px}
+.add-btn{background:#3E220F;color:#F5C518;border:none;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .add-btn.added{background:#2E7D32;color:#fff}
 .offer-row{display:flex;gap:8px;margin:7px 0}
-.offer-row input{flex:1;min-width:0;width:100%;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:rgba(255,255,255,.72);outline:none;font-size:15px;text-transform:uppercase}
-.offer-row button{background:#3E220F;color:#F5C518;border:none;padding:0 22px;border-radius:13px;font-weight:800;cursor:pointer;flex-shrink:0}
+.offer-row input{flex:1;padding:13px;border:1.5px dashed #C8A96A;border-radius:13px;background:rgba(255,255,255,.72);outline:none;font-size:15px;text-transform:uppercase}
+.offer-row button{background:#3E220F;color:#F5C518;border:none;padding:0 22px;border-radius:13px;font-weight:800;cursor:pointer}
 .offer-msg{font-size:13px;font-weight:700;margin:2px 0 8px}
 .loc-btn{width:100%;padding:13px;margin:2px 0 8px;border:1.5px solid #3E220F;border-radius:13px;background:rgba(62,34,15,.85);color:#F5C518;font-weight:800;font-size:14px;cursor:pointer}
 .loc-msg{font-size:13px;font-weight:700;margin:0 0 8px;color:#2E7D32}
-.back-btn{background:#3E220F;color:#F5C518;border:1px solid #E8C97A;padding:7px 16px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:10px}
 .map-modal{position:fixed;inset:0;background:#FFF6EC;display:none;flex-direction:column;z-index:999}.map-modal.open{display:flex}
 #map{flex:1;min-height:300px}.map-head{background:#3E220F;color:#fff;padding:16px;display:flex;justify-content:space-between;font-weight:800}
 </style></head><body>
@@ -150,7 +145,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:10px 
 <div class="nav-item" id="nav-category" onclick="goTab('category')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Category</div>
 <div class="nav-item" id="nav-booking" onclick="goTab('booking')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg>Booking</div>
 <div class="nav-item" id="nav-profile" onclick="goTab('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</div></div>
-<div id="bookModal" class="modal"><div class="sheet"><button class="back-btn" onclick="bookModal.classList.remove('open')">&#8592; Back</button><h2 id="bkTitle"></h2><p id="bkPrice"></p>
+<div id="bookModal" class="modal"><div class="sheet"><h2 id="bkTitle"></h2><p id="bkPrice"></p>
 <label class="fl" id="bkOptLabel">Select an option</label><div class="chip-row" id="bkOptions"></div>
 <input class="small-input" id="bkPhone" placeholder="Mobile Number">
 <input class="small-input" id="bkAddress" placeholder="Full Address (manually likho)">
@@ -162,7 +157,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:10px 
 <p class="offer-msg" id="bkOfferMsg"></p>
 <button class="btn" onclick="confirmBook()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="bookModal.classList.remove('open')">Cancel</button></div></div>
-<div id="caterModal" class="modal"><div class="sheet"><button class="back-btn" onclick="caterModal.classList.remove('open')">&#8592; Back</button><h2>Catering</h2>
+<div id="caterModal" class="modal"><div class="sheet"><h2>Catering</h2>
 <p>Select dishes. Price will be confirmed on call.</p>
 <div class="chip-row" id="caterTabs"></div><div id="caterList"></div>
 <label class="fl">How many persons?</label><input class="small-input" id="caterPersons" type="number" placeholder="Example: 150">
@@ -177,7 +172,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:10px 
 <p class="offer-msg" id="caterOfferMsg"></p>
 <button class="btn" onclick="confirmCatering()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="caterModal.classList.remove('open')">Cancel</button></div></div>
-<div id="tailorModal" class="modal"><div class="sheet"><button class="back-btn" onclick="tailorModal.classList.remove('open')">&#8592; Back</button><h2>Tailoring</h2>
+<div id="tailorModal" class="modal"><div class="sheet"><h2>Tailoring</h2>
 <p>Professional stitching and alteration &nbsp;|&nbsp; 20% OFF</p>
 <div class="chip-row" id="tailorTabs"></div><div id="tailorList"></div>
 <p id="tailorSummary" style="font-weight:800;color:#3E220F"></p>
@@ -200,7 +195,7 @@ label.fl{display:block;font-size:13px;font-weight:800;color:#3E220F;margin:10px 
 <p class="offer-msg" id="tailorOfferMsg"></p>
 <button class="btn" onclick="confirmTailor()">Confirm Booking</button>
 <button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="tailorModal.classList.remove('open')">Cancel</button></div></div>
-<div id="infoModal" class="modal"><div class="sheet"><button class="back-btn" onclick="infoModal.classList.remove('open')">&#8592; Back</button><h2 id="infoTitle"></h2>
+<div id="infoModal" class="modal"><div class="sheet"><h2 id="infoTitle"></h2>
 <div id="infoBody" style="margin:12px 0"></div>
 <button class="btn" onclick="infoModal.classList.remove('open')">Close</button></div></div>
 <div id="successModal" class="modal"><div class="sheet" style="text-align:center">
@@ -292,20 +287,22 @@ function useGPS(){navigator.geolocation.getCurrentPosition(function(p){lat=p.coo
  function(){alert('Location permission nahi mili.')},{enableHighAccuracy:true,timeout:10000})}
 function confirmLoc(){savedLocation={lat:lat,lng:lng,link:'https://www.google.com/maps?q='+lat+','+lng};localStorage.setItem('quiq_location',JSON.stringify(savedLocation));cityName.innerText=pickedAddress.split(',').slice(0,2).join(',');if(currentUser){currentUser.address=pickedAddress;localStorage.setItem('quiq_current',JSON.stringify(currentUser))}mapPicker.classList.remove('open')}
 window.onload=()=>{catTiles(homeCats);catTiles(allCats);sliderTrack.innerHTML=SLIDES.map(s=>'<div class="slide" onclick="openBook(\''+s[1]+'\','+s[2]+','+s[3]+')"><img src="'+s[0]+'"></div>').join('');drawerMenu.innerHTML=MENU.map(m=>'<div class="menu-item" onclick="'+m[2]+'"><svg viewBox="0 0 24 24">'+ICONS[m[0]]+'</svg>'+m[1]+'<span class="arrow">&#8250;</span></div>').join('');try{currentUser=JSON.parse(localStorage.getItem('quiq_current'))}catch(e){}try{savedLocation=JSON.parse(localStorage.getItem('quiq_location'))}catch(e){}if(currentUser&&currentUser.address)cityName.innerText=currentUser.address.split(',').slice(0,2).join(',');ensureId();setTimeout(()=>{if(currentUser&&currentUser.name){bottomNav.classList.add('show');goTab('home')}else show('loginScreen')},2500)};
-/* Card khula ho to peeche screen na hile, refresh band */
-new MutationObserver(function(){
- var open=document.querySelector('.modal.open');
- document.body.style.overflow=open?'hidden':'';
- document.documentElement.style.overflow=open?'hidden':'';
-}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
-document.querySelectorAll('.sheet').forEach(function(sheet){
- var startY=0;
- sheet.addEventListener('touchstart',function(e){startY=e.touches[0].clientY},{passive:true});
- sheet.addEventListener('touchmove',function(e){
-  if(sheet.scrollTop<=0&&e.touches[0].clientY>startY)e.preventDefault();
- },{passive:false});
-});
+</script><style>
+/* Card aju-baju na hile, write box normal */
+.sheet{overflow-x:hidden!important;overscroll-behavior:contain}
+.sheet *{max-width:100%;box-sizing:border-box}
+.offer-row input{min-width:0!important}
+.dish b{min-width:0}
+.sheet textarea.small-input{display:block;width:100%;
+ height:52px;min-height:52px;resize:none;padding:14px}
+</style>
+<script>
+/* Home par scroll aur refresh dono, booking card me refresh nahi */
+var qStartY=0;
+document.addEventListener('touchstart',function(e){
+ qStartY=e.touches[0].clientY;
+},{passive:true});
 document.addEventListener('touchmove',function(e){
- if(document.querySelector('.modal.open')&&!e.target.closest('.sheet'))e.preventDefault();
-},{passive:false});
-</script></body></html>
+ if(!document.querySelector('.modal.open'))return;
+ var sheet=e.target.closest?e.target.closest('.sheet'):null;
+ var y=e.touches[0].clientY;</body></html>
